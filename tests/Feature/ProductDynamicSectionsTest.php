@@ -357,4 +357,51 @@ class ProductDynamicSectionsTest extends TestCase
         $this->assertEquals('Brochures', $copiedCategory->items->last()->title);
         $this->assertEquals('images/products/applications/Brochures.jpg', $copiedCategory->items->last()->image);
     }
+
+    public function test_admin_can_create_and_update_product_badge_heading_for_hero_circle(): void
+    {
+        $createPage = $this->withSession($this->adminSession())
+            ->get(route('admin.products.create'));
+        $createPage->assertStatus(200);
+        $createPage->assertSee('name="badge_heading"', false);
+
+        $this->withSession($this->adminSession())
+            ->post(route('admin.products.store'), [
+                'name' => 'Custom Foil Media',
+                'slug' => 'custom-foil-media',
+                'badge_heading' => "Metallic Brilliance\nfor Luxury Print",
+                'short_description' => 'Specialty foil substrate',
+                'is_active' => '1',
+            ])
+            ->assertRedirect();
+
+        $product = Product::where('slug', 'custom-foil-media')->firstOrFail();
+        $this->assertEquals("Metallic Brilliance\nfor Luxury Print", $product->badge_heading);
+
+        $this->withSession($this->adminSession())
+            ->get(route('admin.products.edit', $product))
+            ->assertStatus(200)
+            ->assertSee('name="badge_heading"', false)
+            ->assertSee('Metallic Brilliance');
+
+        $this->get(route('products.show', $product->slug))
+            ->assertStatus(200)
+            ->assertSee('Metallic Brilliance')
+            ->assertSee('for Luxury Print')
+            ->assertSee('Specialty foil substrate');
+
+        $this->withSession($this->adminSession())
+            ->put(route('admin.products.update', $product), [
+                'name' => 'Custom Foil Media',
+                'badge_heading' => 'Updated Circle Heading',
+                'short_description' => 'Updated subtitle',
+                'is_active' => '1',
+            ])
+            ->assertRedirect(route('admin.products.edit', $product));
+
+        $this->get(route('products.show', $product->slug))
+            ->assertStatus(200)
+            ->assertSee('Updated Circle Heading')
+            ->assertSee('Updated subtitle');
+    }
 }

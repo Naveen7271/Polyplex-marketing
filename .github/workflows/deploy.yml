@@ -27,6 +27,10 @@ jobs:
             mkdir -p bootstrap/cache storage/logs storage/framework/sessions storage/framework/views storage/framework/cache
             chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
+            echo "🧹 Clearing stale framework caches..."
+            rm -f bootstrap/cache/routes-*.php bootstrap/cache/config.php bootstrap/cache/events.php
+            php artisan optimize:clear
+
             echo "📥 Pulling latest changes from git..."
             git pull origin main
 
@@ -40,7 +44,13 @@ jobs:
             echo "🗄️ Running database migrations..."
             php artisan migrate --force
 
-            echo "🧹 Clearing and caching routes, views, and config..."
-            php artisan optimize
+            echo "🧹 Caching config, events, routes, and views..."
+            php artisan config:cache
+            php artisan event:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            echo "🔄 Reloading PHP-FPM OPcache if available..."
+            sudo -n systemctl reload php8.3-fpm 2>/dev/null || true
 
             echo "✅ Deployment completed successfully!"

@@ -22,6 +22,7 @@ class Product extends Model
         'category',
         'description',
         'short_description',
+        'badge_heading',
         'banner_image',
         'brochure_url',
         'benefits_overline',

@@ -49,7 +49,16 @@
                         </div>
 
                         <div class="sm:col-span-2 min-w-0">
-                            <label for="short_description" class="block text-sm font-medium text-gray-700 mb-1.5">Short Description / Subtitle</label>
+                            <label for="badge_heading" class="block text-sm font-medium text-gray-700 mb-1.5">
+                                Circle Badge Heading <span class="text-xs text-gray-400 font-normal">(Displayed inside the hero circle; press Enter for line breaks)</span>
+                            </label>
+                            <textarea id="badge_heading" name="badge_heading" rows="2" placeholder="e.g. Durability that&#10;goes Beyond Paper"
+                                      class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition resize-y">{{ old('badge_heading') }}</textarea>
+                            @error('badge_heading') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="sm:col-span-2 min-w-0">
+                            <label for="short_description" class="block text-sm font-medium text-gray-700 mb-1.5">Short Description / Badge Subtitle</label>
                             <input type="text" id="short_description" name="short_description" value="{{ old('short_description') }}" placeholder="Brief one-liner about the product"
                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition" />
                         </div>
