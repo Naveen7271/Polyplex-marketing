@@ -21,8 +21,7 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                                 <img src="{{ asset('images/about-vision-icon.png') }}" alt="Our Vision"
                                     class="w-6 h-6 object-contain" loading="lazy" />
                             </div>
-                            <h2
-                                class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
+                            <h2 class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
                                 OUR VISION
                             </h2>
                         </div>
@@ -54,9 +53,8 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                     <div class="overflow-hidden">
                         <div class="pl-9 sm:pl-12 md:pl-14 pt-4 sm:pt-5 pb-2">
                             <p class="font-sans text-slate-700 text-[15px] sm:text-[16px] leading-relaxed max-w-3xl">
-                                Our vision is rooted in the belief that leadership is built not only through scale, but
-                                through innovation, technical expertise, consistent quality and the ability to create
-                                meaningful value for customers across markets.
+                                We aspire to shape the future of print through technical excellence, meaningful
+                                partnerships and the ability to anticipate evolving customer and industry needs.
                             </p>
                         </div>
                     </div>
@@ -76,8 +74,7 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                                 <img src="{{ asset('images/about-mission-icon.png') }}" alt="Our Mission"
                                     class="w-6 h-6 object-contain" loading="lazy" />
                             </div>
-                            <h2
-                                class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
+                            <h2 class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
                                 OUR MISSION
                             </h2>
                         </div>
@@ -111,10 +108,9 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                     <div class="overflow-hidden">
                         <div class="pl-9 sm:pl-12 md:pl-14 pt-4 sm:pt-5 pb-2">
                             <p class="font-sans text-slate-700 text-[15px] sm:text-[16px] leading-relaxed max-w-3xl">
-                                Our mission is to bring together our strengths across the entire value chain to create
-                                solutions around real-world requirements and which customers can rely on. At the same
-                                time, we remain focused on responsible practices and building relationships that create
-                                lasting value for our customers and vendors.
+                                We bring together our strengths across the value chain to understand customer
+                                requirements and deliver media that customers can rely on. We remain committed to
+                                building lasting relationships with our customers, vendors and partners.
                             </p>
                         </div>
                     </div>
@@ -134,8 +130,7 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                                 <img src="{{ asset('images/about-purpose-icon.png') }}" alt="Our Purpose"
                                     class="w-6 h-6 object-contain" loading="lazy" />
                             </div>
-                            <h2
-                                class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
+                            <h2 class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
                                 OUR PURPOSE
                             </h2>
                         </div>
@@ -169,9 +164,8 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                         <div class="pl-9 sm:pl-12 md:pl-14 pt-4 sm:pt-5 pb-2">
                             <p class="font-sans text-slate-700 text-[15px] sm:text-[16px] leading-relaxed max-w-3xl">
                                 By combining materials science, manufacturing expertise and application knowledge, we
-                                create durable print media that support creativity, communication and business growth.
-                                Our focus is on responsible innovation, using resources thoughtfully and building
-                                solutions that deliver value over time.
+                                contribute to a more capable and responsible print ecosystem, supporting creativity,
+                                communication and business growth.
                             </p>
                         </div>
                     </div>
@@ -191,8 +185,7 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                                 <img src="{{ asset('images/about-values-icon.png') }}" alt="Our Core Values"
                                     class="w-6 h-6 object-contain" loading="lazy" />
                             </div>
-                            <h2
-                                class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
+                            <h2 class="font-heading font-[600] text-[16px] tracking-[0.12em] text-[#D6001C] uppercase">
                                 OUR CORE VALUES
                             </h2>
                         </div>

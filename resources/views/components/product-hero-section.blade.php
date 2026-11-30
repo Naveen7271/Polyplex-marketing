@@ -11,7 +11,7 @@ Pass custom background image, badge, or headline via props:
 @props([
     'backgroundImage' => 'images/product-hero-bg.jpg',
     'badge' => 'PRODUCTS',
-    'headline' => 'Our Products are Engineered for Exceptional Results',
+    'headline' => 'One Portfolio. More Possibilities in Print.',
     'alt' => 'Polyplex DigiPrint - Our Products are Engineered for Exceptional Results',
 ])
 

@@ -58,8 +58,15 @@ class WelcomePageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('capability-header bg-white py-3 sm:py-3.5 cursor-pointer flex flex-col sm:flex-row items-start gap-3 sm:gap-5', false);
-        $response->assertSee('Advanced Polymer and Surface Coating Technology');
+        $response->assertSee('capability-header bg-white py-3 sm:py-3.5 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5', false);
+        $response->assertSee('capability-images bg-white pt-2 pb-6 sm:pb-8 sm:pl-16', false);
+        $response->assertSee('Polyester Films &amp; Surface Coating Expertise', false);
+        $response->assertSee('images/icons/advanced.png', false);
+        $response->assertSee('images/icons/digital.png', false);
+        $response->assertSee('images/icons/print.png', false);
+        $response->assertSee('images/icons/pricision.png', false);
+        $response->assertSee('images/icons/customer.png', false);
+        $response->assertSee('images/icons/widespread.png', false);
     }
 
     /**

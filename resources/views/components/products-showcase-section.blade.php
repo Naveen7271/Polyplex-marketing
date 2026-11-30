@@ -52,7 +52,7 @@
             </p>
             <h2
                 class="font-heading font-[700] text-[32px] sm:text-3xl lg:text-[32px] text-white tracking-tight leading-snug drop-shadow-sm">
-                Our Products are Engineered for Exceptional Results
+                One Portfolio. More Possibilities in Print.
             </h2>
             <p
                 class="mt-4 font-sans text-sm sm:text-[15px] lg:text-[16px] font-normal text-white/90 leading-relaxed max-w-2xl mx-auto">
@@ -124,7 +124,7 @@
 
         {{-- Centered Explore All Products Button --}}
         <div class="mt-10 sm:mt-12 lg:mt-14 flex justify-center">
-            <a href="#all-products"
+            <a href="/products"
                 class="inline-flex items-center justify-center bg-white text-slate-900 font-sans font-semibold text-sm sm:text-base px-8 sm:px-10 py-3 rounded-md shadow-md hover:bg-slate-100 hover:shadow-xl hover:scale-[1.02] active:scale-[0.99] transition-all duration-200">
                 Explore All Products
             </a>
