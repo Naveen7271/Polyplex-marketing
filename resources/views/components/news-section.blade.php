@@ -198,5 +198,15 @@
             </button>
         </div>
 
+        {{-- Centered "View More" CTA Button --}}
+        <div class="mt-8 sm:mt-10 flex justify-center">
+            <a
+                href="{{ route('blog', ['tab' => 'news']) }}"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-[3px] bg-[#0E4174] hover:bg-[#092f55] text-white font-sans font-semibold text-sm sm:text-[15px] transition-colors shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2 focus:ring-offset-[#F3F3F3]"
+            >
+                View More
+            </a>
+        </div>
+
     </div>
 </section>

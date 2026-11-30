@@ -177,4 +177,17 @@ class WelcomePageTest extends TestCase
         $response->assertSee('Image Photo Shop & Digital Lab, Navi Mumbai');
         $response->assertSee('View More');
     }
+
+    /**
+     * Test that News section renders the View More button linking to the news tab.
+     */
+    public function test_news_section_renders_view_more_button(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('id="news"', false);
+        $response->assertSee(route('blog', ['tab' => 'news']), false);
+        $response->assertSee('View More');
+    }
 }

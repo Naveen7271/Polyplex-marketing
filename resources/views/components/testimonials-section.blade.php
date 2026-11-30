@@ -78,7 +78,7 @@
         <div class="mt-10 sm:mt-12 flex justify-center">
             <a
                 href="{{ route('testimonials') }}"
-                class="inline-flex items-center justify-center px-5 py-2.5 rounded-[3px] bg-white hover:bg-slate-100 text-[#0E4174] font-sans font-semibold text-sm sm:text-[15px] transition-colors shadow-md focus:outline-hidden focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-[#04060c]"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-[3px] bg-white hover:bg-slate-100 text-[#0E4174] font-sans font-semibold text-sm sm:text-[15px] transition-colors shadow-md "
             >
                 View More
             </a>
