@@ -4,15 +4,13 @@ Displays the signature dark crimson-to-blue atmospheric hero banner with centere
 overlapping circular badge with navy side arcs, and descriptive industry narrative.
 
 Customization:
-<x-industries-hero-section
-    headline="Industries"
-    badge-heading="Solutions for the\nWay Your Industry\nPrints."
+<x-industries-hero-section headline="Industries" badge-heading="Solutions for the\nWay Your Industry\nPrints."
     badge-subtitle="Explore media by the work you create."
     description="Different industries use print for different purposes..." />
 --}}
 @props([
     'headline' => 'Industries',
-    'badgeHeading' => "Solutions for the\nWay Your Industry\nPrints.",
+    'badgeHeading' => "Solutions for the Way\n Your Industry Prints.",
     'badgeSubtitle' => 'Explore media by the work you create.',
     'description' => 'Different industries use print for different purposes—from brand presentation and photography to labels, technical drawings and operational identification. Explore typical applications and connect with our team to determine which approved Polyplex DigiPrint product grades suit your workflow.',
 ])

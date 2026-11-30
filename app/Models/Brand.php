@@ -57,4 +57,20 @@ class Brand extends Model
     {
         return $this->hasMany(BrandCompatibility::class)->orderBy('sort_order');
     }
+
+    /**
+     * Get the product catalog categories for this brand.
+     */
+    public function productCategories(): HasMany
+    {
+        return $this->hasMany(BrandProductCategory::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * Get all product SKUs belonging to this brand.
+     */
+    public function brandProducts(): HasMany
+    {
+        return $this->hasMany(BrandProduct::class)->orderBy('sort_order')->orderBy('id');
+    }
 }

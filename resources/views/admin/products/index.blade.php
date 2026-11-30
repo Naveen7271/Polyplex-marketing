@@ -58,7 +58,15 @@
                             <td class="px-5 py-4 hidden md:table-cell">
                                 <span class="inline-block px-2.5 py-0.5 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">{{ $product->category }}</span>
                             </td>
-                            <td class="px-5 py-4 hidden lg:table-cell text-gray-400 font-mono text-xs">{{ $product->slug }}</td>
+                            <td class="px-5 py-4 hidden lg:table-cell text-xs">
+                                <a href="{{ route('products.show', $product->slug) }}" target="_blank"
+                                   class="font-mono text-[#0E4174] hover:underline inline-flex items-center gap-1">
+                                    /products/{{ $product->slug }}
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                </a>
+                            </td>
                             <td class="px-5 py-4 text-center">
                                 <span class="inline-block px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">{{ $product->brands_count }}</span>
                             </td>

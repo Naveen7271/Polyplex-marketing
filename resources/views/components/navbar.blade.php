@@ -122,6 +122,7 @@
 
     $isProductsActive = request()->routeIs('products*')
         || request()->is('products*')
+        || in_array(request()->path(), array_column($productCategories, 'id'), true)
         || request()->is('non-tear-media*')
         || request()->is('gloss-art-paper*')
         || request()->is('inkjet-photo*')

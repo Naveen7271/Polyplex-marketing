@@ -383,3 +383,471 @@
   .counter__num.is-out,
   .counter__num.is-in { transition-duration: 1ms; }
 }
+
+/* ==========================================================================
+   Our Geographic Distribution
+   Desktop values come from the 1440px Figma frame, mobile values from the
+   412px frame. Every px below maps to a measurement in the design.
+   ========================================================================== */
+.geo {
+  --geo-blue: #0e4174;      /* Polyplex Blue (PANTONE 4154 C) */
+  --geo-red: #d6001c;       /* DigiPrint Red (PANTONE 2035 C) */
+  --geo-green: #78aa00;     /* Green Swish */
+  --geo-dark: #3d3935;      /* PANTONE Black 7 C */
+  --geo-ink: #1e1e1e;       /* Section title */
+  --geo-text: #000;
+  --geo-muted: #474747;
+  --geo-border: rgba(0, 0, 0, 0.4);
+
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  position: relative;
+  background: #fff;
+  color: var(--geo-text);
+  font-family: var(--font-body);
+  overflow: hidden;              /* map frame bleeds 59px above its row */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* :where() keeps this reset at zero specificity so component spacing wins */
+:where(.geo) :where(h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+:where(.geo) ul { list-style: none; }
+
+/* --------------------------------------------------------------------------
+   Header (title + tabs)
+   -------------------------------------------------------------------------- */
+.geo__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 60px;
+  color: var(--geo-ink);
+}
+
+.geo__tabs {
+  display: flex;
+  align-items: flex-start;       /* active = 44px, inactive = 46px, top-aligned */
+  gap: 17px;
+}
+
+.geo__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--geo-border);
+  border-radius: 5px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.geo__tab--world { width: 177px; }
+.geo__tab--india { width: 190px; }
+
+.geo__tab[aria-selected="true"] {
+  height: 44px;
+  border-color: transparent;
+  background: var(--geo-blue);
+  color: #fff;
+  cursor: default;
+}
+.geo__tab[aria-selected="false"]:hover { background: #f2f5f8; }
+.geo__tab:focus-visible {
+  outline: 2px solid var(--geo-blue);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Panels
+   -------------------------------------------------------------------------- */
+.geo__panel[hidden] { display: none; }
+.geo__panel.is-entering { animation: geo-fade .35s ease both; }
+@keyframes geo-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.geo__heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--geo-blue);
+}
+
+/* World legend */
+.geo__legend-item {
+  position: relative;
+  padding-left: 33px;            /* icon x = 99, text x = 132 */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0.03em;
+}
+.geo__legend-item .geo__legend-icon {
+  position: absolute;
+  left: 0;
+}
+
+.geo__legend-icon {
+  display: block;
+  flex: none;
+  width: 11px;
+  height: 17px;
+}
+.geo__legend-icon--global { color: var(--geo-green); }
+.geo__legend-icon--hub { color: var(--geo-blue); }
+.geo__legend-icon--distribution { color: var(--geo-red); }
+
+/* India info block */
+.geo__info-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.21;
+}
+.geo__info-text {
+  margin-top: 11px;
+  max-width: 406px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.03em;
+  color: var(--geo-muted);
+}
+.geo__stats { margin-top: 29px; }
+.geo__stat {
+  display: flex;
+  align-items: center;
+  gap: 22px;                     /* icon x = 99, text x = 132 */
+  height: 31px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.geo__note {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   Map + pins
+   -------------------------------------------------------------------------- */
+.geo__map { position: relative; }
+.geo__map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.geo-pin {
+  --s: 1;                        /* pin scale, set by script */
+  --pin-color: var(--geo-blue);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pin-color);
+  cursor: pointer;
+  z-index: 1;
+}
+.geo-pin--global { --pin-color: var(--geo-green); }
+.geo-pin--asia { --pin-color: var(--geo-blue); }
+.geo-pin--africa { --pin-color: var(--geo-dark); }
+.geo-pin--americas,
+.geo-pin--distribution { --pin-color: var(--geo-red); }
+
+/* Comfortable touch / hover target even when the glyph is tiny */
+.geo-pin::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: -4px;
+  width: 20px;
+  height: calc(17px * var(--s) + 8px);
+  min-height: 20px;
+}
+
+/* Default glyph 11 × 17, hover glyph 16.5 × 25 (scale 1.5, anchored at the tip) */
+.geo-pin__glyph {
+  position: absolute;
+  left: calc(-5.5px * var(--s));
+  bottom: 0;
+  width: calc(11px * var(--s));
+  height: calc(17px * var(--s));
+  transform-origin: 50% 100%;
+  transition: transform .2s ease;
+  pointer-events: none;
+}
+
+.geo-pin__tip {
+  position: absolute;
+  left: calc(10px * var(--s) + 6.5px);
+  top: calc(-25px * var(--s) + 1px);
+  display: flex;
+  align-items: center;
+  height: 25px;
+  padding: 0 11px;
+  border-radius: 2px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-4px);
+  transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  pointer-events: none;
+}
+/* Little pointer joining the tooltip to the pin */
+.geo-pin__tip::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 12.5px;
+  height: 6.5px;
+  background: #fff;
+  clip-path: polygon(100% 0, 0 0, 64% 100%);
+}
+.geo-pin.is-flipped .geo-pin__tip {
+  left: auto;
+  right: calc(10px * var(--s) + 6.5px);
+  transform: translateX(4px);
+}
+.geo-pin.is-flipped .geo-pin__tip::before {
+  left: auto;
+  right: -7px;
+  clip-path: polygon(0 0, 100% 0, 36% 100%);
+}
+
+.geo-pin:hover,
+.geo-pin:focus-visible,
+.geo-pin.is-open { z-index: 3; }
+
+.geo-pin:hover .geo-pin__glyph,
+.geo-pin:focus-visible .geo-pin__glyph,
+.geo-pin.is-open .geo-pin__glyph { transform: scale(1.5); }
+
+.geo-pin:hover .geo-pin__tip,
+.geo-pin:focus-visible .geo-pin__tip,
+.geo-pin.is-open .geo-pin__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.geo-pin:focus { outline: none; }
+.geo-pin:focus-visible .geo-pin__glyph {
+  outline: 2px solid var(--geo-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   DESKTOP  (≥ 1200px) — absolute layout from the 1440 × 806 frame.
+   The 1440 × 593 canvas is scaled down (script sets --k) between
+   1200 and 1440 so every gap keeps its proportion.
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .geo { padding: 82px 0 36px; }
+
+  .geo__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% * 1242 / 1440);
+    max-width: 1242px;
+    margin: 0 auto 35px;
+  }
+
+  .geo__stage {
+    --k: 1;
+    position: relative;
+    width: min(100%, 1440px);
+    height: calc(593px * var(--k));
+    margin: 0 auto;
+  }
+  .geo__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 593px;
+    transform: scale(var(--k));
+    transform-origin: 0 0;
+  }
+  .geo__canvas > * { position: absolute; }
+
+  .geo__map { z-index: 1; }
+  .geo__heading,
+  .geo__legend,
+  .geo__info,
+  .geo__note { z-index: 2; }
+
+  .geo__note { left: 102px; top: 520px; width: 421px; }
+
+  /* World */
+  .geo__panel--world .geo__heading {
+    left: 99px;
+    top: 222px;
+    width: 306px;
+    font-size: 24px;
+    line-height: 1.308;
+  }
+  .geo__panel--world .geo__map {
+    left: 271px;
+    top: -59px;
+    width: 1079px;
+    height: 681px;
+  }
+  .geo__panel--world .geo__legend {
+    left: 99px;
+    top: 355px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .geo__panel--world .geo__legend-icon { top: 4px; }
+  .geo__legend-text--global { display: block; width: 240px; }
+  .geo__legend-text--hub { display: block; width: 204px; }
+
+  /* India */
+  .geo__panel--india .geo__heading {
+    left: 99px;
+    top: 192px;
+    width: 260px;
+    font-size: 24px;
+    line-height: 1.219;
+  }
+  .geo__panel--india .geo__map {
+    left: 657px;
+    top: 4px;
+    width: 566px;
+    height: 566px;
+  }
+  .geo__panel--india .geo__info {
+    left: 99px;
+    top: 280px;
+    width: 345px;
+  }
+  .geo__panel--india .geo__info-title {
+    font-size: 20px;
+    color: #000;
+  }
+  /* In Figma the paragraph box (406) is wider than its 345 column */
+  .geo__panel--india .geo__info-text { width: 406px; }
+}
+
+/* ==========================================================================
+   MOBILE / TABLET  (< 1200px) — stacked layout from the 412px frame.
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .geo { padding: 31px 0 0; }
+  .geo__br-desktop { display: none; }
+
+  .geo__header,
+  .geo__panel {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .geo__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding: 0 18px;
+  }
+  .geo__title {
+    max-width: 375px;
+    text-align: center;
+  }
+  .geo__tab--world { width: 130px; }
+  .geo__tab--india { width: 119px; }
+
+  .geo__canvas {
+    display: flex;
+    flex-direction: column;
+  }
+  .geo__heading { order: 1; font-size: 20px; }
+  .geo__map { order: 2; }
+  .geo__legend,
+  .geo__info { order: 3; }
+  .geo__note { order: 4; }
+
+  /* World (frame 412 × 846) */
+  .geo__panel--world .geo__heading {
+    margin-top: 42px;            /* tabs bottom 223 → heading 265 */
+    padding: 0 18px 0 20px;
+    line-height: 1.308;
+  }
+  .geo__panel--world .geo__map {
+    margin: 37px 9px 0;          /* heading → map top 328 */
+    aspect-ratio: 394 / 287.4;
+  }
+  .geo__panel--world .geo__legend {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: 19px;            /* map bottom 615.4 → legend 635 */
+    padding-left: calc(50% - 134px); /* x = 72 on a 412 screen */
+  }
+  .geo__panel--world .geo__legend-icon {
+    top: 4.7px;
+    width: 11px;
+    height: 19px;
+  }
+  .geo__legend-text--global { display: block; max-width: 226px; }
+  .geo__legend-text--hub { display: block; max-width: 207px; }
+  .geo__panel--world .geo__note {
+    margin: 27px 25px 32px 26px;
+  }
+
+  /* India (frame 412 × 1064) */
+  .geo__panel--india .geo__heading {
+    margin-top: 69px;            /* tabs bottom 223 → heading 292 */
+    padding: 0 18px 0 27px;
+    line-height: 1.219;
+  }
+  .geo__panel--india .geo__map {
+    margin-top: 14px;            /* → map top 330 */
+    width: calc(100% - 2px);     /* 410.2 on a 412 screen */
+    max-width: 566px;
+    align-self: center;
+    aspect-ratio: 1;
+  }
+  .geo__panel--india .geo__info { padding: 0 18px 0 34px; }
+  .geo__panel--india .geo__info-title {
+    font-size: 24px;
+    color: var(--geo-blue);
+  }
+  .geo__panel--india .geo__note {
+    margin: 29px 36px 43px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo__panel.is-entering { animation: none; }
+  .geo-pin__glyph,
+  .geo-pin__tip,
+  .geo__tab { transition: none; }
+}

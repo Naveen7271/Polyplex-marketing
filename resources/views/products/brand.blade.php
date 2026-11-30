@@ -410,6 +410,79 @@
             'brochureText' => 'Download Brochure',
             'featuresOverline' => 'FEATURES',
             'features' => [],
+            'productCatalog' => [
+                [
+                    'id' => 'matte-non-tear-media',
+                    'name' => 'Matte Non-Tear Media',
+                    'items' => [
+                        [
+                            'id' => 'novalife-matte-125',
+                            'name' => 'NovaLife Matte 125',
+                            'order_code' => 'NLM 125',
+                            'tags' => ['HP Indigo', 'Dry Toner', 'Offset'],
+                            'headline' => 'Tear-Resistant Matte Synthetic Film for Photobooks, Certificates & Commercial Print',
+                            'description' => 'NovaLife Matte 125 (NLM 125) is a bright white matte-coated polyester non-tear media engineered for crisp text, vibrant colour reproduction and high handling durability across leading digital and offset printing systems.',
+                            'features' => [
+                                'Bright White Matte Coating: Delivers sharp text, deep blacks and rich photographic reproduction without glare.',
+                                'Superior Tear Resistance: Polyester film core prevents tearing during frequent handling and binding.',
+                                'Water & Stain Proof: Impervious to moisture, grease and spills without requiring thermal lamination.',
+                                'Static-Controlled Surface: Supports smooth single-sheet feeding on high-speed digital production presses.',
+                            ],
+                            'specifications' => [
+                                ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                ['label' => 'Thickness', 'value' => '125 ± 5 micron'],
+                                ['label' => 'Weight (Grammage)', 'value' => '170 ± 10 GSM'],
+                                ['label' => 'Surface Finish', 'value' => 'Bright White Matte'],
+                                ['label' => 'Ink / Press Compatibility', 'value' => 'HP Indigo, Dry Toner & Offset'],
+                                ['label' => 'Shelf-Life', 'value' => 'One year from manufacturing when stored in original packaging at 20–25°C and 50–55% RH.'],
+                                ['label' => 'Availability', 'value' => 'A4; A3; SRA3 (320mm × 450mm); 330mm × 482mm; custom sheet sizes on request.'],
+                            ],
+                            'compatibility_notes' => [
+                                'Compatible with HP Indigo digital presses, dry toner production printers and compatible sheetfed offset presses.',
+                                'Verify fuser temperature and media thickness profile before starting production runs.',
+                                'Use recommended static-eliminator settings for uninterrupted high-speed sheet feeding.',
+                            ],
+                            'durability_notes' => [
+                                'Acclimatise media in the printing environment for 24 hours before use.',
+                                'Handle sheets by the edges with clean hands to avoid fingerprints or oil marks.',
+                                'Store unused sheets flat in original packaging at 20–25°C and 50–55% RH.',
+                            ],
+                            'literature_url' => '#download-brochure',
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'gloss-non-tear-media',
+                    'name' => 'Gloss Non-Tear Media',
+                    'items' => [
+                        [
+                            'id' => 'novalife-gloss-175',
+                            'name' => 'NovaLife Gloss 175',
+                            'order_code' => 'NLG 175',
+                            'tags' => ['HP Indigo', 'Dry Toner'],
+                            'headline' => 'High-Gloss Durable Non-Tear Media for Premium Photo Albums & Catalogues',
+                            'description' => 'NovaLife Gloss 175 combines a brilliant gloss finish with the strength of synthetic polyester film for photo books, luxury menus and long-life promotional prints.',
+                            'features' => [
+                                'High-Gloss Finish: Enhances colour vibrancy, contrast and image depth.',
+                                'Tear & Moisture Resistance: Resists edge fraying, water splashes and heavy handling.',
+                            ],
+                            'specifications' => [
+                                ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                ['label' => 'Thickness', 'value' => '175 ± 7 micron'],
+                                ['label' => 'Weight (Grammage)', 'value' => '235 ± 12 GSM'],
+                                ['label' => 'Surface Finish', 'value' => 'High Gloss White'],
+                            ],
+                            'compatibility_notes' => [
+                                'Compatible with HP Indigo and dry toner digital production presses.',
+                            ],
+                            'durability_notes' => [
+                                'Allow printed sheets to cool flat before finishing, creasing or binding.',
+                            ],
+                            'literature_url' => '#download-brochure',
+                        ],
+                    ],
+                ],
+            ],
         ],
 
         'saraprint' => [
@@ -545,12 +618,48 @@
     $dbBrand = null;
     try {
         if (\Illuminate\Support\Facades\Schema::hasTable('brands')) {
-            $dbBrand = \App\Models\Brand::with(['features', 'compatibilities'])->where('slug', $currentSlug)->first();
+            $relations = ['features', 'compatibilities'];
+            if (\Illuminate\Support\Facades\Schema::hasTable('brand_product_categories') && \Illuminate\Support\Facades\Schema::hasTable('brand_products')) {
+                $relations[] = 'productCategories.products';
+                $relations[] = 'brandProducts';
+            }
+            $dbBrand = \App\Models\Brand::with($relations)->where('slug', $currentSlug)->first();
         }
     } catch (\Throwable) {
         $dbBrand = null;
     }
     $hardcodedBrand = $brandsData[$currentSlug] ?? [];
+
+    $productCatalog = $hardcodedBrand['productCatalog'] ?? [];
+    if ($dbBrand && $dbBrand->relationLoaded('productCategories')) {
+        $catalogCategories = $dbBrand->productCategories
+            ->map(function ($category) {
+                return [
+                    'id' => $category->slug ?: (string) $category->id,
+                    'name' => $category->name,
+                    'items' => $category->products->map->toCatalogItem()->all(),
+                ];
+            })
+            ->filter(fn ($cat) => ! empty($cat['items']))
+            ->values()
+            ->all();
+
+        $uncategorizedItems = $dbBrand->brandProducts
+            ->whereNull('brand_product_category_id')
+            ->map->toCatalogItem()
+            ->values()
+            ->all();
+
+        if (! empty($uncategorizedItems)) {
+            $catalogCategories[] = [
+                'id' => 'general',
+                'name' => '',
+                'items' => $uncategorizedItems,
+            ];
+        }
+
+        $productCatalog = $catalogCategories;
+    }
 
     $brand = [
         'id' => $dbBrand?->slug ?? ($hardcodedBrand['id'] ?? $currentSlug),
@@ -596,6 +705,7 @@
         'recommendedBrands' => $hardcodedBrand['recommendedBrands'] ?? null,
         'exploreBrandsUrl' => $hardcodedBrand['exploreBrandsUrl'] ?? route('products'),
         'exploreBrandsText' => $hardcodedBrand['exploreBrandsText'] ?? 'Explore all brands',
+        'productCatalog' => $productCatalog,
     ];
 @endphp
 
@@ -617,6 +727,12 @@
     @elseif (!empty($brand['statement']))
         {{-- Section 3 Fallback: Statement / Callout Banner when no feature cards exist --}}
         <x-product-statement-banner :statement="$brand['statement']" />
+    @endif
+
+    {{-- Section 3: Dynamic Brand Product Catalog (Filter Tabs + Expandable Specification Accordion) --}}
+    @if (!empty($brand['productCatalog']))
+        <x-brand-products-catalog-section :categories="$brand['productCatalog']"
+            :brand-name="$brand['title']" />
     @endif
 
     {{-- Section 4: Compatibility Section (When configured, as in NovaJet & NovaDom) --}}

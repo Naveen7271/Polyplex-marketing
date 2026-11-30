@@ -91,7 +91,7 @@ class AdminProductController
             'application_categories.*.items.*.image_file' => ['nullable', 'file', 'image', 'max:10240'],
         ]);
 
-        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);
+        $validated['slug'] = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
         $validated['category'] = ! empty($validated['category']) ? $validated['category'] : $validated['name'];
         $validated['is_active'] = $request->boolean('is_active', true);
 
@@ -237,7 +237,7 @@ class AdminProductController
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);
+        $validated['slug'] = ! empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['name']);
         $validated['category'] = ! empty($validated['category']) ? $validated['category'] : ($product->category ?: $validated['name']);
         $validated['is_active'] = $request->boolean('is_active', true);
 

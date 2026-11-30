@@ -61,7 +61,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                 <div
                     class="lg:col-span-5 flex justify-center lg:justify-start -mt-28 sm:-mt-36 md:-mt-40 lg:-mt-[180px] xl:-mt-[200px] relative z-20">
                     <div
-                        class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] md:w-[390px] md:h-[390px] xl:w-[420px] xl:h-[420px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center justify-center p-8 sm:p-10 md:p-12 text-center border border-slate-100">
+                        class="relative w-[374px] h-[374px] sm:w-[374px] sm:h-[374px] md:w-[390px] md:h-[390px] lg:w-[424px] lg:h-[424px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center justify-center p-8 sm:p-10 md:p-12 text-center border border-slate-100">
 
                         {{-- Deep Navy Blue Side Borders / Arcs --}}
                         <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 424 424"
@@ -82,13 +82,15 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                                     class="max-h-11 sm:max-h-12 w-auto object-contain mb-2 sm:mb-2.5" />
 
                                 @if (!empty($badgeSubtitle))
-                                    <h3 class="font-heading font-semibold text-xs sm:text-[13px] md:text-[13.5px] text-[#0E4174] tracking-tight mb-2 sm:mb-2.5 text-center">
+                                    <h3
+                                        class="font-heading font-semibold text-xs sm:text-[13px] md:text-[13.5px] text-[#0E4174] tracking-tight mb-2 sm:mb-2.5 text-center">
                                         {{ $badgeSubtitle }}
                                     </h3>
                                 @endif
 
                                 @if (!empty($badgeDescription))
-                                    <p class="font-sans text-xs sm:text-[12px] md:text-[12.5px] leading-relaxed text-[#1E1E1E] font-medium text-center">
+                                    <p
+                                        class="font-sans text-xs sm:text-[12px] md:text-[12.5px] leading-relaxed text-[#1E1E1E] font-medium text-center">
                                         {{ $badgeDescription }}
                                     </p>
                                 @endif
@@ -96,7 +98,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                         @else
                             <div class="relative z-10 flex flex-col items-center justify-center px-2">
                                 <h2
-                                    class="font-heading font-[600] text-[24px] text-[#0E4174] sm:text-xl md:text-[22px] lg:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[260px]">
+                                    class="font-heading font-[600] text-[24px] text-[#0E4174] sm:text-[20px] md:text-[22px] lg:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[260px]">
                                     @if (is_array($badgeHeading))
                                         @foreach ($badgeHeading as $line)
                                             <span class="block">{{ $line }}</span>
@@ -158,7 +160,8 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                                 @endif
 
                                 @if (!empty($badgeDescription))
-                                    <p class="font-sans text-xs sm:text-[12px] md:text-[12.5px] leading-relaxed text-[#1E1E1E] font-medium text-center max-w-[240px] mt-2">
+                                    <p
+                                        class="font-sans text-xs sm:text-[12px] md:text-[12.5px] leading-relaxed text-[#1E1E1E] font-medium text-center max-w-[240px] mt-2">
                                         {{ $badgeDescription }}
                                     </p>
                                 @endif

@@ -30,6 +30,7 @@
                             <label for="slug" class="block text-sm font-medium text-gray-700 mb-1.5">Slug <span class="text-gray-400 font-normal">(auto-generated)</span></label>
                             <input type="text" id="slug" name="slug" value="{{ old('slug') }}" placeholder="e.g. non-tear-media"
                                    class="w-full px-4 py-2.5 border rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition {{ $errors->has('slug') ? 'border-red-400' : 'border-gray-300' }}" />
+                            <p class="mt-1 text-[11px] text-gray-500">Generated URL: <code>/products/{slug}</code> and <code>/{slug}</code></p>
                             @error('slug') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
 

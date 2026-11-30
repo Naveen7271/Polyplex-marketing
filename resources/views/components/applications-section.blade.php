@@ -129,15 +129,15 @@
 
         {{-- Section Title: Eyebrow, Montserrat Bold Centered Heading & Subtitle --}}
         <div class="text-center max-w-4xl mx-auto mb-8 sm:mb-12 lg:mb-[37px]">
-            <p class="font-heading text-xs sm:text-sm font-[500] uppercase tracking-[0.22em] text-slate-800 mb-3">
+            <p class="font-heading text-xs sm:text-[16px] font-[500] uppercase tracking-[0.22em] text-[#000000] mb-3">
                 APPLICATIONS
             </p>
             <h2
-                class="font-heading font-[700] text-2xl sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight leading-tight max-w-[280px] sm:max-w-none mx-auto">
+                class="font-heading font-[700] text-[32px] sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight leading-tight max-w-[280px] sm:max-w-none mx-auto">
                 Choose the Media. Create the Application.
             </h2>
             <p
-                class="mt-4 font-sans text-sm sm:text-[15px] lg:text-[16px] font-normal text-slate-800 leading-relaxed max-w-3xl mx-auto">
+                class="mt-4 font-sans text-[16px] sm:text-[15px] lg:text-[16px] font-[500] text-[#000000] leading-relaxed max-w-3xl mx-auto">
                 Every project asks something different of print media—visual impact, flexibility, handling strength,
                 dimensional stability or ease of use. Discover products through the applications you want to create.
             </p>
@@ -180,7 +180,7 @@
 
                                 {{-- Thumbnail Image --}}
                                 <div
-                                    class="w-full h-[220px] min-[400px]:h-[240px] sm:w-36 sm:h-36 lg:w-[218px] lg:h-[225px] shrink-0 rounded-lg sm:rounded-none overflow-hidden shadow-xs bg-slate-100 relative">
+                                    class="w-full h-[318px] min-[400px]:h-[240px] sm:w-36 sm:h-36 lg:w-[218px] lg:h-[225px] shrink-0 rounded-lg sm:rounded-none overflow-hidden shadow-xs bg-slate-100 relative">
                                     @if ($appImg)
                                         <img src="{{ $appImg }}" alt="{{ $app['alt'] }}"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -217,7 +217,7 @@
 
             {{-- Next Arrow Button --}}
             <button id="apps-next-btn" type="button"
-                class="absolute right-2 sm:right-4 lg:right-5 top-[125px] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0b2b4e] rounded-full shadow-lg flex items-center justify-center transition-all z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none cursor-pointer border border-slate-100"
+                class="absolute right-2 sm:right-4 lg:right-5 top-[310px] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0b2b4e] rounded-full shadow-lg flex items-center justify-center transition-all z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none cursor-pointer border border-slate-100"
                 aria-label="Next Applications">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

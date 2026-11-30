@@ -188,7 +188,7 @@ class AboutPageTest extends TestCase
     }
 
     /**
-     * Test that the geographic distribution section renders with title, toggle buttons, legend and world map.
+     * Test that the geographic distribution section renders with title, tabs, legend, stats, and interactive map containers.
      */
     public function test_about_page_renders_geographic_distribution_section(): void
     {
@@ -196,15 +196,18 @@ class AboutPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Verify section container and heading
+        // Verify section container, symbol, and heading
         $response->assertSee('id="about-distribution-section"', false);
+        $response->assertSee('id="geo-pin-glyph"', false);
         $response->assertSee('Our Geographic Distribution');
 
-        // Verify World / India toggle buttons
-        $response->assertSee('id="geo-toggle-world"', false);
-        $response->assertSee('id="geo-toggle-india"', false);
+        // Verify World / India tabs and panels
+        $response->assertSee('id="geo-tab-world"', false);
+        $response->assertSee('id="geo-tab-india"', false);
+        $response->assertSee('id="geo-panel-world"', false);
+        $response->assertSee('id="geo-panel-india"', false);
 
-        // Verify narrative headline and legend items from design reference
+        // Verify World view heading and legend
         $response->assertSee('Rooted Locally.');
         $response->assertSee('Respected Globally.');
         $response->assertSee('Global footprint spanning');
@@ -212,8 +215,17 @@ class AboutPageTest extends TestCase
         $response->assertSee('India: Our');
         $response->assertSee('Manufacturing Hub');
 
-        // Verify world map background image
-        $response->assertSee('about-distribution-world.jpg');
+        // Verify India view heading and stats
+        $response->assertSee('National Scale.');
+        $response->assertSee('Regional Strength.');
+        $response->assertSee('India: Our Manufacturing Hub');
+        $response->assertSee('9 Manufacturing Locations');
+        $response->assertSee('2 R&amp;D Facilities', false);
+        $response->assertSee('12 Distribution &amp; Conversion Centres', false);
+
+        // Verify interactive dot-map containers
+        $response->assertSee('data-map="world"', false);
+        $response->assertSee('data-map="india"', false);
     }
 
     /**

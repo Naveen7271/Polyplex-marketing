@@ -372,7 +372,7 @@
         'non-tear-media' => [
             'title' => 'Non-Tear Media',
             'banner' => 'images/products/banner-non-tear.jpg',
-            'badgeHeading' => "Durability that goes\nBeyond Paper",
+            'badgeHeading' => "Durability that\n goes Beyond Paper",
             'badgeSubtitle' => "Durable Print Media for\nDemanding Digital Applications",
             'paragraphs' => [
                 'Non-Tear Films are designed for applications where printed materials need to withstand regular handling while maintaining their appearances and useability.',
@@ -493,13 +493,19 @@
         }
         if ($dbProduct->relationLoaded('brands')) {
             $product['brands'] = $dbProduct->brands->map(function ($b) {
+                $rawUrl = trim((string) ($b->url ?? ''));
+                $targetSlug = $b->slug ?: \Illuminate\Support\Str::slug($b->name);
+                $resolvedUrl = ($rawUrl !== '' && ! str_starts_with($rawUrl, '#'))
+                    ? (str_starts_with($rawUrl, 'http') ? $rawUrl : url($rawUrl))
+                    : route('products.show', $targetSlug);
+
                 return [
                     'id' => $b->slug ?? (string) $b->id,
                     'name' => $b->name,
                     'subtitle' => $b->subtitle,
                     'logo' => $b->logo,
                     'alt' => $b->alt ?? $b->name,
-                    'url' => $b->url ?? ('#' . ($b->slug ?? (string) $b->id)),
+                    'url' => $resolvedUrl,
                 ];
             })->toArray();
         }
@@ -561,11 +567,8 @@
         :brands="$product['brands'] ?? null" />
 
     {{-- Third Section of Individual Product Page: Key Benefits ("Where the Material Makes a Difference") --}}
-    <x-product-benefits-section
-        :title="$product['benefitsTitle'] ?? 'Where the Material Makes a Difference'"
-        :description="$product['benefitsDescription'] ?? null"
-        :overline="$product['benefitsOverline'] ?? 'KEY BENEFITS'"
-        :benefits="$product['benefits'] ?? null" />
+    <x-product-benefits-section :title="$product['benefitsTitle'] ?? 'Where the Material Makes a Difference'"
+        :description="$product['benefitsDescription'] ?? null" :overline="$product['benefitsOverline'] ?? 'KEY BENEFITS'" :benefits="$product['benefits'] ?? null" />
 
     {{-- Fourth Section of Individual Product Page: Compatible Technologies --}}
     <x-product-technologies-section :title="$product['technologiesTitle'] ?? 'Compatible Technologies'"

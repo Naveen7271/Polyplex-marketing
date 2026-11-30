@@ -25,15 +25,15 @@
                #04060c;"
     aria-labelledby="testimonials-heading">
 
-    <div class="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-3 sm:px-4 lg:px-8">
 
         {{-- Centered Section Header --}}
         <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <p class="font-heading text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] text-white/85 mb-3">
+            <p class="font-heading text-xs sm:text-[16px] font-[500] uppercase tracking-[0.22em] text-white/85 mb-3">
                 TESTIMONIALS
             </p>
             <h2 id="testimonials-heading"
-                class="font-heading font-bold text-2xl sm:text-3xl lg:text-[34px] text-white tracking-tight leading-tight">
+                class="font-heading font-[700] text-[32px] sm:text-[32px] lg:text-[34px] text-white tracking-tight leading-tight">
                 Real Applications. Customer Experiences.
             </h2>
         </div>
@@ -43,7 +43,7 @@
             @foreach ($testimonials as $testimonial)
                 <div class="bg-[#F3F3F3] rounded-[4px] p-7 sm:p-8 lg:px-9 lg:py-8 flex flex-col justify-between shadow-lg">
                     {{-- Quote --}}
-                    <p class="font-sans text-[#1E1E1E] text-[14.5px] sm:text-[15px] leading-[1.65] font-normal mb-6">
+                    <p class="font-sans text-[#1E1E1E] text-[16px] sm:text-[16px] leading-[1.65] font-normal mb-6">
                         “{{ $testimonial['quote'] }}”
                     </p>
 
@@ -62,10 +62,10 @@
                             </div>
                         @endif
                         <div>
-                            <h3 class="font-heading font-bold text-[#111111] text-[16px] sm:text-[17px] leading-snug">
+                            <h3 class="font-heading font-[600] text-[#111111] text-[20px] sm:text-[17px] leading-snug">
                                 {{ $testimonial['author'] }}
                             </h3>
-                            <p class="font-sans text-[11.5px] text-slate-600 font-normal mt-0.5">
+                            <p class="font-heading text-[11px] text-[#000000] font-[500] mt-0.5">
                                 {{ $testimonial['company'] }}
                             </p>
                         </div>

@@ -154,24 +154,24 @@
 
                         {{-- Text Container --}}
                         <div class="grow">
-                            <h3 class="font-heading text-base sm:text-lg lg:text-[28px] font-[600] text-[#0E4174] tracking-tight leading-snug">
+                            <h3 class="font-heading text-[21px] sm:text-[22px] lg:text-[28px] font-[600] text-[#0E4174] tracking-tight leading-snug">
                                 {{ $cap['title'] }}
                             </h3>
-                            <p class="font-sans text-[16px] font-[500] sm:text-[16px] text-[#000000] mt-0.5 max-w-[729px] leading-relaxed">
+                            <p class="font-sans text-[14px] sm:text-[15px] lg:text-[16px] font-[500] text-[#000000] mt-2 sm:mt-0.5 max-w-[729px] leading-relaxed">
                                 {{ $cap['description'] }}
                             </p>
                         </div>
                     </div>
 
-                    {{-- Images Container: Aligned with heading/description left edge; next card slides over it --}}
+                    {{-- Images Container: Aligned with heading/description left edge; side-by-side on mobile too --}}
                     <div 
                         class="capability-images bg-white pt-2 pb-6 sm:pb-8 sm:pl-16"
                         data-index="{{ $cap['index'] }}"
                     >
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                        <div class="grid grid-cols-2 gap-3 sm:gap-6">
                             
                             {{-- Image A --}}
-                            <div class="relative w-full max-w-[546px] h-[200px] min-[400px]:h-[240px] sm:h-[282px] overflow-hidden shadow-xs bg-slate-100 group">
+                            <div class="relative w-full max-w-[546px] aspect-[16/10] lg:aspect-auto lg:h-[282px] overflow-hidden shadow-xs bg-slate-100 group">
                                 @if ($customImgA)
                                     <img src="{{ $customImgA }}" alt="{{ $cap['title'] }} specimen 1" width="546" height="282" class="w-full h-full object-cover">
                                 @else
@@ -184,7 +184,7 @@
                             </div>
 
                             {{-- Image B --}}
-                            <div class="relative w-full max-w-[546px] h-[200px] min-[400px]:h-[240px] sm:h-[282px] overflow-hidden shadow-xs bg-slate-100 group">
+                            <div class="relative w-full max-w-[546px] aspect-[16/10] lg:aspect-auto lg:h-[282px] overflow-hidden shadow-xs bg-slate-100 group">
                                 @if ($customImgB)
                                     <img src="{{ $customImgB }}" alt="{{ $cap['title'] }} specimen 2" width="546" height="282" class="w-full h-full object-cover">
                                 @else

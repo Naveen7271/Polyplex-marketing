@@ -44,7 +44,7 @@ Pass a custom title or technologies array via props:
         {{-- Section Heading: Montserrat Bold Centered Navy --}}
         <div class="text-center mb-8 sm:mb-10 lg:mb-12">
             <h2 id="compatible-technologies-heading"
-                class="font-heading font-[700] text-[26px] sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight">
+                class="font-heading font-[700] text-[26px] sm:text-[28px] lg:text-[32px] text-[#0E4174] tracking-tight">
                 {{ $title }}
             </h2>
         </div>
@@ -60,20 +60,22 @@ Pass a custom title or technologies array via props:
         @endphp
 
         {{-- Floating White Card with Divided Technology Items --}}
-        <div class="bg-white rounded-[10px] shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-slate-100/80 px-5 py-4 sm:px-8 sm:py-6">
+        <div
+            class="bg-white rounded-[10px] shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-slate-100/80 px-5 py-4 sm:px-8 sm:py-6">
             <div class="{{ $gridClasses }}">
                 @foreach ($items as $tech)
                     <div id="tech-card-{{ $tech['id'] }}"
                         class="flex items-center justify-start sm:justify-center gap-4 py-4 sm:py-2 px-4 sm:px-6">
                         <div class="shrink-0 flex items-center justify-center">
                             @if (!empty($tech['icon'] ?? $tech['image']))
-                                <img src="{{ asset($tech['icon'] ?? $tech['image']) }}" alt="{{ $tech['alt'] ?? $tech['title'] }}"
-                                    class="h-11 w-auto max-w-[84px] object-contain"
+                                <img src="{{ asset($tech['icon'] ?? $tech['image']) }}"
+                                    alt="{{ $tech['alt'] ?? $tech['title'] }}" class="h-11 w-auto max-w-[84px] object-contain"
                                     loading="lazy" />
                             @endif
                         </div>
 
-                        <h3 class="font-heading font-[600] text-[15px] sm:text-[16px] text-[#0E4174] leading-snug text-left">
+                        <h3
+                            class="font-heading font-[600] text-[15px] sm:text-[18px] text-[#0E4174] leading-snug text-left">
                             {{ $tech['title'] }}
                         </h3>
                     </div>

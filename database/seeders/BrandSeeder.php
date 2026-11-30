@@ -53,6 +53,227 @@ class BrandSeeder extends Seeder
                         'sort_order' => 5,
                     ],
                 ],
+                'product_catalog' => [
+                    [
+                        'name' => 'Matte Non-Tear Media',
+                        'slug' => 'matte-non-tear-media',
+                        'sort_order' => 1,
+                        'products' => [
+                            [
+                                'name' => 'NovaLife Matte 125',
+                                'order_code' => 'NLM 125',
+                                'tags' => ['HP Indigo', 'Dry Toner', 'Offset'],
+                                'headline' => 'Tear-Resistant Matte Synthetic Film for Photobooks, Certificates & Commercial Print',
+                                'description' => 'NovaLife Matte 125 (NLM 125) is a bright white matte-coated polyester non-tear media engineered for crisp text, vibrant colour reproduction and high handling durability across leading digital and offset printing systems.',
+                                'features' => [
+                                    'Bright White Matte Coating: Delivers sharp text, deep blacks and rich photographic reproduction without glare.',
+                                    'Superior Tear Resistance: Polyester film core prevents tearing during frequent handling and binding.',
+                                    'Water & Stain Proof: Impervious to moisture, grease and spills without requiring thermal lamination.',
+                                    'Static-Controlled Surface: Supports smooth single-sheet feeding on high-speed digital production presses.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '125 ± 5 micron'],
+                                    ['label' => 'Weight (Grammage)', 'value' => '170 ± 10 GSM'],
+                                    ['label' => 'Surface Finish', 'value' => 'Bright White Matte'],
+                                    ['label' => 'Back Finish', 'value' => 'Matte Printable'],
+                                    ['label' => 'Coated Side', 'value' => 'Both Sides – Duplex Printing'],
+                                    ['label' => 'Ink / Press Compatibility', 'value' => 'HP Indigo, Dry Toner & Offset'],
+                                    ['label' => 'Shelf-Life', 'value' => 'One year from manufacturing when stored in original packaging at 20–25°C and 50–55% RH.'],
+                                    ['label' => 'Availability', 'value' => 'A4; A3; SRA3 (320mm × 450mm); 330mm × 482mm; custom sheet sizes on request.'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Compatible with HP Indigo digital presses, dry toner production printers and compatible sheetfed offset presses.',
+                                    'Verify fuser temperature and media thickness profile before starting production runs.',
+                                    'Use recommended static-eliminator settings for uninterrupted high-speed sheet feeding.',
+                                ],
+                                'durability_notes' => [
+                                    'Acclimatise media in the printing environment for 24 hours before use.',
+                                    'Handle sheets by the edges with clean hands to avoid fingerprints or oil marks.',
+                                    'Store unused sheets flat in original packaging at 20–25°C and 50–55% RH.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 1,
+                            ],
+                            [
+                                'name' => 'NovaLife Matte 175',
+                                'order_code' => 'NLM 175',
+                                'tags' => ['HP Indigo', 'Dry Toner', 'Offset'],
+                                'headline' => 'Medium-Weight Matte Non-Tear Synthetic Paper for Menus, Manuals & ID Cards',
+                                'description' => 'NovaLife Matte 175 delivers balanced rigidity and double-sided printability for restaurant menus, training manuals, tags and durable commercial collateral.',
+                                'features' => [
+                                    'Balanced Sheet Rigidity: Ideal stiffness for lay-flat menus, tags and multi-page technical guides.',
+                                    'Double-Sided Coating: Supports rich duplex printing with crisp micro-text legibility.',
+                                    'Chemical & Oil Resistant: Easy to wipe clean without smudging or delamination.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '175 ± 7 micron'],
+                                    ['label' => 'Weight (Grammage)', 'value' => '235 ± 12 GSM'],
+                                    ['label' => 'Surface Finish', 'value' => 'Bright White Matte'],
+                                    ['label' => 'Coated Side', 'value' => 'Both Sides – Duplex Printing'],
+                                    ['label' => 'Ink / Press Compatibility', 'value' => 'HP Indigo, Dry Toner & Offset'],
+                                    ['label' => 'Shelf-Life', 'value' => 'One year from manufacturing when stored in original packaging at 20–25°C and 50–55% RH.'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Certified for HP Indigo presses and compatible production dry toner engines.',
+                                    'Confirm heavy-media fuser speed settings for optimal toner adhesion.',
+                                ],
+                                'durability_notes' => [
+                                    'Acclimatise media in the printing environment for 24 hours before use.',
+                                    'Allow printed stacks to cool flat before guillotining or creasing.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 2,
+                            ],
+                            [
+                                'name' => 'NovaLife Matte 250',
+                                'order_code' => 'NLM 250',
+                                'tags' => ['HP Indigo', 'Dry Toner'],
+                                'headline' => 'Heavyweight Matte Non-Tear Media for Certificates, Covers & Loyalty Cards',
+                                'description' => 'NovaLife Matte 250 provides board-like firmness with an unbreakable synthetic core for premium covers, gift cards, certificates and heavy-duty field manuals.',
+                                'features' => [
+                                    'High-Rigidity Board Feel: Delivers crisp structural stiffness without paper brittleness.',
+                                    'Archival Longevity: Resists yellowing, tearing and edge curling over extended use.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '250 ± 10 micron'],
+                                    ['label' => 'Weight (Grammage)', 'value' => '335 ± 15 GSM'],
+                                    ['label' => 'Surface Finish', 'value' => 'Bright White Matte'],
+                                    ['label' => 'Coated Side', 'value' => 'Both Sides – Duplex Printing'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Recommended for commercial presses rated for 300+ GSM synthetic substrates.',
+                                ],
+                                'durability_notes' => [
+                                    'Score lightly before folding to ensure sharp, clean creases.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 3,
+                            ],
+                        ],
+                    ],
+                    [
+                        'name' => 'Gloss Non-Tear Media',
+                        'slug' => 'gloss-non-tear-media',
+                        'sort_order' => 2,
+                        'products' => [
+                            [
+                                'name' => 'NovaLife Gloss 125',
+                                'order_code' => 'NLG 125',
+                                'tags' => ['HP Indigo', 'Dry Toner'],
+                                'headline' => 'High-Gloss Synthetic Film for Vibrant Photo Books & Promotional Prints',
+                                'description' => 'NovaLife Gloss 125 offers a smooth high-gloss print surface with complete tear and moisture resistance for photo albums, brochures and retail lookbooks.',
+                                'features' => [
+                                    'High-Gloss Finish: Produces vivid colours, deep blacks and photographic shine.',
+                                    'No Lamination Needed: Built-in moisture and scuff resistance reduces post-press steps.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '125 ± 5 micron'],
+                                    ['label' => 'Weight (Grammage)', 'value' => '170 ± 10 GSM'],
+                                    ['label' => 'Surface Finish', 'value' => 'High Gloss White'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Compatible with HP Indigo and dry toner production printing platforms.',
+                                ],
+                                'durability_notes' => [
+                                    'Store unused media horizontally in original sealed packaging.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 1,
+                            ],
+                            [
+                                'name' => 'NovaLife Gloss 175',
+                                'order_code' => 'NLG 175',
+                                'tags' => ['HP Indigo', 'Dry Toner'],
+                                'headline' => 'Heavyweight High-Gloss Non-Tear Media for Premium Photo Albums & Catalogues',
+                                'description' => 'NovaLife Gloss 175 combines a brilliant gloss finish with the strength of synthetic polyester film for photo books, luxury menus and long-life promotional prints.',
+                                'features' => [
+                                    'Photographic Colour Depth: Enhances skin tones, contrast and fine details.',
+                                    'Water & Tear Proof: Designed for high-touch albums and hospitality collateral.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '175 ± 7 micron'],
+                                    ['label' => 'Weight (Grammage)', 'value' => '235 ± 12 GSM'],
+                                    ['label' => 'Surface Finish', 'value' => 'High Gloss White'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Compatible with HP Indigo and dry toner digital production presses.',
+                                ],
+                                'durability_notes' => [
+                                    'Allow printed sheets to cool flat before trimming or binding.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 2,
+                            ],
+                        ],
+                    ],
+                    [
+                        'name' => 'Metallic & Specialty Media',
+                        'slug' => 'metallic-specialty-media',
+                        'sort_order' => 3,
+                        'products' => [
+                            [
+                                'name' => 'NovaLife Pearl Gold 175',
+                                'order_code' => 'NLPG 175',
+                                'tags' => ['HP Indigo', 'Dry Toner'],
+                                'headline' => 'Pearlescent Gold Non-Tear Media for Luxury Invitations, Certificates & Packaging',
+                                'description' => 'NovaLife Pearl Gold 175 adds an elegant metallic shimmer to tear-resistant synthetic film for high-value event invitations, diplomas and premium brand collateral.',
+                                'features' => [
+                                    'Distinctive Metallic Sheen: Elevates wedding albums, certificates and luxury cards.',
+                                    'Tear & Moisture Resistant: Maintains pristine metallic finish through handling.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Base', 'value' => 'Biaxially Oriented Polyester Film'],
+                                    ['label' => 'Thickness', 'value' => '175 ± 7 micron'],
+                                    ['label' => 'Surface Finish', 'value' => 'Pearl Gold Metallic'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Supports white ink under-printing on HP Indigo and CMYK dry toner presses.',
+                                ],
+                                'durability_notes' => [
+                                    'Handle by edges and store at 20–25°C and 50–55% RH.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 1,
+                            ],
+                        ],
+                    ],
+                    [
+                        'name' => 'Self-Adhesive Non-Tear Media',
+                        'slug' => 'self-adhesive-non-tear-media',
+                        'sort_order' => 4,
+                        'products' => [
+                            [
+                                'name' => 'NovaLife Permanent Matte 125',
+                                'order_code' => 'NLPM 125',
+                                'tags' => ['HP Indigo', 'Dry Toner'],
+                                'headline' => 'Self-Adhesive Non-Tear Synthetic Sheet for Durable Asset & Product Labelling',
+                                'description' => 'NovaLife Permanent Matte 125 pairs a tear-resistant matte synthetic facestock with a high-tack permanent adhesive for industrial tags, drum labels and outdoor signage.',
+                                'features' => [
+                                    'High-Tack Permanent Adhesive: Adheres reliably to metal, glass, plastic and carton surfaces.',
+                                    'Weather & Abrasion Resistant: Resists moisture, oils and tearing in demanding environments.',
+                                ],
+                                'specifications' => [
+                                    ['label' => 'Facestock', 'value' => '125 micron Matte Polyester Film'],
+                                    ['label' => 'Adhesive', 'value' => 'Permanent Acrylic High-Tack'],
+                                    ['label' => 'Release Liner', 'value' => 'Siliconised Kraft Paper'],
+                                ],
+                                'compatibility_notes' => [
+                                    'Tested for sheetfed HP Indigo and compatible dry toner laser presses.',
+                                ],
+                                'durability_notes' => [
+                                    'Apply to clean, dry surfaces and allow 24 hours for full bond strength.',
+                                ],
+                                'literature_url' => '#download-brochure',
+                                'sort_order' => 1,
+                            ],
+                        ],
+                    ],
+                ],
             ],
             'novajet' => [
                 'name' => 'NovaJet',
@@ -428,6 +649,9 @@ class BrandSeeder extends Seeder
             $compatibilities = $data['compatibilities'] ?? [];
             unset($data['compatibilities']);
 
+            $productCatalog = $data['product_catalog'] ?? [];
+            unset($data['product_catalog']);
+
             $brand = Brand::updateOrCreate(['slug' => $data['slug']], $data);
             $brands[$key] = $brand;
 
@@ -441,6 +665,23 @@ class BrandSeeder extends Seeder
             $brand->compatibilities()->delete();
             foreach ($compatibilities as $c) {
                 $brand->compatibilities()->create($c);
+            }
+
+            // Re-seed brand product catalog categories & SKUs
+            if (! empty($productCatalog)) {
+                $brand->brandProducts()->delete();
+                $brand->productCategories()->delete();
+
+                foreach ($productCatalog as $catData) {
+                    $products = $catData['products'] ?? [];
+                    unset($catData['products']);
+
+                    $category = $brand->productCategories()->create($catData);
+                    foreach ($products as $productData) {
+                        $productData['brand_id'] = $brand->id;
+                        $category->products()->create($productData);
+                    }
+                }
             }
         }
 

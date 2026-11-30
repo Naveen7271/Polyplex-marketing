@@ -5,12 +5,15 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBrandCompatibilityController;
 use App\Http\Controllers\Admin\AdminBrandController;
 use App\Http\Controllers\Admin\AdminBrandFeatureController;
+use App\Http\Controllers\Admin\AdminBrandProductCategoryController;
+use App\Http\Controllers\Admin\AdminBrandProductController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
 use App\Http\Controllers\Admin\AdminProductBrandController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Models\Brand;
+use App\Models\Product;
 use App\Support\BlogData;
 use App\Support\NewsData;
 use Illuminate\Http\Request;
@@ -51,6 +54,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/', [AdminBrandCompatibilityController::class, 'store'])->name('store');
             Route::put('{compatibility}', [AdminBrandCompatibilityController::class, 'update'])->name('update');
             Route::delete('{compatibility}', [AdminBrandCompatibilityController::class, 'destroy'])->name('destroy');
+        });
+
+        // Brand Product Catalog Categories & Products (nested)
+        Route::prefix('brands/{brand}/product-categories')->name('brands.product-categories.')->group(function () {
+            Route::post('/', [AdminBrandProductCategoryController::class, 'store'])->name('store');
+            Route::put('{category}', [AdminBrandProductCategoryController::class, 'update'])->name('update');
+            Route::delete('{category}', [AdminBrandProductCategoryController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('brands/{brand}/brand-products')->name('brands.products.')->group(function () {
+            Route::post('/', [AdminBrandProductController::class, 'store'])->name('store');
+            Route::put('{brandProduct}', [AdminBrandProductController::class, 'update'])->name('update');
+            Route::delete('{brandProduct}', [AdminBrandProductController::class, 'destroy'])->name('destroy');
         });
 
         // Product Brands (attach / detach / create)
@@ -371,13 +387,17 @@ Route::get('/novatrace', function () {
     return view('products.brand', ['slug' => 'novatrace']);
 })->name('products.novatrace');
 
-// Dynamic fallback route for brands created in the admin panel
+// Dynamic fallback route for brands and products created in the admin panel
 Route::get('/{slug}', function (string $slug) {
     $normalizedSlug = strtolower($slug);
 
     try {
         if (Schema::hasTable('brands') && Brand::where('slug', $normalizedSlug)->exists()) {
             return view('products.brand', ['slug' => $normalizedSlug]);
+        }
+
+        if (Schema::hasTable('products') && Product::where('slug', $normalizedSlug)->exists()) {
+            return view('products.show', ['slug' => $normalizedSlug]);
         }
     } catch (Throwable) {
         // Fall through to 404 when database is unavailable

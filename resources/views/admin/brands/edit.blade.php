@@ -512,6 +512,300 @@
             </div>
         </div>
 
+        {{-- SECTION 6: Brand Product Catalog (Categories & Expandable Product SKUs) --}}
+        <div class="pt-6 border-t border-gray-200 space-y-6" id="brand-catalog-admin">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                    <h3 class="text-lg font-bold text-gray-900">Brand Product Catalog (Categories &amp; Expandable Spec Sheets)</h3>
+                </div>
+                <p class="text-sm text-gray-500 mt-0.5">Manage the filter tabs (categories) and expandable product specification sheets displayed after Key Features on the {{ $brand->name }} page.</p>
+            </div>
+
+            {{-- 6A. Catalog Categories --}}
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 space-y-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-900">Catalog Categories (Filter Tabs)</h4>
+
+                <form action="{{ route('admin.brands.product-categories.store', $brand) }}" method="POST" class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+                    @csrf
+                    <div class="flex-1 min-w-0">
+                        <label for="catalog_category_name" class="block text-xs text-gray-600 mb-1">Category Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="catalog_category_name" name="name" required placeholder="e.g. Matte Non-Tear Media"
+                               class="w-full px-3.5 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                    </div>
+                    <div class="w-full sm:w-24">
+                        <label for="catalog_category_sort" class="block text-xs text-gray-600 mb-1">Order</label>
+                        <input type="number" id="catalog_category_sort" name="sort_order" value="{{ $brand->productCategories->count() + 1 }}" min="0"
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                    </div>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer shrink-0">
+                        + Add Category
+                    </button>
+                </form>
+
+                @if($brand->productCategories->isEmpty())
+                    <p class="text-xs text-gray-400 py-2">No catalog categories added yet. Add categories above to create filter tabs.</p>
+                @else
+                    <div class="divide-y divide-gray-100 border border-gray-200 rounded-lg overflow-hidden">
+                        @foreach($brand->productCategories as $category)
+                            <div class="p-3 bg-gray-50/40 flex flex-col sm:flex-row sm:items-center gap-2">
+                                <form action="{{ route('admin.brands.product-categories.update', [$brand, $category]) }}" method="POST"
+                                      class="flex-1 min-w-0 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                                    @csrf
+                                    @method('PUT')
+                                    <input type="number" name="sort_order" value="{{ $category->sort_order }}" min="0"
+                                           class="w-full sm:w-16 px-2.5 py-1.5 bg-white border border-gray-300 rounded text-xs text-center shrink-0" />
+                                    <input type="text" name="name" value="{{ $category->name }}" required
+                                           class="flex-1 min-w-0 px-3 py-1.5 bg-white border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-indigo-600" />
+                                    <span class="text-xs text-gray-500 px-2 shrink-0">{{ $category->products->count() }} products</span>
+                                    <button type="submit"
+                                            class="px-3 py-1.5 bg-[#0E4174] hover:bg-[#0b3360] text-white text-xs font-semibold rounded transition-colors cursor-pointer shrink-0">
+                                        Save
+                                    </button>
+                                </form>
+                                <form action="{{ route('admin.brands.product-categories.destroy', [$brand, $category]) }}" method="POST" class="shrink-0"
+                                      onsubmit="return confirm('Delete category &quot;{{ addslashes($category->name) }}&quot; and all products inside it?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="w-full sm:w-auto px-3 py-1.5 text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 rounded border border-red-200 transition-colors cursor-pointer">
+                                        Remove
+                                    </button>
+                                </form>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            {{-- 6B. Add New Brand Product SKU --}}
+            <div class="bg-gradient-to-r from-indigo-50/70 to-slate-50 border border-indigo-200 rounded-xl p-5 shadow-sm space-y-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-900">Add Brand Product / Spec Sheet</h4>
+
+                <form action="{{ route('admin.brands.products.store', $brand) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Product Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" required placeholder="e.g. NovaLife Matte 125"
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Category</label>
+                            <select name="brand_product_category_id"
+                                    class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                                <option value="">-- Uncategorized --</option>
+                                @foreach($brand->productCategories as $cat)
+                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Order Code</label>
+                            <input type="text" name="order_code" placeholder="e.g. NLM 125"
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Compatibility Badges (comma-separated)</label>
+                            <input type="text" name="tags_text" placeholder="e.g. HP Indigo, Dry Toner, Offset"
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Sort Order</label>
+                            <input type="number" name="sort_order" value="{{ $brand->brandProducts->count() + 1 }}" min="0"
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Expanded Headline</label>
+                            <input type="text" name="headline" placeholder="e.g. Tear-Resistant Matte Synthetic Paper for High-Durability Digital Printing"
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Overview Description</label>
+                            <textarea name="description" rows="2" placeholder="Detailed overview paragraph displayed at top of expanded product sheet..."
+                                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-y"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Features (one bullet per line; supports <code>Title: Details</code>)</label>
+                            <textarea name="features_text" rows="4" placeholder="Bright White Matte Coating: Delivers crisp text and rich colours.&#10;Tear &amp; Water Resistant: Survives frequent handling."
+                                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-y"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Specifications (one per line: <code>Label | Value</code> or <code>Label: Value</code>)</label>
+                            <textarea name="specifications_text" rows="4" placeholder="Base | Biaxially Oriented Polyester Film&#10;Thickness | 125 micron&#10;Weight (Grammage) | 165 ± 10 GSM"
+                                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-y"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Ink &amp; Printer Compatibility (one bullet per line)</label>
+                            <textarea name="compatibility_notes_text" rows="3" placeholder="Compatible with HP Indigo digital presses and dry toner laser engines."
+                                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-y"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Media Durability, Usage &amp; Storage (one bullet per line)</label>
+                            <textarea name="durability_notes_text" rows="3" placeholder="Acclimatise media in printing environment for 24 hours before use."
+                                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-y"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Upload Literature PDF</label>
+                            <input type="file" name="literature_file" accept=".pdf,.doc,.docx,.zip"
+                                   class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer border border-gray-300 rounded-lg p-1.5 bg-white" />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Or Literature Link / Path</label>
+                            <input type="text" name="literature_url" placeholder="#download-brochure or https://..."
+                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+                        </div>
+                    </div>
+                    <div>
+                        <button type="submit"
+                                class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer">
+                            + Add Brand Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {{-- 6C. Existing Brand Products List (with expandable edit forms) --}}
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-600">Configured Brand Products ({{ $brand->brandProducts->count() }})</h4>
+                </div>
+
+                @if($brand->brandProducts->isEmpty())
+                    <p class="text-sm text-gray-400 py-8 text-center">No brand products added yet for {{ $brand->name }}.</p>
+                @else
+                    <div class="divide-y divide-gray-200">
+                        @foreach($brand->brandProducts as $bp)
+                            <div class="p-4 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="space-y-1">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-semibold text-sm text-[#0E4174]">{{ $bp->name }}</span>
+                                            @if($bp->category)
+                                                <span class="px-2 py-0.5 text-[11px] font-medium bg-indigo-50 text-indigo-700 rounded border border-indigo-200">{{ $bp->category->name }}</span>
+                                            @endif
+                                            @if($bp->order_code)
+                                                <span class="px-2 py-0.5 text-[11px] font-mono bg-gray-100 text-gray-700 rounded border border-gray-200">{{ $bp->order_code }}</span>
+                                            @endif
+                                        </div>
+                                        @if(!empty($bp->tags))
+                                            <p class="text-xs text-gray-500">Tags: {{ implode(', ', $bp->tags) }}</p>
+                                        @endif
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button type="button"
+                                                onclick="document.getElementById('edit-bp-{{ $bp->id }}').classList.toggle('hidden')"
+                                                class="px-3 py-1.5 text-xs font-semibold text-[#0E4174] bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors cursor-pointer">
+                                            Edit Details
+                                        </button>
+                                        <form action="{{ route('admin.brands.products.destroy', [$brand, $bp]) }}" method="POST"
+                                              onsubmit="return confirm('Remove product &quot;{{ addslashes($bp->name) }}&quot;?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="px-3 py-1.5 text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg border border-red-200 transition-colors cursor-pointer">
+                                                Remove
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <form id="edit-bp-{{ $bp->id }}" action="{{ route('admin.brands.products.update', [$brand, $bp]) }}" method="POST" enctype="multipart/form-data"
+                                      class="hidden pt-4 border-t border-gray-100 space-y-3 bg-gray-50/70 p-4 rounded-lg">
+                                    @csrf
+                                    @method('PUT')
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Product Name <span class="text-red-500">*</span></label>
+                                            <input type="text" name="name" value="{{ $bp->name }}" required
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Category</label>
+                                            <select name="brand_product_category_id" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm">
+                                                <option value="">-- Uncategorized --</option>
+                                                @foreach($brand->productCategories as $cat)
+                                                    <option value="{{ $cat->id }}" {{ $bp->brand_product_category_id === $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Order Code</label>
+                                            <input type="text" name="order_code" value="{{ $bp->order_code }}"
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                                        </div>
+                                        <div class="sm:col-span-3">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Compatibility Badges (comma-separated)</label>
+                                            <input type="text" name="tags_text" value="{{ implode(', ', $bp->tags ?? []) }}"
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Sort Order</label>
+                                            <input type="number" name="sort_order" value="{{ $bp->sort_order }}" min="0"
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                                        </div>
+                                        <div class="sm:col-span-2 lg:col-span-4">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Expanded Headline</label>
+                                            <input type="text" name="headline" value="{{ $bp->headline }}"
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                                        </div>
+                                        <div class="sm:col-span-2 lg:col-span-4">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Overview Description</label>
+                                            <textarea name="description" rows="2" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm resize-y">{{ $bp->description }}</textarea>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Features (one bullet per line)</label>
+                                            <textarea name="features_text" rows="4" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono resize-y">{{ implode("\n", $bp->features ?? []) }}</textarea>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Specifications (<code>Label | Value</code> per line)</label>
+                                            @php
+                                                $specLines = collect($bp->specifications ?? [])
+                                                    ->map(fn ($row) => ($row['label'] ?? '') . ' | ' . ($row['value'] ?? ''))
+                                                    ->implode("\n");
+                                            @endphp
+                                            <textarea name="specifications_text" rows="4" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono resize-y">{{ $specLines }}</textarea>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Ink &amp; Printer Compatibility (one bullet per line)</label>
+                                            <textarea name="compatibility_notes_text" rows="3" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs resize-y">{{ implode("\n", $bp->compatibility_notes ?? []) }}</textarea>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Media Durability, Usage &amp; Storage (one bullet per line)</label>
+                                            <textarea name="durability_notes_text" rows="3" class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs resize-y">{{ implode("\n", $bp->durability_notes ?? []) }}</textarea>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Replace Literature PDF</label>
+                                            <input type="file" name="literature_file" accept=".pdf,.doc,.docx,.zip"
+                                                   class="w-full text-xs text-gray-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:bg-indigo-50 file:text-indigo-700 border border-gray-300 rounded p-1 bg-white" />
+                                            @if($bp->literature_url)
+                                                <label class="inline-flex items-center gap-1.5 mt-1 text-xs text-red-600 cursor-pointer">
+                                                    <input type="checkbox" name="remove_literature" value="1" class="rounded text-red-600" />
+                                                    <span>Remove current literature</span>
+                                                </label>
+                                            @endif
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">Literature Link / Path</label>
+                                            <input type="text" name="literature_url" value="{{ $bp->literature_url }}"
+                                                   class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono" />
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit"
+                                                class="px-4 py-2 bg-[#0E4174] hover:bg-[#0b3360] text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer">
+                                            Save Product Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
+
     </div>
 
     <script>

@@ -164,8 +164,8 @@ or passed via the :categories prop.
 
             <div class="app-category-carousel" data-category-id="{{ $category['id'] }}" data-has-carousel="{{ $hasCarousel ? 'true' : 'false' }}">
                 {{-- Category Heading aligned with cards --}}
-                <div class="{{ $hasCarousel ? 'px-7 sm:px-10' : 'px-0 sm:px-10' }} mb-4 sm:mb-5">
-                    <h3 class="font-heading font-[700] text-[20px] sm:text-[22px] lg:text-[24px] text-[#0E4174] tracking-tight">
+                <div class="{{ $hasCarousel ? 'px-2 sm:px-5' : 'px-0 sm:px-5' }} mb-4 sm:mb-5">
+                    <h3 class="font-heading font-[700] text-[32px] sm:text-[32px] text-center lg:text-[24px] text-[#0E4174] tracking-tight">
                         {{ $category['title'] }}
                     </h3>
                 </div>
@@ -190,7 +190,7 @@ or passed via the :categories prop.
                                     $imgSrc = $resolveItemImage($item);
                                 @endphp
                                 <div class="app-cat-card bg-white rounded-[4px] border border-slate-200/90 p-2.5 sm:p-3 flex flex-col transition-shadow hover:shadow-md">
-                                    <div class="w-full aspect-[16/10] bg-slate-100 overflow-hidden rounded-[2px]">
+                                    <div class="w-full h-[285px] aspect-[16/10] bg-slate-100 overflow-hidden rounded-[2px]">
                                         @if ($imgSrc)
                                             <img src="{{ $imgSrc }}" alt="{{ $item['alt'] ?? $item['title'] }}"
                                                 class="w-full h-full object-cover object-center" loading="lazy" />
@@ -200,7 +200,7 @@ or passed via the :categories prop.
                                             </div>
                                         @endif
                                     </div>
-                                    <p class="mt-2.5 sm:mt-3 px-0.5 pb-0.5 font-sans font-[500] text-[13px] sm:text-[14px] text-[#1E1E1E] leading-snug">
+                                    <p class="mt-2.5 sm:mt-4 px-0.5 sm:px-2 pb-0.5 font-sans font-[600]  sm:text-[24px] lg:text-[20px] text-[#1E1E1E] leading-snug">
                                         {{ $item['title'] }}
                                     </p>
                                 </div>

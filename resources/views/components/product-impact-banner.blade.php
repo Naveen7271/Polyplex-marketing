@@ -58,33 +58,45 @@ Pass custom title, description, or bannerImage props:
 @endphp
 
 <section id="product-impact-banner"
-    class="relative w-full min-h-[315px] sm:min-h-[315px] lg:min-h-[315px] flex items-center bg-[#000000] overflow-hidden select-none"
+    class="relative w-full min-h-[514px] md:min-h-[315px] flex items-start md:items-center bg-[#020812] md:bg-[#000000] overflow-hidden select-none"
     aria-labelledby="product-impact-heading">
 
-    {{-- Optional Background Image anchored on the right side (cropped slightly past right edge to eliminate studio
-    margin) --}}
+    {{-- Optional Background Image: Bottom-aligned on Mobile, Right-anchored on Desktop --}}
     @if ($resolvedBannerUrl)
+        {{-- Mobile Image (Bottom Half Framed on Boy & House) --}}
+        <div class="md:hidden absolute inset-x-0 bottom-0 h-[62%] overflow-hidden pointer-events-none">
+            <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}"
+                class="w-full h-full object-cover object-[42%_60%] scale-[1.55] origin-[40%_65%]"
+                loading="lazy" />
+        </div>
+
+        {{-- Desktop Image (Right Side Anchored, Cropped Past Right Edge Margin) --}}
         <div
-            class="absolute inset-y-0 right-0 w-[85%] sm:w-[70%] md:w-[60%] lg:w-[56%] overflow-hidden pointer-events-none">
+            class="hidden md:block absolute inset-y-0 right-0 md:w-[60%] lg:w-[56%] overflow-hidden pointer-events-none">
             <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}" class="h-full max-w-none object-cover object-center"
                 style="width: 116%;" loading="lazy" />
         </div>
     @endif
 
-    {{-- Exact Right-to-Left Gradient Overlay --}}
-    <div class="absolute inset-0 pointer-events-none"
+    {{-- Mobile Gradient Overlay (Top Dark Navy fading cleanly into Bottom Image) --}}
+    <div class="md:hidden absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(180deg, #020812 0%, #0A2E52 38%, rgba(14, 65, 116, 0.72) 56%, rgba(14, 65, 116, 0.28) 100%);"
+        aria-hidden="true"></div>
+
+    {{-- Desktop Gradient Overlay (Exact Right-to-Left Gradient) --}}
+    <div class="hidden md:block absolute inset-0 pointer-events-none"
         style="background: linear-gradient(270deg, rgba(14, 65, 116, 0) 21.15%, #0E4174 50.01%, #000000 100%);"
         aria-hidden="true"></div>
 
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-8 md:py-16">
         <div class="max-w-xl">
             <h2 id="product-impact-heading"
-                class="font-heading font-[700] text-[24px] sm:text-[28px] lg:text-[32px] text-white tracking-tight leading-snug">
+                class="font-heading font-[700] text-[32px] sm:text-[32px] lg:text-[24px] text-white tracking-tight leading-snug">
                 {{ $title }}
             </h2>
 
             @if (!empty($description))
-                <p class="mt-3 sm:mt-4 font-sans font-normal text-[14px] sm:text-[15px] text-white/90 leading-relaxed">
+                <p class="mt-3 sm:mt-4 font-sans font-[500] text-[14px] sm:text-[16px] text-white/90 leading-relaxed">
                     {{ $description }}
                 </p>
             @endif

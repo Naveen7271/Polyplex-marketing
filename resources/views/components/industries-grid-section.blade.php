@@ -206,7 +206,7 @@ Customization:
 
                     {{-- Image Container with Inset Rounded Margins --}}
                     <div
-                        class="relative w-full aspect-[16/10] rounded-[6px] overflow-hidden bg-slate-100 mb-4 sm:mb-5 shrink-0 border border-slate-100">
+                        class="relative w-full  aspect-[16/10] rounded-[6px] overflow-hidden bg-slate-100 mb-4 sm:mb-5 h-[304.6px] shrink-0 border border-slate-100">
                         @if (!empty($industry['image']) && file_exists(public_path($industry['image'])))
                             <img src="{{ asset($industry['image']) }}" alt="{{ $industry['alt'] ?? $industry['title'] }}"
                                 class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"

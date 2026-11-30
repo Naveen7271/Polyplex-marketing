@@ -30,7 +30,7 @@
                     {{-- Social Icons --}}
                     <div class="flex items-center gap-5 pt-2 text-white">
                         {{-- LinkedIn --}}
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.linkedin.com/company/polyplexdigiprint/" target="_blank" rel="noopener noreferrer"
                             class="hover:text-slate-300 transition-colors" aria-label="LinkedIn">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                 <path
@@ -38,7 +38,7 @@
                             </svg>
                         </a>
                         {{-- Instagram --}}
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.instagram.com/polyplexdigiprint/?hl=en" target="_blank" rel="noopener noreferrer"
                             class="hover:text-slate-300 transition-colors" aria-label="Instagram">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                 <path
@@ -54,7 +54,7 @@
                             </svg>
                         </a>
                         {{-- Facebook --}}
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.facebook.com/polyplexdigiprint" target="_blank" rel="noopener noreferrer"
                             class="hover:text-slate-300 transition-colors" aria-label="Facebook">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                 <path
@@ -62,7 +62,7 @@
                             </svg>
                         </a>
                         {{-- YouTube --}}
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.youtube.com/@polyplexdigiprint" target="_blank" rel="noopener noreferrer"
                             class="hover:text-slate-300 transition-colors" aria-label="YouTube">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                 <path
@@ -111,29 +111,54 @@
             </div>
 
             {{-- Column 3: Products Links (lg:col-span-3) --}}
+            @php
+                $footerProducts = collect();
+                $footerBrands = collect();
+                try {
+                    if (\Illuminate\Support\Facades\Schema::hasTable('products')) {
+                        $footerProducts = \App\Models\Product::where('is_active', true)
+                            ->orderBy('sort_order')
+                            ->orderBy('id')
+                            ->get();
+                    }
+                    if (\Illuminate\Support\Facades\Schema::hasTable('brands')) {
+                        $footerBrands = \App\Models\Brand::orderBy('id')->get();
+                    }
+                } catch (\Throwable) {
+                    $footerProducts = collect();
+                    $footerBrands = collect();
+                }
+            @endphp
             <div class="lg:col-span-3">
                 <h3 class="font-heading font-bold text-white text-[16px] sm:text-[17px] mb-5">
                     <a href="{{ route('products') }}" class="hover:text-blue-300 transition-colors">Products</a>
                 </h3>
                 <ul class="space-y-3 font-sans text-[12.5px] sm:text-[13px] font-normal text-[#E5E5E5]">
-                    <li><a href="{{ route('products.show', 'non-tear-media') }}"
-                            class="hover:text-white transition-colors">Non-Tear Media</a></li>
-                    <li><a href="{{ route('products.show', 'gloss-art-paper-media') }}"
-                            class="hover:text-white transition-colors">Gloss Art Paper Media</a></li>
-                    <li><a href="{{ route('products.show', 'inkjet-photo-media') }}"
-                            class="hover:text-white transition-colors">Inkjet Photo Media</a></li>
-                    <li><a href="{{ route('products.show', 'digital-labels') }}"
-                            class="hover:text-white transition-colors">Digital Labels</a></li>
-                    <li><a href="{{ route('products.show', 'multi-purpose-labels') }}"
-                            class="hover:text-white transition-colors">Multi-Purpose Labels</a></li>
-                    <li><a href="{{ route('products.show', 'digital-wide-format-media') }}"
-                            class="hover:text-white transition-colors">Digital Wide-Format Media</a></li>
-                    <li><a href="{{ route('products.show', 'reprographic-media') }}"
-                            class="hover:text-white transition-colors">Reprographic Media</a></li>
-                    <li><a href="{{ route('products.show', 'polyester-offset-plates') }}"
-                            class="hover:text-white transition-colors">Polyester Offset Plates</a></li>
-                    <li><a href="{{ route('products.show', 'laser-and-inkjet-positive-films') }}"
-                            class="hover:text-white transition-colors">Laser &amp; Inkjet Positive Films</a></li>
+                    @if ($footerProducts->isNotEmpty())
+                        @foreach ($footerProducts as $footerProduct)
+                            <li><a href="{{ route('products.show', $footerProduct->slug) }}"
+                                    class="hover:text-white transition-colors">{{ $footerProduct->name }}</a></li>
+                        @endforeach
+                    @else
+                        <li><a href="{{ route('products.show', 'non-tear-media') }}"
+                                class="hover:text-white transition-colors">Non-Tear Media</a></li>
+                        <li><a href="{{ route('products.show', 'gloss-art-paper-media') }}"
+                                class="hover:text-white transition-colors">Gloss Art Paper Media</a></li>
+                        <li><a href="{{ route('products.show', 'inkjet-photo-media') }}"
+                                class="hover:text-white transition-colors">Inkjet Photo Media</a></li>
+                        <li><a href="{{ route('products.show', 'digital-labels') }}"
+                                class="hover:text-white transition-colors">Digital Labels</a></li>
+                        <li><a href="{{ route('products.show', 'multi-purpose-labels') }}"
+                                class="hover:text-white transition-colors">Multi-Purpose Labels</a></li>
+                        <li><a href="{{ route('products.show', 'digital-wide-format-media') }}"
+                                class="hover:text-white transition-colors">Digital Wide-Format Media</a></li>
+                        <li><a href="{{ route('products.show', 'reprographic-media') }}"
+                                class="hover:text-white transition-colors">Reprographic Media</a></li>
+                        <li><a href="{{ route('products.show', 'polyester-offset-plates') }}"
+                                class="hover:text-white transition-colors">Polyester Offset Plates</a></li>
+                        <li><a href="{{ route('products.show', 'laser-and-inkjet-positive-films') }}"
+                                class="hover:text-white transition-colors">Laser &amp; Inkjet Positive Films</a></li>
+                    @endif
                 </ul>
             </div>
 
@@ -143,30 +168,43 @@
                     Brands
                 </h3>
                 <ul class="space-y-2.5 font-sans text-[12.5px] sm:text-[13px] font-normal text-[#E5E5E5]">
-                    <li><a href="{{ route('products.saraprint') }}"
-                            class="hover:text-white transition-colors">Saraprint</a></li>
-                    <li><a href="{{ route('products.novalife') }}"
-                            class="hover:text-white transition-colors">NovaLife</a></li>
-                    <li><a href="{{ route('products.novacad') }}" class="hover:text-white transition-colors">NovaCad</a>
-                    </li>
-                    <li><a href="{{ route('products.novadom') }}" class="hover:text-white transition-colors">NovaDom</a>
-                    </li>
-                    <li><a href="{{ route('products.novajet') }}" class="hover:text-white transition-colors">NovaJet
-                            MPL</a></li>
-                    <li><a href="{{ route('products.novajet') }}" class="hover:text-white transition-colors">NovaJet</a>
-                    </li>
-                    <li><a href="{{ route('products.novasharp') }}"
-                            class="hover:text-white transition-colors">NovaSharp</a></li>
-                    <li><a href="{{ route('products.novastick') }}"
-                            class="hover:text-white transition-colors">NovaStick</a></li>
-                    <li><a href="{{ route('products.polijet') }}" class="hover:text-white transition-colors">PoliJet</a>
-                    </li>
-                    <li><a href="{{ route('products.novasign') }}"
-                            class="hover:text-white transition-colors">NovaSign</a></li>
-                    <li><a href="{{ route('products.posijet') }}" class="hover:text-white transition-colors">PosiJet</a>
-                    </li>
-                    <li><a href="{{ route('products.novatrace') }}"
-                            class="hover:text-white transition-colors">NovaTrace</a></li>
+                    @if ($footerBrands->isNotEmpty())
+                        @foreach ($footerBrands as $footerBrand)
+                            @php
+                                $brandRawUrl = trim((string) ($footerBrand->url ?? ''));
+                                $brandHref = ($brandRawUrl !== '' && ! str_starts_with($brandRawUrl, '#'))
+                                    ? (str_starts_with($brandRawUrl, 'http') ? $brandRawUrl : url($brandRawUrl))
+                                    : route('products.show', $footerBrand->slug);
+                            @endphp
+                            <li><a href="{{ $brandHref }}"
+                                    class="hover:text-white transition-colors">{{ $footerBrand->name }}</a></li>
+                        @endforeach
+                    @else
+                        <li><a href="{{ route('products.saraprint') }}"
+                                class="hover:text-white transition-colors">Saraprint</a></li>
+                        <li><a href="{{ route('products.novalife') }}"
+                                class="hover:text-white transition-colors">NovaLife</a></li>
+                        <li><a href="{{ route('products.novacad') }}" class="hover:text-white transition-colors">NovaCad</a>
+                        </li>
+                        <li><a href="{{ route('products.novadom') }}" class="hover:text-white transition-colors">NovaDom</a>
+                        </li>
+                        <li><a href="{{ route('products.novajet') }}" class="hover:text-white transition-colors">NovaJet
+                                MPL</a></li>
+                        <li><a href="{{ route('products.novajet') }}" class="hover:text-white transition-colors">NovaJet</a>
+                        </li>
+                        <li><a href="{{ route('products.novasharp') }}"
+                                class="hover:text-white transition-colors">NovaSharp</a></li>
+                        <li><a href="{{ route('products.novastick') }}"
+                                class="hover:text-white transition-colors">NovaStick</a></li>
+                        <li><a href="{{ route('products.polijet') }}" class="hover:text-white transition-colors">PoliJet</a>
+                        </li>
+                        <li><a href="{{ route('products.novasign') }}"
+                                class="hover:text-white transition-colors">NovaSign</a></li>
+                        <li><a href="{{ route('products.posijet') }}" class="hover:text-white transition-colors">PosiJet</a>
+                        </li>
+                        <li><a href="{{ route('products.novatrace') }}"
+                                class="hover:text-white transition-colors">NovaTrace</a></li>
+                    @endif
                 </ul>
             </div>
 

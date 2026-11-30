@@ -1,4 +1,5 @@
 // Polyplex DigiPrint Application JavaScript
+import '../geo-distribution/map-data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // --- Mobile Menu Toggle ---
@@ -924,43 +925,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateButtons(0);
     }
 
-    // --- About Us: Geographic Distribution World / India Toggle ---
-    const geoWorldBtn = document.getElementById('geo-toggle-world');
-    const geoIndiaBtn = document.getElementById('geo-toggle-india');
-    const geoWorldView = document.getElementById('geo-view-world');
-    const geoIndiaView = document.getElementById('geo-view-india');
-
-    if (geoWorldBtn && geoIndiaBtn && geoWorldView && geoIndiaView) {
-        const setGeoView = (view) => {
-            if (view === 'world') {
-                geoWorldBtn.classList.add('bg-[#0e4175]', 'text-white', 'shadow-xs');
-                geoWorldBtn.classList.remove('bg-white', 'text-slate-800', 'border', 'border-slate-300');
-                geoWorldBtn.setAttribute('aria-selected', 'true');
-
-                geoIndiaBtn.classList.add('bg-white', 'text-slate-800', 'border', 'border-slate-300');
-                geoIndiaBtn.classList.remove('bg-[#0e4175]', 'text-white', 'shadow-xs');
-                geoIndiaBtn.setAttribute('aria-selected', 'false');
-
-                geoWorldView.classList.remove('hidden');
-                geoIndiaView.classList.add('hidden');
-            } else {
-                geoIndiaBtn.classList.add('bg-[#0e4175]', 'text-white', 'shadow-xs');
-                geoIndiaBtn.classList.remove('bg-white', 'text-slate-800', 'border', 'border-slate-300');
-                geoIndiaBtn.setAttribute('aria-selected', 'true');
-
-                geoWorldBtn.classList.add('bg-white', 'text-slate-800', 'border', 'border-slate-300');
-                geoWorldBtn.classList.remove('bg-[#0e4175]', 'text-white', 'shadow-xs');
-                geoWorldBtn.setAttribute('aria-selected', 'false');
-
-                geoIndiaView.classList.remove('hidden');
-                geoWorldView.classList.add('hidden');
-            }
-        };
-
-        geoWorldBtn.addEventListener('click', () => setGeoView('world'));
-        geoIndiaBtn.addEventListener('click', () => setGeoView('india'));
-    }
-
     // --- Blog & News Page: Category Filter Tabs & Article Modal ---
     const blogTabBlogs = document.getElementById('blog-tab-blogs');
     const blogTabNews = document.getElementById('blog-tab-news');
@@ -1416,4 +1380,241 @@ document.addEventListener('DOMContentLoaded', () => {
     labels[0].classList.add('is-active');
     layout();
     window.addEventListener('resize', layout);
+})();
+
+// ========== Geographic Distribution Section ==========
+(function () {
+    const DATA = window.GEO_MAP_DATA;
+    const section = document.querySelector('.geo');
+    if (!DATA || !section) { return; }
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const DESIGN_WIDTH = 1440;
+    const PLACEHOLDER_NAME = 'Location Name';
+
+    /* Pin box in Figma is 16 × 26; the glyph tip sits at (6.5, 25) inside it.
+       India pins are the same component scaled to 13.8 × 22.4 (0.8625). */
+    const PIN_TIP = { x: 6.5, y: 25 };
+    const PIN_SCALE = { world: 1, india: 0.8625 };
+
+    function parseDots(str) {
+        return str.trim().split(/\s+/).map((pair) => {
+            const p = pair.split(',');
+            return [parseFloat(p[0]), parseFloat(p[1])];
+        });
+    }
+
+    /* ---------- dot maps ---------- */
+    function buildSvg(width, height) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'geo__map-svg');
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        /* "none" lets the mobile world map stretch exactly like the design does */
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        return svg;
+    }
+
+    function circlesMarkup(dots, r, isSmall, smallR) {
+        let out = '';
+        for (let i = 0; i < dots.length; i++) {
+            const cx = dots[i][0];
+            const cy = dots[i][1];
+            const radius = isSmall && isSmall(cx, cy) ? smallR : r;
+            out += `<circle cx="${cx}" cy="${cy}" r="${radius}"/>`;
+        }
+        return out;
+    }
+
+    function drawWorld(el) {
+        const d = DATA.world;
+        const svg = buildSvg(d.width, d.height);
+        let markup = '';
+        Object.keys(d.dots).forEach((color) => {
+            markup += `<g fill="${color}">${circlesMarkup(parseDots(d.dots[color]), d.dotRadius)}</g>`;
+        });
+        svg.innerHTML = markup;
+        el.appendChild(svg);
+    }
+
+    function drawIndia(el) {
+        const d = DATA.india;
+        const svg = buildSvg(d.width, d.height);
+        /* Dots sit on a 7.43 grid; island dots fall between rows and are smaller. */
+        const step = 7.43;
+        const originY = 30.7;
+        function offGrid(cx, cy) {
+            const row = (cy - originY) / step;
+            return Math.abs(row - Math.round(row)) > 0.15;
+        }
+        svg.innerHTML = `<g fill="${d.dotColor}">${circlesMarkup(parseDots(d.dots), d.dotRadius, offGrid, d.smallDotRadius)}</g>`;
+        el.appendChild(svg);
+    }
+
+    /* ---------- pins ---------- */
+    function createPin(pin, mapKey, frame) {
+        const scale = PIN_SCALE[mapKey];
+        const tipX = pin.x + PIN_TIP.x * scale;
+        const tipY = pin.y + PIN_TIP.y * scale;
+        const name = pin.name || PLACEHOLDER_NAME;
+        const type = pin.type || 'distribution';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `geo-pin geo-pin--${type}`;
+        btn.style.setProperty('--x', `${(tipX / frame.width * 100).toFixed(4)}%`);
+        btn.style.setProperty('--y', `${(tipY / frame.height * 100).toFixed(4)}%`);
+        btn.setAttribute('aria-label', name);
+        btn.dataset.pinScale = scale;
+
+        btn.innerHTML =
+            '<svg class="geo-pin__glyph" aria-hidden="true" focusable="false"><use href="#geo-pin-glyph"/></svg>' +
+            '<span class="geo-pin__tip" role="tooltip"></span>';
+        btn.querySelector('.geo-pin__tip').textContent = name;
+        return btn;
+    }
+
+    function drawPins(el, mapKey) {
+        const d = DATA[mapKey];
+        const frag = document.createDocumentFragment();
+        d.pins.forEach((pin) => {
+            frag.appendChild(createPin(pin, mapKey, d));
+        });
+        el.appendChild(frag);
+    }
+
+    const maps = Array.from(section.querySelectorAll('[data-map]'));
+    maps.forEach((el) => {
+        const key = el.getAttribute('data-map');
+        if (key === 'world') {
+            drawWorld(el);
+        } else {
+            drawIndia(el);
+        }
+        drawPins(el, key);
+    });
+
+    /* ---------- sizing ---------- */
+    function updateSizes() {
+        /* Desktop: scale the 1440 canvas down below 1440px wide */
+        section.querySelectorAll('.geo__stage').forEach((stage) => {
+            const k = Math.min(1, stage.clientWidth / DESIGN_WIDTH);
+            stage.style.setProperty('--k', k.toFixed(5));
+        });
+
+        /* Pins: size relative to the rendered map width (offsetWidth ignores transforms) */
+        maps.forEach((el) => {
+            const key = el.getAttribute('data-map');
+            const w = el.offsetWidth;
+            if (!w) { return; }
+            const s = (w / DATA[key].width) * PIN_SCALE[key];
+            el.style.setProperty('--s', s.toFixed(4));
+            el.querySelectorAll('.geo-pin').forEach((p) => {
+                p.style.setProperty('--s', s.toFixed(4));
+            });
+        });
+    }
+
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(updateSizes);
+        ro.observe(section);
+    } else {
+        window.addEventListener('resize', updateSizes);
+    }
+
+    /* ---------- tooltips: flip to the left when they would leave the screen ---------- */
+    function placeTip(pin) {
+        pin.classList.remove('is-flipped');
+        const tip = pin.querySelector('.geo-pin__tip');
+        const pinBox = pin.getBoundingClientRect();
+        /* tooltip size is unaffected by its hidden state */
+        const needed = tip.offsetWidth + 30;
+        const limit = document.documentElement.clientWidth - 8;
+        if (pinBox.left + needed > limit) {
+            pin.classList.add('is-flipped');
+        }
+    }
+
+    function closeAll(except) {
+        section.querySelectorAll('.geo-pin.is-open').forEach((p) => {
+            if (p !== except) {
+                p.classList.remove('is-open');
+                p.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    section.addEventListener('mouseover', (e) => {
+        const pin = e.target.closest('.geo-pin');
+        if (pin) { placeTip(pin); }
+    });
+    section.addEventListener('focusin', (e) => {
+        const pin = e.target.closest('.geo-pin');
+        if (pin) { placeTip(pin); }
+    });
+
+    /* Tap / click toggles the tooltip (touch screens have no hover) */
+    section.addEventListener('click', (e) => {
+        const pin = e.target.closest('.geo-pin');
+        if (!pin) {
+            closeAll();
+            return;
+        }
+        const open = !pin.classList.contains('is-open');
+        closeAll(pin);
+        if (open) { placeTip(pin); }
+        pin.classList.toggle('is-open', open);
+        pin.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+        if (!section.contains(e.target)) { closeAll(); }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeAll(); }
+    });
+
+    /* ---------- World / India tabs ---------- */
+    const tabs = Array.from(section.querySelectorAll('[role="tab"]'));
+
+    function selectTab(tab, focus) {
+        tabs.forEach((t) => {
+            const on = t === tab;
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            if (on) {
+                if (panel.hidden) {
+                    panel.hidden = false;
+                    panel.classList.remove('is-entering');
+                    void panel.offsetWidth; // restart the fade
+                    panel.classList.add('is-entering');
+                }
+            } else {
+                panel.hidden = true;
+            }
+        });
+        section.setAttribute('data-view', tab.id === 'geo-tab-india' ? 'india' : 'world');
+        closeAll();
+        updateSizes();
+        if (focus) { tab.focus(); }
+    }
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => { selectTab(tab); });
+        tab.addEventListener('keydown', (e) => {
+            let next = null;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { next = tabs[(i + 1) % tabs.length]; }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { next = tabs[(i - 1 + tabs.length) % tabs.length]; }
+            if (e.key === 'Home') { next = tabs[0]; }
+            if (e.key === 'End') { next = tabs[tabs.length - 1]; }
+            if (next) {
+                e.preventDefault();
+                selectTab(next, true);
+            }
+        });
+    });
+
+    section.setAttribute('data-view', 'world');
+    updateSizes();
 })();
