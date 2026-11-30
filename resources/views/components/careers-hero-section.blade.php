@@ -9,8 +9,8 @@ Based on Polyplex DigiPrint Design:
 @props([
     'tag' => 'CAREERS',
     'headline' => 'Make your mark.',
-    'subheadline' => "Build what's next in print with Polyplex DigiPrint.",
-    'description' => 'Bring your ideas, ambition and expertise to a workplace where innovation thrives, teamwork matters and every opportunity helps you build a meaningful and rewarding career',
+    'subheadline' => 'Build Your Future with Polyplex DigiPrint.',
+    'description' => 'At Polyplex DigiPrint, we value curiosity, collaboration, accountability and customer commitment. Contribute to the next chapter of print media innovation by working across business functions that connect materials, products, printing and markets.',
     'buttonText' => 'View Open Positions',
     'buttonUrl' => '#open-positions',
     'images' => [

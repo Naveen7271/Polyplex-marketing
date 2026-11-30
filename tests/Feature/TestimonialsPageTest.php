@@ -19,7 +19,7 @@ class TestimonialsPageTest extends TestCase
     }
 
     /**
-     * Test that the testimonials page renders with full testimonials list matching the design.
+     * Test that the testimonials page renders the revised dark gradient header and customer testimonials.
      */
     public function test_testimonials_page_renders_successfully(): void
     {
@@ -27,35 +27,35 @@ class TestimonialsPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Verify Hero Banner & Circular Badge
-        $response->assertSee('testimonials-banner.png');
-        $response->assertSee('Trusted by Customers.');
-        $response->assertSee('Proven in Applications.');
-
-        // Verify Narrative
+        // Verify Hero Header
+        $response->assertSee('id="testimonials-hero"', false);
         $response->assertSee('TESTIMONIALS');
-        $response->assertSee('Customer experiences highlight the consistency, quality and support associated with our media solutions.');
+        $response->assertSee('Trusted by Customers. Proven in Applications.');
 
         // Verify Testimonial 1
-        $response->assertSee('We have been using NovaLife non-tear media for the last 7 years');
-        $response->assertSee('Mr. Ramanan');
-        $response->assertSee('Glo Color Lab, Coimbatore');
-        $response->assertSee('avatar-ramanan.png');
+        $response->assertSee('DBM-350M Booklet making system from Duplo has helped me eliminate human labour for the collation process.');
+        $response->assertSee('Chetan Purshottam Gautam&#039;s', false);
+        $response->assertSee('Bangalore');
+        $response->assertSee('avatar-chetan.png');
 
         // Verify Testimonial 2
-        $response->assertSee('Qorem ipsum dolor sit amet, consectetur adipiscing elit.');
-        $response->assertSee('Mr. Sam Jagdale');
-        $response->assertSee('Image Photo Shop & Digital Lab, Navi Mumbai');
-        $response->assertSee('avatar-sam-jagdale.png');
+        $response->assertSee('We acquired Duplo DDC 810 embellishment set-up, Konica Minolta digital press');
+        $response->assertSee('Partha Sarathi Mondal');
+        $response->assertSee('Sri Jagannath Digital World, Bhubaneshwar');
+        $response->assertSee('avatar-partha.png');
 
         // Verify Testimonial 3
-        $response->assertSee('Rorem ipsum dolor sit amet, consectetur adipiscing elit.');
+        $response->assertSee('We have been able to keep maximum uptime for our CB, LST03 JWEI digital cutting tables');
+        $response->assertSee('Ramesh Babu');
+        $response->assertSee('Xpress Digital, Hyderabad');
 
         // Verify Testimonial 4
-        $response->assertSee('Praesent auctor purus luctus enim egestas,');
+        $response->assertSee('Five years of quality service from TechNova with KM devices gave me the confidence');
+        $response->assertSee('CP Devnath');
+        $response->assertSee('Digital Colour Press');
 
         // Verify CTA Section
-        $response->assertSee('Let’s Build the Future Together.');
-        $response->assertSee('Contact Us');
+        $response->assertSee('Have an Application in Mind? Let’s Find the Right Media.', false);
+        $response->assertSee('Explore Our Products');
     }
 }

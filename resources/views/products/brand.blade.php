@@ -566,7 +566,7 @@
             : ($hardcodedBrand['paragraphs'] ?? []),
         'brochureUrl' => (!empty($dbBrand?->brochure_url)) ? $dbBrand->brochure_url : ($hardcodedBrand['brochureUrl'] ?? '#download-brochure'),
         'brochureText' => $hardcodedBrand['brochureText'] ?? 'Download Brochure',
-        'featuresOverline' => $hardcodedBrand['featuresOverline'] ?? 'FEATURES',
+        'featuresOverline' => ($hardcodedBrand['featuresOverline'] ?? 'KEY FEATURES') === 'FEATURES' ? 'KEY FEATURES' : ($hardcodedBrand['featuresOverline'] ?? 'KEY FEATURES'),
         'features' => ($dbBrand && $dbBrand->features->isNotEmpty())
             ? $dbBrand->features->map(function ($f) {
                 return [
@@ -609,14 +609,13 @@
         :paragraphs="$brand['paragraphs']" :brochure-url="$brand['brochureUrl']"
         :brochure-text="$brand['brochureText'] ?? 'Download Brochure'" />
 
-    {{-- Section 2: Features Section (When configured, as in NovaJet, NovaDom & NovaCad) --}}
+    {{-- Section 2: Features Section (Integrated dark statement + KEY FEATURES cards) --}}
     @if (!empty($brand['features']))
-        <x-product-features-section :overline="$brand['featuresOverline'] ?? 'FEATURES'"
+        <x-product-features-section :overline="$brand['featuresOverline'] ?? 'KEY FEATURES'"
+            :statement="$brand['statement'] ?? null"
             :features="$brand['features']" />
-    @endif
-
-    {{-- Section 3: Statement / Callout Banner (When configured, as in NovaJet & NovaDom) --}}
-    @if (!empty($brand['statement']))
+    @elseif (!empty($brand['statement']))
+        {{-- Section 3 Fallback: Statement / Callout Banner when no feature cards exist --}}
         <x-product-statement-banner :statement="$brand['statement']" />
     @endif
 

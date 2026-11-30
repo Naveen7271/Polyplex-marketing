@@ -20,7 +20,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Coloring Digitally with Innovation',
             'logo' => 'images/brands/logos/saraprint.png',
             'alt' => 'Saraprint - Coloring Digitally with Innovation',
-            'url' => '#saraprint',
+            'url' => route('products.show', 'saraprint'),
         ],
         [
             'id' => 'novacad',
@@ -28,7 +28,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Reprographic Media',
             'logo' => 'images/brands/logos/novacad.png',
             'alt' => 'NovaCad - Reprographic Media',
-            'url' => '#novacad',
+            'url' => route('products.show', 'novacad'),
         ],
         [
             'id' => 'novadom',
@@ -36,7 +36,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Desktop Offset Plate',
             'logo' => 'images/brands/logos/novadom.png',
             'alt' => 'NovaDom - Desktop Offset Plate',
-            'url' => '#novadom',
+            'url' => route('products.show', 'novadom'),
         ],
         [
             'id' => 'novajet-wide',
@@ -44,7 +44,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Digital Wide Format Media',
             'logo' => 'images/brands/logos/novajet-wide.png',
             'alt' => 'NovaJet - Digital Wide Format Media',
-            'url' => '#novajet',
+            'url' => route('products.show', 'novajet'),
         ],
         [
             'id' => 'novajet-labels',
@@ -52,7 +52,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Multipurpose Labels',
             'logo' => 'images/brands/logos/novajet-wide.png',
             'alt' => 'NovaJet - Multipurpose Labels',
-            'url' => '#novajet',
+            'url' => route('products.show', 'novajet'),
         ],
         [
             'id' => 'novalife',
@@ -60,7 +60,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Premium Non-tear Media',
             'logo' => 'images/brands/logos/novalife.png',
             'alt' => 'NovaLife - Premium Non-tear Media',
-            'url' => '#novalife',
+            'url' => route('products.show', 'novalife'),
         ],
         [
             'id' => 'novasharp',
@@ -68,7 +68,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Laser Printable Film',
             'logo' => 'images/brands/logos/novasharp.png',
             'alt' => 'NovaSharp - Laser Printable Film',
-            'url' => '#novasharp',
+            'url' => route('products.show', 'novasharp'),
         ],
         [
             'id' => 'novasign',
@@ -76,7 +76,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Digital Wide Format Media',
             'logo' => 'images/brands/logos/novasign.png',
             'alt' => 'NovaSign - Digital Wide Format Media',
-            'url' => '#novasign',
+            'url' => route('products.show', 'novasign'),
         ],
         [
             'id' => 'novastick',
@@ -84,7 +84,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Self-Adhesive Labels',
             'logo' => 'images/brands/logos/novastick.png',
             'alt' => 'NovaStick - Self-Adhesive Labels',
-            'url' => '#novastick',
+            'url' => route('products.show', 'novastick'),
         ],
         [
             'id' => 'polijet',
@@ -92,7 +92,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Desktop Offset Plate',
             'logo' => 'images/brands/logos/polijet.png',
             'alt' => 'PoliJet - Desktop Offset Plate',
-            'url' => '#polijet',
+            'url' => route('products.show', 'polijet'),
         ],
         [
             'id' => 'posijet',
@@ -100,7 +100,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Inkjet Positive Film',
             'logo' => 'images/brands/logos/posijet.png',
             'alt' => 'PosiJet - Inkjet Positive Film',
-            'url' => '#posijet',
+            'url' => route('products.show', 'posijet'),
         ],
         [
             'id' => 'novatrace',
@@ -108,7 +108,7 @@ Pass a custom title or brand array via props:
             'subtitle' => 'Tracing Paper',
             'logo' => 'images/brands/logos/novatrace.png',
             'alt' => 'NovaTrace - Tracing Paper',
-            'url' => '#novatrace',
+            'url' => route('products.show', 'novatrace'),
         ],
     ];
 
@@ -121,13 +121,21 @@ Pass a custom title or brand array via props:
         $items = $brands;
     } elseif ($dbBrands->isNotEmpty()) {
         $items = $dbBrands->map(function ($b) {
+            $rawUrl = trim((string) ($b->url ?? ''));
+            if ($rawUrl !== '' && ! str_starts_with($rawUrl, '#')) {
+                $resolvedUrl = $rawUrl;
+            } else {
+                $targetSlug = ltrim($rawUrl, '#') ?: ($b->slug ?? \Illuminate\Support\Str::slug($b->name));
+                $resolvedUrl = route('products.show', $targetSlug);
+            }
+
             return [
                 'id' => $b->slug ?? (string) $b->id,
                 'name' => $b->name,
                 'subtitle' => $b->subtitle,
                 'logo' => $b->logo,
                 'alt' => $b->alt ?? ($b->name . ' - ' . $b->subtitle),
-                'url' => $b->url ?? ('#' . ($b->slug ?? (string) $b->id)),
+                'url' => $resolvedUrl,
             ];
         })->toArray();
     } else {

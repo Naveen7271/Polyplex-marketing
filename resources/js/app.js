@@ -1015,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    if (blogTabBlogs && blogTabNews && blogTabNewsletter) {
+    if (blogTabBlogs && blogTabNews) {
         blogTabBlogs.addEventListener('click', () => {
             updateBlogTabs('blogs');
         });
@@ -1024,18 +1024,20 @@ document.addEventListener('DOMContentLoaded', () => {
             updateBlogTabs('news');
         });
 
-        blogTabNewsletter.addEventListener('click', () => {
-            updateBlogTabs('newsletter');
-            const footerNewsletter = document.querySelector('footer input[name="email"]');
-            if (footerNewsletter) {
-                footerNewsletter.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                setTimeout(() => {
-                    footerNewsletter.focus();
-                    footerNewsletter.classList.add('ring-2', 'ring-[#0E4174]');
-                    setTimeout(() => footerNewsletter.classList.remove('ring-2', 'ring-[#0E4174]'), 2000);
-                }, 600);
-            }
-        });
+        if (blogTabNewsletter) {
+            blogTabNewsletter.addEventListener('click', () => {
+                updateBlogTabs('newsletter');
+                const footerNewsletter = document.querySelector('footer input[name="email"]');
+                if (footerNewsletter) {
+                    footerNewsletter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => {
+                        footerNewsletter.focus();
+                        footerNewsletter.classList.add('ring-2', 'ring-[#0E4174]');
+                        setTimeout(() => footerNewsletter.classList.remove('ring-2', 'ring-[#0E4174]'), 2000);
+                    }, 600);
+                }
+            });
+        }
 
         // Check URL query parameters or hash on page load (e.g. ?tab=news or #news)
         const urlParams = new URLSearchParams(window.location.search);

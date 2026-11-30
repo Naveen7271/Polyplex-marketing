@@ -1,181 +1,192 @@
 {{--
 Blog & News Page - First Section Component
 Displays:
-1. Top Category Filter Tabs: [ BLOGS ] [ NEWS & EVENTS ] [ NEWSLETTER ]
-2. Featured Blog Hero Banner (Active under BLOGS tab):
-   - Open Book Flat-lay Background with Campeonato Panamericano poster
-   - Left White Card with "FEATURED BLOG", Crimson Accent Line, Headline, Excerpt, and "Read More" Button
-3. Featured News Hero Banner (Active under NEWS & EVENTS tab):
-   - Polyplex DigiPrint Exhibition Pavilion Booth Background
-   - Left White Card with "FEATURED NEWS", Crimson Accent Line, "Tamil Nadu Print & Pack 2026", "02 October 2026 – 04 October 2026", and "Read More" Button
-4. Accessible Reading & Event Modals for both Featured Blog and Featured News
+1. Top Category Filter Tabs: [ INSIGHTS ] [ NEWS & EVENTS ]
+2. Insights Hero Split Section (Active under INSIGHTS tab):
+   - Left Intro Column: "Ideas, Insights & Innovations in Print.", subtitle & supporting description
+   - Right Featured Card Banner: Flat-lay Open Art Book Background with Centered White "FEATURED BLOG" Card
+3. News & Events Hero Full-Bleed Banner (Active under NEWS & EVENTS tab):
+   - Full-Width Polyplex DigiPrint Exhibition Pavilion Booth Background
+   - Left Overlaid White Card with "FEATURED NEWS", Crimson Accent Line, Title, Date & Venue, Summary, and "Read More" Button
 --}}
 @props([
     'activeTab' => 'blogs',
+    'introTitle' => "Ideas, Insights &\nInnovations in Print.",
+    'introSubtitle' => 'Product knowledge, applications and industry perspectives.',
+    'introDescription' => 'Explore practical insights on print media, materials, applications and printing workflows. Our articles are designed to help customers understand choices, discover possibilities and select products more confidently.',
     'blogBadge' => 'FEATURED BLOG',
-    'blogTitle' => 'Coloured Paper: Do Bright Colours Affect Paper’s Recyclability?',
-    'blogExcerpt' => 'Colourful paper makes packaging, labels, brochures and printed materials visually striking. But when it comes to disposal and recycling, vibrant dyes present unique chemical challenges...',
+    'blogTitle' => 'Choosing the Right Non-Tear Media for Photobooks.',
+    'blogExcerpt' => 'Colourful paper makes packaging, labels, brochures and printed materials visually appealing. From vibrant red a...',
+    'blogSlug' => 'coloured-paper-recyclability',
     'blogBgImage' => 'images/blog/blog-hero-bg.jpg',
     'newsBadge' => 'FEATURED NEWS',
     'newsTitle' => 'Tamil Nadu Print & Pack 2026',
-    'newsDates' => '02 October 2026 – 04 October 2026',
+    'newsDates' => '02–04 October 2026 | Codissia Trade Fair Centre, Coimbatore, Tamil Nadu',
+    'newsExcerpt' => 'Polyplex DigiPrint participated in Tamil Nadu Print & Pack 2026, held from 02–04 October 2026 at Codissia Trade Fair Centre, Coimbatore, Tamil Nadu.',
+    'newsSlug' => 'tamil-nadu-print-and-pack-2026',
     'newsBgImage' => 'images/blog/news-hero-bg.jpg',
 ])
 
-<section id="blog-hero-section" class="w-full bg-[#FBFBFB] pt-8 sm:pt-10 md:pt-12 pb-10 sm:pb-14 select-none" aria-label="Blog and News Portal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="blog-hero-section" class="w-full bg-[#FBFBFB] pt-6 sm:pt-8 md:pt-10 select-none" aria-label="Blog and News Portal">
 
-        {{-- 1. Category Filter Navigation Tabs --}}
+    {{-- 1. Category Filter Navigation Tabs --}}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center gap-2.5 sm:gap-3.5 mb-6 sm:mb-8" role="tablist" aria-label="Blog and News categories">
-            {{-- Blogs Tab --}}
-            <button 
-                type="button" 
-                id="blog-tab-blogs" 
-                role="tab" 
-                aria-selected="true" 
+            {{-- Insights Tab --}}
+            <button
+                type="button"
+                id="blog-tab-blogs"
+                role="tab"
+                aria-selected="true"
                 aria-controls="blog-panel-blogs"
                 data-tab="blogs"
-                class="blog-category-tab px-5 sm:px-7 py-2 sm:py-2.5 rounded text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#0E4174] text-white shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
+                class="blog-category-tab px-5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#0E4174] text-white shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
             >
-                BLOGS
+                INSIGHTS
             </button>
 
             {{-- News & Events Tab --}}
-            <button 
-                type="button" 
-                id="blog-tab-news" 
-                role="tab" 
-                aria-selected="false" 
+            <button
+                type="button"
+                id="blog-tab-news"
+                role="tab"
+                aria-selected="false"
                 aria-controls="blog-panel-news"
                 data-tab="news"
-                class="blog-category-tab px-5 sm:px-7 py-2 sm:py-2.5 rounded text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174] focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
+                class="blog-category-tab px-5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174] focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
             >
                 NEWS &amp; EVENTS
             </button>
-
-            {{-- Newsletter Tab --}}
-            <button 
-                type="button" 
-                id="blog-tab-newsletter" 
-                role="tab" 
-                aria-selected="false" 
-                aria-controls="blog-panel-newsletter"
-                data-tab="newsletter"
-                class="blog-category-tab px-5 sm:px-7 py-2 sm:py-2.5 rounded text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174] focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
-            >
-                NEWSLETTER
-            </button>
         </div>
-
-        {{-- 2. Tab Panel 1: Blogs (Featured Blog Hero Banner) --}}
-        <div id="blog-panel-blogs" role="tabpanel" aria-labelledby="blog-tab-blogs" class="block transition-opacity duration-300">
-            <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden min-h-[460px] sm:min-h-[480px] lg:h-[480px] xl:h-[500px] flex items-center shadow-lg border border-slate-200/60 bg-slate-100">
-
-                {{-- Background Image: Flat-lay Open Art Book & Desk Setup --}}
-                <div class="absolute inset-0 z-0">
-                    <img 
-                        src="{{ asset($blogBgImage) }}" 
-                        alt="Featured Blog - {{ $blogTitle }}" 
-                        class="w-full h-full object-cover object-right md:object-[80%_center] lg:object-right pointer-events-none"
-                        loading="eager"
-                        fetchpriority="high"
-                    />
-                    {{-- Subtle mobile contrast overlay --}}
-                    <div class="md:hidden absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none" aria-hidden="true"></div>
-                </div>
-
-                {{-- Left Overlaid Card Container --}}
-                <div class="relative z-10 w-full p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12">
-                    <article class="bg-white rounded-xl sm:rounded-2xl shadow-xl lg:shadow-2xl border border-slate-100/90 p-6 sm:p-8 lg:p-10 max-w-full sm:max-w-lg lg:max-w-[530px] xl:max-w-[560px] transform transition-transform duration-300">
-                        
-                        {{-- Eyebrow & Crimson Accent Line --}}
-                        <div class="mb-3 sm:mb-4">
-                            <span class="text-[#D6001C] font-heading font-[700] text-[12px] sm:text-[13px] tracking-[0.2em] uppercase inline-block">
-                                {{ $blogBadge }}
-                            </span>
-                            <span class="block w-9 sm:w-10 h-[2px] bg-[#D6001C] mt-1.5" aria-hidden="true"></span>
-                        </div>
-
-                        {{-- Main Headline --}}
-                        <h2 class="font-heading font-[700] text-[20px] sm:text-2xl md:text-[26px] lg:text-[28px] xl:text-[30px] text-[#0E4174] leading-[1.25] tracking-tight">
-                            {{ $blogTitle }}
-                        </h2>
-
-                        {{-- Excerpt --}}
-                        <p class="font-sans text-[13px] sm:text-[14px] lg:text-[15px] text-[#555555] font-normal leading-relaxed mt-3.5 sm:mt-4 mb-6 sm:mb-7">
-                            {{ $blogExcerpt }}
-                        </p>
-
-                        {{-- CTA Button: "Read More" --}}
-                        <div>
-                            <a 
-                                href="{{ route('blog.show', 'coloured-paper-recyclability') }}" 
-                                id="btn-read-more-blog"
-                                class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-sm font-[600] rounded transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
-                            >
-                                Read More
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-            </div>
-        </div>
-
-        {{-- 3. Tab Panel 2: News & Events (Featured News Hero Banner) --}}
-        <div id="blog-panel-news" role="tabpanel" aria-labelledby="blog-tab-news" class="hidden transition-opacity duration-300">
-            <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden min-h-[460px] sm:min-h-[480px] lg:h-[480px] xl:h-[500px] flex items-center shadow-lg border border-slate-200/60 bg-slate-900">
-
-                {{-- Background Image: Polyplex DigiPrint Exhibition Pavilion Booth --}}
-                <div class="absolute inset-0 z-0">
-                    <img 
-                        src="{{ asset($newsBgImage) }}" 
-                        alt="Featured News - {{ $newsTitle }}" 
-                        class="w-full h-full object-cover object-center md:object-[65%_center] lg:object-center pointer-events-none"
-                        loading="lazy"
-                    />
-                    {{-- Soft vignette to balance text contrast on the left --}}
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/20 pointer-events-none" aria-hidden="true"></div>
-                    <div class="md:hidden absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" aria-hidden="true"></div>
-                </div>
-
-                {{-- Left Overlaid Card Container --}}
-                <div class="relative z-10 w-full p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12">
-                    <article class="bg-white rounded-xl sm:rounded-2xl shadow-xl lg:shadow-2xl border border-slate-100/90 p-6 sm:p-8 lg:p-10 max-w-full sm:max-w-lg lg:max-w-[530px] xl:max-w-[560px] transform transition-transform duration-300">
-                        
-                        {{-- Eyebrow & Crimson Accent Line --}}
-                        <div class="mb-3 sm:mb-4">
-                            <span class="text-[#D6001C] font-heading font-[700] text-[12px] sm:text-[13px] tracking-[0.2em] uppercase inline-block">
-                                {{ $newsBadge }}
-                            </span>
-                            <span class="block w-9 sm:w-10 h-[2px] bg-[#D6001C] mt-1.5" aria-hidden="true"></span>
-                        </div>
-
-                        {{-- Main Headline --}}
-                        <h2 class="font-heading font-[700] text-[20px] sm:text-2xl md:text-[26px] lg:text-[28px] xl:text-[30px] text-[#0E4174] leading-[1.25] tracking-tight">
-                            {{ $newsTitle }}
-                        </h2>
-
-                        {{-- Date Range Subtitle --}}
-                        <p class="font-sans text-[13px] sm:text-[14px] lg:text-[15px] text-[#555555] font-normal leading-relaxed mt-3.5 sm:mt-4 mb-6 sm:mb-7">
-                            {{ $newsDates }}
-                        </p>
-
-                        {{-- CTA Button: "Read More" --}}
-                        <div>
-                            <a 
-                                href="{{ route('news.show', 'tamil-nadu-print-and-pack-2026') }}"
-                                id="btn-read-more-news"
-                                class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-sm font-[600] rounded transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
-                            >
-                                Read More
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-            </div>
-        </div>
-
     </div>
+
+    {{-- 2. Tab Panel 1: Insights (Split Intro + Featured Blog Hero Card) --}}
+    <div id="blog-panel-blogs" role="tabpanel" aria-labelledby="blog-tab-blogs" class="block transition-opacity duration-300 border-b border-slate-200/80 pb-10 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+
+                {{-- Left Column: Editorial Intro --}}
+                <div class="lg:col-span-4 lg:pt-10 xl:pt-12">
+                    <h1 class="font-heading font-[600] text-[24px] sm:text-[27px] lg:text-[29px] text-slate-900 leading-[1.24] tracking-tight whitespace-pre-line">{{ $introTitle }}</h1>
+
+                    <p class="mt-3.5 sm:mt-4 font-heading font-[600] text-[14.5px] sm:text-[15.5px] text-slate-800 leading-[1.45]">
+                        {{ $introSubtitle }}
+                    </p>
+
+                    <p class="mt-3.5 sm:mt-4 font-sans text-[13px] sm:text-[13.5px] text-slate-600 font-normal leading-[1.6] max-w-md">
+                        {{ $introDescription }}
+                    </p>
+                </div>
+
+                {{-- Right Column: Background Image + Centered Featured Blog Card --}}
+                <div class="lg:col-span-8">
+                    <div class="relative w-full overflow-hidden min-h-[380px] sm:min-h-[430px] lg:min-h-[460px] flex items-center justify-center p-5 sm:p-8 lg:p-12 shadow-sm border border-slate-200/70 bg-slate-100">
+
+                        {{-- Background Image: Flat-lay Open Art Book & Desk Setup --}}
+                        <div class="absolute inset-0 z-0">
+                            <img
+                                src="{{ asset($blogBgImage) }}"
+                                alt="Featured Blog - {{ $blogTitle }}"
+                                class="w-full h-full object-cover object-center pointer-events-none"
+                                loading="eager"
+                                fetchpriority="high"
+                            />
+                        </div>
+
+                        {{-- Centered Overlaid White Card --}}
+                        <article class="relative z-10 bg-white rounded-[4px] shadow-xl border border-slate-100/90 p-7 sm:p-9 lg:p-11 w-full max-w-[490px]">
+                            {{-- Eyebrow & Crimson Accent Line --}}
+                            <div class="mb-4">
+                                <span class="text-[#D6001C] font-heading font-[600] text-[11px] sm:text-[12px] tracking-[0.18em] uppercase inline-block">
+                                    {{ $blogBadge }}
+                                </span>
+                                <span class="block w-8 sm:w-9 h-[1.5px] bg-[#D6001C] mt-2" aria-hidden="true"></span>
+                            </div>
+
+                            {{-- Main Headline --}}
+                            <h2 class="font-heading font-[600] text-[22px] sm:text-[26px] lg:text-[28px] text-[#0E4174] leading-[1.24] tracking-tight">
+                                {{ $blogTitle }}
+                            </h2>
+
+                            {{-- Excerpt --}}
+                            <p class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-600 font-normal leading-relaxed mt-3.5 sm:mt-4 mb-6">
+                                {{ $blogExcerpt }}
+                            </p>
+
+                            {{-- CTA Button: "Read More" --}}
+                            <div>
+                                <a
+                                    href="{{ route('blog.show', $blogSlug) }}"
+                                    id="btn-read-more-blog"
+                                    class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
+                                >
+                                    Read More
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {{-- 3. Tab Panel 2: News & Events (Full-Width Exhibition Hero Banner + Left Overlaid White Card) --}}
+    <div id="blog-panel-news" role="tabpanel" aria-labelledby="blog-tab-news" class="hidden transition-opacity duration-300">
+        <div class="relative w-full overflow-hidden min-h-[430px] sm:min-h-[470px] lg:min-h-[500px] flex items-center bg-slate-900">
+
+            {{-- Full-Bleed Background Image: Polyplex DigiPrint Exhibition Pavilion Booth --}}
+            <div class="absolute inset-0 z-0">
+                <img
+                    src="{{ asset($newsBgImage) }}"
+                    alt="Featured News - {{ $newsTitle }}"
+                    class="w-full h-full object-cover object-center pointer-events-none"
+                    loading="lazy"
+                />
+                <div class="md:hidden absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent pointer-events-none" aria-hidden="true"></div>
+            </div>
+
+            {{-- Left Overlaid White Card inside max-w-7xl container --}}
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+                <article class="bg-white rounded-[4px] shadow-xl border border-slate-100/90 p-7 sm:p-9 lg:p-11 max-w-full sm:max-w-[500px] lg:max-w-[520px]">
+                    {{-- Eyebrow & Crimson Accent Line --}}
+                    <div class="mb-4">
+                        <span class="text-[#D6001C] font-heading font-[600] text-[11px] sm:text-[12px] tracking-[0.18em] uppercase inline-block">
+                            {{ $newsBadge }}
+                        </span>
+                        <span class="block w-8 sm:w-9 h-[1.5px] bg-[#D6001C] mt-2" aria-hidden="true"></span>
+                    </div>
+
+                    {{-- Main Headline --}}
+                    <h2 class="font-heading font-[600] text-[24px] sm:text-[28px] lg:text-[32px] text-[#0E4174] leading-[1.2] tracking-tight">
+                        {{ $newsTitle }}
+                    </h2>
+
+                    {{-- Date Range & Venue Subtitle --}}
+                    <p class="font-sans text-[12.5px] sm:text-[13px] text-slate-500 font-normal leading-relaxed mt-3.5">
+                        {{ $newsDates }}
+                    </p>
+
+                    {{-- Participation Description --}}
+                    <p class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-700 font-normal leading-relaxed mt-3.5 mb-6">
+                        {{ $newsExcerpt }}
+                    </p>
+
+                    {{-- CTA Button: "Read More" --}}
+                    <div>
+                        <a
+                            href="{{ route('news.show', $newsSlug) }}"
+                            id="btn-read-more-news"
+                            class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2"
+                        >
+                            Read More
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </div>
+
 </section>

@@ -27,7 +27,7 @@ class ContactPageTest extends TestCase
     }
 
     /**
-     * Test that the contact page renders the first section with hero headline and support narrative.
+     * Test that the contact page renders the hero banner with headline and support narrative.
      */
     public function test_contact_page_renders_first_section_hero_and_support_content(): void
     {
@@ -35,21 +35,14 @@ class ContactPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Section container and accessibility id
         $response->assertSee('id="contact-hero"', false);
-
-        // Eyebrow overline
         $response->assertSee('POLYPLEX DIGIPRINT SUPPORT');
-
-        // Main headline
-        $response->assertSee('We&#039;re Here to Help', false);
-
-        // Narrative copy
-        $response->assertSee('From offering expert advice to solving complex problems, we&#039;ve got you covered.', false);
+        $response->assertSee('Let&#039;s Find the Right Media for Your Next Project.', false);
+        $response->assertSee('Tell us what you want to print. We will help you take the next step.', false);
     }
 
     /**
-     * Test that the contact page renders all form inputs, placeholders, and the submit button.
+     * Test that the contact page renders the "How Can We Help ?" section and all form fields.
      */
     public function test_contact_page_renders_all_form_fields_matching_design(): void
     {
@@ -57,30 +50,40 @@ class ContactPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Form container
+        $response->assertSee('How Can We Help ?');
         $response->assertSee('id="contact-support-form"', false);
 
-        // Full Name Field
-        $response->assertSee('Full Name');
-        $response->assertSee('placeholder="Your Name"', false);
+        // Row 1 fields
+        $response->assertSee('Full Name*');
         $response->assertSee('name="name"', false);
-
-        // Email Address Field
-        $response->assertSee('Email Address');
-        $response->assertSee('placeholder="Email Address"', false);
+        $response->assertSee('Company');
+        $response->assertSee('name="company"', false);
+        $response->assertSee('Email Address*');
         $response->assertSee('name="email"', false);
-
-        // Phone Number Field
-        $response->assertSee('Phone Number');
-        $response->assertSee('placeholder="Phone Number"', false);
+        $response->assertSee('Phone Number*');
         $response->assertSee('name="phone"', false);
 
-        // Message Field
-        $response->assertSee('Message');
-        $response->assertSee('placeholder="Type your message here"', false);
-        $response->assertSee('name="message"', false);
+        // Row 2 fields
+        $response->assertSee('City*');
+        $response->assertSee('name="city"', false);
+        $response->assertSee('Country*');
+        $response->assertSee('name="country"', false);
+        $response->assertSee('Nature of Enquiry*');
+        $response->assertSee('name="nature_of_enquiry"', false);
 
-        // Submit Button
+        // Row 3 fields
+        $response->assertSee('Product Category');
+        $response->assertSee('name="product_category"', false);
+        $response->assertSee('Printing Technology');
+        $response->assertSee('name="printing_technology"', false);
+        $response->assertSee('Application / Requirement*');
+        $response->assertSee('name="application_requirement"', false);
+
+        // Message & privacy checkbox & submit button
+        $response->assertSee('Need help selecting a product? Include the printer model, print technology, required size or format, and intended application to help us guide you.');
+        $response->assertSee('name="message"', false);
+        $response->assertSee('name="privacy_agreed"', false);
+        $response->assertSee('Privacy Policy');
         $response->assertSee('id="contact-submit-btn"', false);
         $response->assertSee('Submit');
     }
@@ -92,9 +95,17 @@ class ContactPageTest extends TestCase
     {
         $response = $this->post(route('contact.submit'), [
             'name' => 'John Doe',
+            'company' => 'Acme Print Ltd',
             'email' => 'john@example.com',
             'phone' => '+91 98765 43210',
-            'message' => 'Looking for NovaJet synthetic paper samples.',
+            'city' => 'Mumbai',
+            'country' => 'India',
+            'nature_of_enquiry' => 'Sample Request',
+            'product_category' => 'Non-Tear Media',
+            'printing_technology' => 'Dry Toner Laser',
+            'application_requirement' => 'Photobooks',
+            'message' => 'Looking for NovaLife synthetic paper samples.',
+            'privacy_agreed' => '1',
         ]);
 
         $response->assertSessionHas('success');
@@ -109,10 +120,23 @@ class ContactPageTest extends TestCase
         $response = $this->post(route('contact.submit'), [
             'name' => '',
             'email' => 'not-an-email',
-            'message' => '',
+            'phone' => '',
+            'city' => '',
+            'country' => '',
+            'nature_of_enquiry' => '',
+            'application_requirement' => '',
         ]);
 
-        $response->assertSessionHasErrors(['name', 'email', 'message']);
+        $response->assertSessionHasErrors([
+            'name',
+            'email',
+            'phone',
+            'city',
+            'country',
+            'nature_of_enquiry',
+            'application_requirement',
+            'privacy_agreed',
+        ]);
     }
 
     /**
@@ -127,7 +151,7 @@ class ContactPageTest extends TestCase
     }
 
     /**
-     * Test that the contact page renders the second section: contact details cards and corporate office map.
+     * Test that the contact page renders the "Our Offices" section cards and corporate office map.
      */
     public function test_contact_page_renders_second_section_details_cards_and_office_map(): void
     {
@@ -135,29 +159,29 @@ class ContactPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Section container
         $response->assertSee('id="contact-details-section"', false);
+        $response->assertSee('Our Offices');
 
-        // Card 1: Email
-        $response->assertSee('Email');
-        $response->assertSee('corp@technovaprintrite.com');
-
-        // Card 2: Phone
-        $response->assertSee('Phone');
-        $response->assertSee('+91-8879792658');
-        $response->assertSee('+91-8879792659');
-
-        // Card 3: Corporate Office Address
+        // Card 1: Corporate Office Address
         $response->assertSee('Corporate Office Address');
         $response->assertSee('Plot No. C2, M.I.D.C. Taloja');
         $response->assertSee('District Raigad, Maharashtra');
         $response->assertSee('410208, India');
 
-        // Card 4: Registered Address
+        // Card 2: Registered Address
         $response->assertSee('Registered Address');
         $response->assertSee('F-5, 1st Floor, Laxmi Woollen Mills Estate');
         $response->assertSee('Dr. E. Moses Road, Shakti Mill Lane, Mahalaxmi');
         $response->assertSee('Mumbai, Maharashtra 400011, India');
+
+        // Card 3: Phone
+        $response->assertSee('Phone');
+        $response->assertSee('+91-8879792658');
+        $response->assertSee('+91-8879792659');
+
+        // Card 4: Email
+        $response->assertSee('Email');
+        $response->assertSee('corp@technovaprintrite.com');
 
         // Corporate Office Location Map Section
         $response->assertSee('Corporate Office Location');
@@ -174,15 +198,10 @@ class ContactPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Verify CTA Headline
-        $response->assertSee('Let’s Build the Future Together.');
-
-        // Verify CTA Narrative
-        $response->assertSee('Have a requirement, need help finding the right media solutions');
-        $response->assertSee('explore an opportunity with Polyplex DigiPrint? Connect with our team.');
-
-        // Verify CTA Button
-        $response->assertSee('Contact Us');
+        $response->assertSee('Have an Application in Mind? Let’s Find the Right Media.', false);
+        $response->assertSee('Share your printing technology, end use and preferred format.', false);
+        $response->assertSee('Explore Our Products');
+        $response->assertSee('Request Product Guidance');
         $response->assertSee('href="#contact-hero"', false);
     }
 }

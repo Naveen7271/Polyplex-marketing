@@ -3,16 +3,16 @@
         [
             'id' => 1,
             'slug' => 'tamil-nadu-print-and-pack-2026',
-            'date' => 'OCT 26',
+            'date' => '02–04 October 2026 | Codissia Trade Fair Centre, Coimbatore, Tamil Nadu',
             'title' => 'Tamil Nadu Print & Pack 2026',
-            'excerpt' => 'Connecting with the Printing & Packaging Industry',
+            'excerpt' => 'Polyplex DigiPrint participated in Tamil Nadu Print & Pack 2026, held from 02–04 October 2026 at Codissia Trade Fair Centre, Coimbatore, Tamil Nadu.',
             'image' => 'images/news-1-tamil-nadu.png',
             'alt' => 'Tamil Nadu Print & Pack 2026 exhibition booth crowd',
         ],
         [
             'id' => 2,
             'slug' => 'loupe-india-2026-toray',
-            'date' => 'OCT 26',
+            'date' => '14–16 October 2026 | Bombay Exhibition Centre, NESCO, Mumbai',
             'title' => 'Loupe India 2026 – Toray',
             'excerpt' => 'Connecting with the Printing Industry',
             'image' => 'images/news-2-loupe-toray.png',
@@ -21,7 +21,7 @@
         [
             'id' => 3,
             'slug' => 'loupe-india-2026-asahi',
-            'date' => 'OCT 26',
+            'date' => '14–16 October 2026 | Bombay Exhibition Centre, NESCO, Mumbai',
             'title' => 'Loupe India 2026 – Asahi',
             'excerpt' => 'Connecting with the Printing Industry',
             'image' => 'images/news-3-loupe-asahi.png',
@@ -30,7 +30,7 @@
         [
             'id' => 4,
             'slug' => 'digital-yatra-2026-delhi',
-            'date' => 'SEPT 26',
+            'date' => '22–24 September 2026 | Pragati Maidan, New Delhi',
             'title' => 'Digital Yatra 2026, Delhi',
             'excerpt' => 'Bringing Digital Printing Professionals Together',
             'image' => 'images/news-4-digital-yatra-delhi.png',
@@ -39,7 +39,7 @@
         [
             'id' => 5,
             'slug' => 'media-expo-2026',
-            'date' => 'SEPT 26',
+            'date' => '10–12 September 2026 | India Expo Centre & Mart, Greater Noida, Delhi NCR',
             'title' => 'Media Expo 2026',
             'excerpt' => 'Connecting with the Media & Printing Industry',
             'image' => 'images/news-5-media-expo.png',
@@ -48,7 +48,7 @@
         [
             'id' => 6,
             'slug' => 'digital-yatra-2026-kolhapur',
-            'date' => 'AUG 26',
+            'date' => '26–28 August 2026 | Pavilion Ground, Kolhapur, Maharashtra',
             'title' => 'Digital Yatra 2026, Kolhapur',
             'excerpt' => 'TechNova Imaging Systems organised Digital Yatra 2026 in Kolhapur to highlight innovations.',
             'image' => 'images/news-6-digital-yatra-kolhapur.png',
@@ -57,7 +57,7 @@
         [
             'id' => 7,
             'slug' => 'printpack-india-summit-2026',
-            'date' => 'AUG 12',
+            'date' => '12–14 August 2026 | Pragati Maidan, New Delhi',
             'title' => 'PrintPack India Summit 2026',
             'excerpt' => 'Highlighting Next-Gen Substrates for High-Speed Commercial Presses',
             'image' => 'images/news-1-tamil-nadu.jpg',
@@ -66,7 +66,7 @@
         [
             'id' => 8,
             'slug' => 'packaging-innovations-forum-mumbai',
-            'date' => 'JULY 18',
+            'date' => '18–20 July 2026 | Jio World Convention Centre, Mumbai',
             'title' => 'Packaging Innovations Forum, Mumbai',
             'excerpt' => 'Showcasing Sustainable Non-Tear Synthetic Media Alternatives',
             'image' => 'images/news-2-loupe-toray.jpg',
@@ -75,7 +75,7 @@
         [
             'id' => 9,
             'slug' => 'digital-label-expo-asia',
-            'date' => 'JUN 24',
+            'date' => '24–26 June 2026 | India Expo Centre, Greater Noida',
             'title' => 'Digital Label Expo Asia',
             'excerpt' => 'Demonstrating Self-Adhesive Films for Modern Digital Label Presses',
             'image' => 'images/news-3-loupe-asahi.jpg',
@@ -87,21 +87,14 @@
 @endphp
 
 {{-- News & Technology Section --}}
-<section id="news" class="relative w-full py-16 sm:py-20 lg:py-[64px] bg-[#F3F3F3] select-none">
+<section id="news" class="relative w-full py-12 sm:py-16 lg:py-[60px] bg-[#F3F3F3] select-none">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {{-- Section Title: Montserrat Bold Centered --}}
-        <!-- <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-12 lg:mb-14">
-            <h2 class="font-heading font-[700] text-[32px] sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight leading-tight">
-                Latest from Polyplex DigiPrint
-            </h2>
-        </div> -->
 
         {{-- Paginated 3x1 Grids of News Cards (3 per page) --}}
         @foreach ($newsPages as $pageIndex => $pageItems)
             <div
                 id="news-grid-page-{{ $pageIndex + 1 }}"
-                class="{{ $pageIndex > 0 ? 'hidden ' : '' }}grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[21px] lg:gap-[21px] justify-items-center sm:justify-items-stretch"
+                class="{{ $pageIndex > 0 ? 'hidden ' : '' }}grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-[24px] justify-items-center sm:justify-items-stretch"
             >
                 @foreach ($pageItems as $item)
                     @php
@@ -110,14 +103,14 @@
                             $imgSrc = asset($item['image']);
                         }
                     @endphp
-                    <article class="bg-white w-full max-w-[400px] sm:max-w-none min-h-[463px] rounded-xl shadow-xs border border-slate-200/70 p-3 sm:p-3.5 flex flex-col justify-between hover:shadow-md transition-shadow group">
+                    <article class="bg-white w-full max-w-[400px] sm:max-w-none rounded-[8px] shadow-xs border border-slate-200/70 p-4 flex flex-col justify-between hover:shadow-md transition-shadow group">
                         <div>
                             {{-- Card Thumbnail Image --}}
-                            <div class="w-full h-[220px] min-[400px]:h-[250px] sm:h-[280px] lg:h-[290px] rounded-lg overflow-hidden bg-slate-100 mb-3.5 relative">
+                            <div class="w-full aspect-[16/10] rounded-[4px] overflow-hidden bg-slate-100 mb-3.5 relative">
                                 @if ($imgSrc)
-                                    <img 
-                                        src="{{ $imgSrc }}" 
-                                        alt="{{ $item['alt'] }}" 
+                                    <img
+                                        src="{{ $imgSrc }}"
+                                        alt="{{ $item['alt'] }}"
                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                         loading="lazy"
                                     />
@@ -128,29 +121,29 @@
                                 @endif
                             </div>
 
-                            {{-- Date --}}
-                            <p class="font-sans text-[12px] font-[500] text-[#0E4174] tracking-[0.12em] mb-1.5">
+                            {{-- Date & Venue --}}
+                            <p class="font-sans text-[12px] font-normal text-slate-500 leading-[1.45] mb-2">
                                 {{ $item['date'] }}
                             </p>
 
                             {{-- Title --}}
-                            <h3 class="font-heading font-[600] text-[18px] sm:text-[16px] text-[#0E4174] leading-snug mb-1.5 line-clamp-1 group-hover:text-blue-900 transition-colors">
+                            <h3 class="font-heading font-[600] text-[17px] sm:text-[18px] text-[#0E4174] leading-snug mb-2 line-clamp-1 group-hover:text-blue-900 transition-colors">
                                 {{ $item['title'] }}
                             </h3>
 
                             {{-- Excerpt --}}
-                            <p class="font-sans text-[13px] font-[400] text-[#353535] leading-relaxed line-clamp-2">
+                            <p class="font-sans text-[12.5px] sm:text-[13px] font-normal text-slate-600 leading-[1.55] line-clamp-3">
                                 {{ $item['excerpt'] }}
                             </p>
                         </div>
 
-                        {{-- Read More Link --}}
-                        <div class="pt-2 mt-auto">
-                            <a 
-                                href="{{ route('news.show', $item['slug']) }}" 
-                                class="font-sans text-[14px] font-[600] text-[#D6001C] hover:text-[#c8102e] inline-flex items-center gap-1.5 transition-colors"
+                        {{-- Read more Link --}}
+                        <div class="pt-5 mt-auto">
+                            <a
+                                href="{{ route('news.show', $item['slug']) }}"
+                                class="font-sans text-[13px] font-[500] text-[#D6001C] hover:text-[#b00017] inline-flex items-center gap-1.5 transition-colors"
                             >
-                                <span>Read More</span>
+                                <span>Read more</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -161,9 +154,9 @@
 
         {{-- Pagination Prev Arrow, Dots & Next Arrow --}}
         <div class="flex items-center justify-center gap-2 mt-10 sm:mt-12" aria-label="News pagination">
-            <button 
-                id="news-prev-btn" 
-                type="button" 
+            <button
+                id="news-prev-btn"
+                type="button"
                 class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-300 hover:border-[#0b2b4e] text-slate-600 hover:text-[#0b2b4e] flex items-center justify-center transition-colors mr-3 cursor-pointer focus:outline-hidden"
                 aria-label="Previous news items"
             >
@@ -173,29 +166,29 @@
             </button>
 
             <div class="flex items-center gap-2">
-                <button 
-                    id="news-dot-1" 
-                    type="button" 
+                <button
+                    id="news-dot-1"
+                    type="button"
                     class="w-2 h-2 rounded-full bg-[#0b2b4e] transition-all cursor-pointer focus:outline-hidden"
                     aria-label="Go to news page 1"
                 ></button>
-                <button 
-                    id="news-dot-2" 
-                    type="button" 
+                <button
+                    id="news-dot-2"
+                    type="button"
                     class="w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer focus:outline-hidden"
                     aria-label="Go to news page 2"
                 ></button>
-                <button 
-                    id="news-dot-3" 
-                    type="button" 
+                <button
+                    id="news-dot-3"
+                    type="button"
                     class="w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer focus:outline-hidden"
                     aria-label="Go to news page 3"
                 ></button>
             </div>
 
-            <button 
-                id="news-next-btn" 
-                type="button" 
+            <button
+                id="news-next-btn"
+                type="button"
                 class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-300 hover:border-[#0b2b4e] text-slate-600 hover:text-[#0b2b4e] flex items-center justify-center transition-colors ml-3 cursor-pointer focus:outline-hidden"
                 aria-label="Next news items"
             >
@@ -207,4 +200,3 @@
 
     </div>
 </section>
-

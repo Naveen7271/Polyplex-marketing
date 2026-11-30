@@ -1,191 +1,331 @@
 {{--
-Contact Page Hero Section
-Displays the signature dark atmospheric hero section with Polyplex crimson-to-blue glow gradient,
-support category eyebrow, bold headline, narrative copy, and transparent underline contact form.
-
-Customization:
-<x-contact-hero-section
-    eyebrow="POLYPLEX DIGIPRINT SUPPORT"
-    headline="We're Here to Help"
-    description="From offering expert advice to solving complex problems, we've got you covered."
-/>
+Contact Page Hero & Support Enquiry Section
+1. Top Dark Atmospheric Banner: Polyplex crimson-to-blue radial gradient, eyebrow, headline, and narrative.
+2. "How Can We Help ?" Form Section on #F3F3F3 background with multi-row underline inputs, selects, consent checkbox, and Submit button.
 --}}
 @props([
     'eyebrow' => 'POLYPLEX DIGIPRINT SUPPORT',
-    'headline' => "We're Here to Help",
-    'description' => "From offering expert advice to solving complex problems, we've got you covered.",
+    'headline' => "Let's Find the Right Media for Your Next Project.",
+    'description' => 'Tell us what you want to print. We will help you take the next step. Whether you are exploring a product, seeking a sample or looking for technical information, the Polyplex DigiPrint team would be pleased to hear from you. Share your printing process, application and location so we can direct your enquiry appropriately.',
+    'formTitle' => 'How Can We Help ?',
     'action' => null,
 ])
 
-<section id="contact-hero"
-    class="relative w-full py-16 sm:py-20 md:py-24 lg:py-28 overflow-hidden select-none"
-    style="background:
-        radial-gradient(ellipse 55% 100% at 0% 90%, rgba(139, 0, 0, 0.75) 0%, rgba(100, 0, 0, 0.45) 40%, rgba(3, 7, 18, 0) 75%),
-        radial-gradient(ellipse 55% 100% at 100% 10%, rgba(14, 65, 116, 0.85) 0%, rgba(10, 48, 86, 0.5) 40%, rgba(3, 7, 18, 0) 75%),
-        #030712;"
-    aria-label="{{ $headline }}">
+<section id="contact-hero" class="relative w-full select-none" aria-label="{{ $headline }}">
 
-    {{-- Left Crimson Ambient Blur --}}
-    <div class="absolute -left-24 bottom-0 w-[480px] h-[480px] bg-red-700/25 rounded-full blur-[110px] pointer-events-none"
-        aria-hidden="true"></div>
+    {{-- 1. Top Dark Atmospheric Hero Banner --}}
+    <div class="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden"
+        style="background:
+            radial-gradient(ellipse 55% 100% at 0% 90%, rgba(139, 0, 0, 0.75) 0%, rgba(100, 0, 0, 0.45) 40%, rgba(3, 7, 18, 0) 75%),
+            radial-gradient(ellipse 55% 100% at 100% 10%, rgba(14, 65, 116, 0.85) 0%, rgba(10, 48, 86, 0.5) 40%, rgba(3, 7, 18, 0) 75%),
+            #030712;">
 
-    {{-- Right Navy Ambient Blur --}}
-    <div class="absolute -right-24 top-0 w-[520px] h-[520px] bg-[#0E4174]/35 rounded-full blur-[110px] pointer-events-none"
-        aria-hidden="true"></div>
+        {{-- Left Crimson Ambient Blur --}}
+        <div class="absolute -left-24 bottom-0 w-[480px] h-[480px] bg-red-700/25 rounded-full blur-[110px] pointer-events-none"
+            aria-hidden="true"></div>
 
-    {{-- Subtle Vignette / Edge Shading --}}
-    <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none"
-        aria-hidden="true"></div>
+        {{-- Right Navy Ambient Blur --}}
+        <div class="absolute -right-24 top-0 w-[520px] h-[520px] bg-[#0E4174]/35 rounded-full blur-[110px] pointer-events-none"
+            aria-hidden="true"></div>
 
-    {{-- Content Container --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {{-- Subtle Vignette / Edge Shading --}}
+        <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none"
+            aria-hidden="true"></div>
 
-            {{-- Left Column: Category Eyebrow, Main Headline & Narrative Copy --}}
-            <div class="lg:col-span-5 max-w-xl">
-                {{-- Category Eyebrow --}}
-                <span class="block text-slate-300 text-xs sm:text-[13px] font-medium tracking-[0.2em] uppercase font-sans">
-                    {{ $eyebrow }}
-                </span>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="block text-slate-300 text-xs sm:text-[13px] font-medium tracking-[0.2em] uppercase font-sans">
+                {{ $eyebrow }}
+            </span>
 
-                {{-- Main Headline --}}
-                <h1 class="mt-4 sm:mt-5 font-heading text-white font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.15]">
-                    {{ $headline }}
-                </h1>
+            <h1 class="mt-3 sm:mt-4 font-heading text-white font-bold text-2xl sm:text-3xl lg:text-[36px] tracking-tight leading-[1.2] max-w-4xl">
+                {{ $headline }}
+            </h1>
 
-                {{-- Narrative Copy --}}
-                @if (!empty($description))
-                    <p class="mt-6 sm:mt-8 text-slate-300 font-sans text-sm sm:text-base leading-relaxed max-w-md font-light">
-                        {{ $description }}
-                    </p>
-                @endif
-            </div>
+            @if (!empty($description))
+                <p class="mt-4 sm:mt-5 text-slate-200/90 font-sans text-[13.5px] sm:text-[15px] leading-[1.65] max-w-4xl font-light">
+                    {{ $description }}
+                </p>
+            @endif
+        </div>
+    </div>
 
-            {{-- Right Column: Embedded Underline Contact Form --}}
-            <div class="lg:col-span-7 w-full">
-                {{-- Flash Success Message --}}
-                @if (session('success'))
-                    <div class="mb-6 p-4 rounded-sm bg-emerald-950/70 border border-emerald-500/50 text-emerald-200 text-sm flex items-center justify-between shadow-lg" role="alert">
-                        <div class="flex items-center space-x-2">
-                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            <span>{{ session('success') }}</span>
-                        </div>
-                    </div>
-                @endif
+    {{-- 2. "How Can We Help ?" Support Form Section --}}
+    <div id="contact-form-section" class="w-full bg-[#F3F3F3] py-12 sm:py-16 lg:py-[60px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                {{-- Validation Errors Summary --}}
-                @if ($errors->any())
-                    <div class="mb-6 p-4 rounded-sm bg-red-950/70 border border-red-500/50 text-red-200 text-xs sm:text-sm shadow-lg" role="alert">
-                        <p class="font-medium mb-1">Please fix the following errors:</p>
-                        <ul class="list-disc list-inside space-y-0.5 text-red-300">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+            <h2 class="font-heading font-[600] text-[22px] sm:text-[26px] text-slate-900 tracking-tight mb-8 sm:mb-10">
+                {{ $formTitle }}
+            </h2>
 
-                <form action="{{ $action ?? (Route::has('contact.submit') ? route('contact.submit') : '#') }}"
-                    method="POST"
-                    class="space-y-6 sm:space-y-8"
-                    id="contact-support-form">
-                    @csrf
+            {{-- Flash Success Message --}}
+            @if (session('success'))
+                <div class="mb-7 p-4 rounded-[6px] bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm flex items-center space-x-2.5 shadow-2xs" role="alert">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
 
-                    {{-- Top Row: Full Name, Email Address, Phone Number --}}
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-6 lg:gap-8">
+            {{-- Validation Errors Summary --}}
+            @if ($errors->any())
+                <div class="mb-7 p-4 rounded-[6px] bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm shadow-2xs" role="alert">
+                    <p class="font-semibold mb-1">Please fix the following errors:</p>
+                    <ul class="list-disc list-inside space-y-0.5 text-red-700">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-                        {{-- Field 1: Full Name --}}
-                        <div class="space-y-2">
-                            <label for="contact-name" class="block text-white text-sm font-medium font-sans">
-                                Full Name
-                            </label>
-                            <input
-                                type="text"
-                                name="name"
-                                id="contact-name"
-                                value="{{ old('name') }}"
-                                placeholder="Your Name"
-                                required
-                                class="w-full bg-transparent border-0 border-b border-slate-500/70 text-white placeholder-slate-400 text-sm sm:text-base pb-2 pt-1 px-0 focus:outline-none focus:border-white focus:ring-0 transition-colors"
-                            />
-                            @error('name')
-                                <p class="text-xs text-red-400 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
+            <form action="{{ $action ?? (Route::has('contact.submit') ? route('contact.submit') : '#') }}"
+                method="POST"
+                class="space-y-7 sm:space-y-8"
+                id="contact-support-form">
+                @csrf
 
-                        {{-- Field 2: Email Address --}}
-                        <div class="space-y-2">
-                            <label for="contact-email" class="block text-white text-sm font-medium font-sans">
-                                Email Address
-                            </label>
-                            <input
-                                type="email"
-                                name="email"
-                                id="contact-email"
-                                value="{{ old('email') }}"
-                                placeholder="Email Address"
-                                required
-                                class="w-full bg-transparent border-0 border-b border-slate-500/70 text-white placeholder-slate-400 text-sm sm:text-base pb-2 pt-1 px-0 focus:outline-none focus:border-white focus:ring-0 transition-colors"
-                            />
-                            @error('email')
-                                <p class="text-xs text-red-400 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        {{-- Field 3: Phone Number --}}
-                        <div class="space-y-2">
-                            <label for="contact-phone" class="block text-white text-sm font-medium font-sans">
-                                Phone Number
-                            </label>
-                            <input
-                                type="tel"
-                                name="phone"
-                                id="contact-phone"
-                                value="{{ old('phone') }}"
-                                placeholder="Phone Number"
-                                class="w-full bg-transparent border-0 border-b border-slate-500/70 text-white placeholder-slate-400 text-sm sm:text-base pb-2 pt-1 px-0 focus:outline-none focus:border-white focus:ring-0 transition-colors"
-                            />
-                            @error('phone')
-                                <p class="text-xs text-red-400 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                    </div>
-
-                    {{-- Middle Row: Message (Spanning full form width) --}}
-                    <div class="space-y-2 pt-2 sm:pt-4">
-                        <label for="contact-message" class="block text-white text-sm font-medium font-sans">
-                            Message
+                {{-- Row 1: Full Name*, Company, Email Address*, Phone Number* --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 lg:gap-x-8 gap-y-6">
+                    <div>
+                        <label for="contact-name" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Full Name*
                         </label>
-                        <textarea
-                            name="message"
-                            id="contact-message"
-                            rows="2"
-                            placeholder="Type your message here"
+                        <input
+                            type="text"
+                            name="name"
+                            id="contact-name"
+                            value="{{ old('name') }}"
+                            placeholder="Your Name"
                             required
-                            class="w-full bg-transparent border-0 border-b border-slate-500/70 text-white placeholder-slate-400 text-sm sm:text-base pb-2 pt-1 px-0 focus:outline-none focus:border-white focus:ring-0 resize-none transition-colors"
-                        >{{ old('message') }}</textarea>
-                        @error('message')
-                            <p class="text-xs text-red-400 mt-1">{{ $message }}</p>
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('name')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    {{-- Bottom Row: Submit Button --}}
-                    <div class="pt-4 sm:pt-6">
-                        <button
-                            type="submit"
-                            id="contact-submit-btn"
-                            class="inline-flex items-center justify-center bg-white hover:bg-slate-100 text-slate-900 font-medium sm:font-semibold text-sm px-10 sm:px-14 py-3 sm:py-3.5 transition-all duration-200 shadow-sm cursor-pointer rounded-none sm:rounded-[2px] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">
-                            Submit
-                        </button>
+                    <div>
+                        <label for="contact-company" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Company
+                        </label>
+                        <input
+                            type="text"
+                            name="company"
+                            id="contact-company"
+                            value="{{ old('company') }}"
+                            placeholder="Company"
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('company')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                </form>
-            </div>
+                    <div>
+                        <label for="contact-email" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Email Address*
+                        </label>
+                        <input
+                            type="email"
+                            name="email"
+                            id="contact-email"
+                            value="{{ old('email') }}"
+                            placeholder="Email Address"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('email')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="contact-phone" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Phone Number*
+                        </label>
+                        <input
+                            type="tel"
+                            name="phone"
+                            id="contact-phone"
+                            value="{{ old('phone') }}"
+                            placeholder="Phone Number"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('phone')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                {{-- Row 2: City*, Country*, Nature of Enquiry* --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-6">
+                    <div>
+                        <label for="contact-city" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            City*
+                        </label>
+                        <input
+                            type="text"
+                            name="city"
+                            id="contact-city"
+                            value="{{ old('city') }}"
+                            placeholder="City Name"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('city')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="contact-country" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Country*
+                        </label>
+                        <select
+                            name="country"
+                            id="contact-country"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-700 text-[13.5px] pb-2 pt-1 pl-0 pr-6 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
+                        >
+                            <option value="" disabled {{ old('country') ? '' : 'selected' }}>Your Country</option>
+                            @foreach (['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Germany', 'Australia', 'Thailand', 'Indonesia', 'Other'] as $country)
+                                <option value="{{ $country }}" {{ old('country') === $country ? 'selected' : '' }}>{{ $country }}</option>
+                            @endforeach
+                        </select>
+                        @error('country')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="contact-nature" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Nature of Enquiry*
+                        </label>
+                        <select
+                            name="nature_of_enquiry"
+                            id="contact-nature"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-700 text-[13.5px] pb-2 pt-1 pl-0 pr-6 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
+                        >
+                            <option value="" disabled {{ old('nature_of_enquiry') ? '' : 'selected' }}>Select</option>
+                            @foreach (['Product Information', 'Sample Request', 'Technical Support', 'Application Guidance', 'Distributor / Business Enquiry', 'Other'] as $nature)
+                                <option value="{{ $nature }}" {{ old('nature_of_enquiry') === $nature ? 'selected' : '' }}>{{ $nature }}</option>
+                            @endforeach
+                        </select>
+                        @error('nature_of_enquiry')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                {{-- Row 3: Product Category, Printing Technology, Application / Requirement* --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-6">
+                    <div>
+                        <label for="contact-product-category" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Product Category
+                        </label>
+                        <input
+                            type="text"
+                            name="product_category"
+                            id="contact-product-category"
+                            value="{{ old('product_category') }}"
+                            placeholder="Type your message here"
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('product_category')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="contact-printing-technology" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Printing Technology
+                        </label>
+                        <input
+                            type="text"
+                            name="printing_technology"
+                            id="contact-printing-technology"
+                            value="{{ old('printing_technology') }}"
+                            placeholder="Type your message here"
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('printing_technology')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="contact-application-requirement" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            Application / Requirement*
+                        </label>
+                        <input
+                            type="text"
+                            name="application_requirement"
+                            id="contact-application-requirement"
+                            value="{{ old('application_requirement') }}"
+                            placeholder="Type your message here"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('application_requirement')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                {{-- Row 4: Additional Message Guidance --}}
+                <div>
+                    <label for="contact-message" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                        Need help selecting a product? Include the printer model, print technology, required size or format, and intended application to help us guide you.
+                    </label>
+                    <textarea
+                        name="message"
+                        id="contact-message"
+                        rows="1"
+                        placeholder="Type your message here"
+                        class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 resize-none transition-colors"
+                    >{{ old('message') }}</textarea>
+                    @error('message')
+                        <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Row 5: Privacy Policy Consent Checkbox --}}
+                <div>
+                    <label for="contact-privacy" class="inline-flex items-start sm:items-center gap-3 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            name="privacy_agreed"
+                            id="contact-privacy"
+                            value="1"
+                            {{ old('privacy_agreed') ? 'checked' : '' }}
+                            required
+                            class="mt-0.5 sm:mt-0 w-4 h-4 rounded-[2px] border-slate-400 text-[#0E4174] focus:ring-[#0E4174] bg-white cursor-pointer shrink-0"
+                        />
+                        <span class="font-sans text-[12.5px] sm:text-[13px] text-slate-800 leading-relaxed">
+                            I agree to the processing of my enquiry details for the purpose of responding to my request, in accordance with the
+                            <a href="{{ route('privacy-policy') }}" class="font-semibold text-slate-900 hover:text-[#0E4174] underline-offset-2 hover:underline">Privacy Policy</a>.
+                        </span>
+                    </label>
+                    @error('privacy_agreed')
+                        <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Row 6: Submit Button --}}
+                <div class="pt-1">
+                    <button
+                        type="submit"
+                        id="contact-submit-btn"
+                        class="inline-flex items-center justify-center bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white font-medium text-[13px] sm:text-sm px-12 sm:px-14 py-2.5 transition-all duration-200 shadow-xs cursor-pointer rounded-[4px] focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
+                        Submit
+                    </button>
+                </div>
+
+            </form>
 
         </div>
     </div>
 </section>
-

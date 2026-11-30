@@ -191,6 +191,11 @@ class ProductPageTest extends TestCase
         $response->assertSee('id="brand-card-polijet"', false);
         $response->assertSee('id="brand-card-posijet"', false);
         $response->assertSee('id="brand-card-novatrace"', false);
+
+        // Verify brand portfolio cards link to brand detail routes
+        $response->assertSee(route('products.show', 'saraprint'), false);
+        $response->assertSee(route('products.show', 'novajet'), false);
+        $response->assertSee(route('products.show', 'novasign'), false);
     }
 
     /**

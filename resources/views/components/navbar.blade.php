@@ -179,8 +179,7 @@
                     </button>
 
                     {{-- Products Dropdown Panel (Split Master-Detail) --}}
-                    <div id="products-dropdown"
-                        data-default-category="{{ $defaultActiveCategoryId }}"
+                    <div id="products-dropdown" data-default-category="{{ $defaultActiveCategoryId }}"
                         class="absolute left-0 top-full w-[640px] xl:w-[680px] transition-all duration-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50"
                         role="menu" aria-orientation="vertical" aria-labelledby="products-menu-button">
                         <div
@@ -191,8 +190,7 @@
                                     @php
                                         $isDefaultActive = $category['id'] === $defaultActiveCategoryId;
                                     @endphp
-                                    <a href="{{ $category['url'] }}"
-                                        data-category-trigger="{{ $category['id'] }}"
+                                    <a href="{{ $category['url'] }}" data-category-trigger="{{ $category['id'] }}"
                                         class="products-dropdown-category flex items-center justify-between px-6 py-3.5 text-[15px] font-normal leading-snug text-[#000000] transition-colors focus:outline-hidden {{ $isDefaultActive ? 'bg-[#E5E5E5] is-active' : 'bg-white hover:bg-[#E5E5E5]' }}">
                                         <span>{{ $category['title'] }}</span>
                                         <svg class="w-4 h-4 shrink-0 text-[#000000]" xmlns="http://www.w3.org/2000/svg"
@@ -265,7 +263,7 @@
                 </button>
 
                 {{-- Login / Portal Button (arrow entering bracket icon as shown in screenshot) --}}
-                <a href="#login" id="login-link-btn"
+                <!-- <a href="#login" id="login-link-btn"
                     class="p-2 text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-full transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                     aria-label="Login or Client Portal" title="Client Portal / Sign In">
                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -273,7 +271,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
                     </svg>
-                </a>
+                </a> -->
 
                 {{-- Mobile Hamburger Toggle Button --}}
                 <button type="button" id="mobile-menu-toggle"

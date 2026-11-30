@@ -182,9 +182,17 @@ Route::get('/blogs/{slug}', function (string $slug) {
 Route::post('/contact', function (Request $request) {
     $request->validate([
         'name' => 'required|string|max:255',
+        'company' => 'nullable|string|max:255',
         'email' => 'required|email|max:255',
-        'phone' => 'nullable|string|max:50',
-        'message' => 'required|string|max:5000',
+        'phone' => 'required|string|max:50',
+        'city' => 'required|string|max:120',
+        'country' => 'required|string|max:120',
+        'nature_of_enquiry' => 'required|string|max:120',
+        'product_category' => 'nullable|string|max:255',
+        'printing_technology' => 'nullable|string|max:255',
+        'application_requirement' => 'required|string|max:500',
+        'message' => 'nullable|string|max:5000',
+        'privacy_agreed' => 'accepted',
     ]);
 
     return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');

@@ -33,7 +33,7 @@ class BlogPageTest extends TestCase
     }
 
     /**
-     * Test first section renders the category tabs for Blogs, News & Events, and Newsletter.
+     * Test first section renders the category tabs for Insights and News & Events.
      */
     public function test_first_section_renders_category_filter_tabs(): void
     {
@@ -41,15 +41,13 @@ class BlogPageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('id="blog-tab-blogs"', false);
-        $response->assertSee('BLOGS');
+        $response->assertSee('INSIGHTS');
         $response->assertSee('id="blog-tab-news"', false);
         $response->assertSee('NEWS &amp; EVENTS', false);
-        $response->assertSee('id="blog-tab-newsletter"', false);
-        $response->assertSee('NEWSLETTER');
     }
 
     /**
-     * Test first section renders the featured blog card with badge, title, excerpt, and CTA button.
+     * Test first section renders the split intro and featured blog card with badge, title, excerpt, and CTA button.
      */
     public function test_first_section_renders_featured_blog_hero_banner(): void
     {
@@ -57,15 +55,20 @@ class BlogPageTest extends TestCase
 
         $response->assertStatus(200);
 
+        // Left Intro Copy
+        $response->assertSee('Ideas, Insights &amp;', false);
+        $response->assertSee('Innovations in Print.', false);
+        $response->assertSee('Product knowledge, applications and industry perspectives.', false);
+        $response->assertSee('Explore practical insights on print media, materials, applications and printing workflows.', false);
+
         // Eyebrow badge
         $response->assertSee('FEATURED BLOG');
 
         // Headline
-        $response->assertSee('Coloured Paper: Do Bright Colours Affect Paper', false);
-        $response->assertSee('Recyclability?', false);
+        $response->assertSee('Choosing the Right Non-Tear Media for Photobooks.', false);
 
         // Excerpt
-        $response->assertSee('Colourful paper makes packaging, labels, brochures and printed materials visually striking', false);
+        $response->assertSee('Colourful paper makes packaging, labels, brochures and printed materials visually appealing. From vibrant red a...', false);
 
         // Read More CTA Button
         $response->assertSee('id="btn-read-more-blog"', false);
@@ -165,8 +168,11 @@ class BlogPageTest extends TestCase
         // Headline
         $response->assertSee('Tamil Nadu Print &amp; Pack 2026', false);
 
-        // Date Range Subtitle
-        $response->assertSee('02 October 2026 – 04 October 2026');
+        // Date Range & Venue Subtitle
+        $response->assertSee('02–04 October 2026 | Codissia Trade Fair Centre, Coimbatore, Tamil Nadu');
+
+        // Summary Copy
+        $response->assertSee('Polyplex DigiPrint participated in Tamil Nadu Print &amp; Pack 2026, held from 02–04 October 2026 at Codissia Trade Fair Centre, Coimbatore, Tamil Nadu.', false);
 
         // Read More CTA Button
         $response->assertSee('id="btn-read-more-news"', false);

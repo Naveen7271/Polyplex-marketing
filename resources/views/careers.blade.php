@@ -2,13 +2,12 @@
     {{-- First Section of Careers Page: Hero Section ("Make your mark.") --}}
     <x-careers-hero-section />
 
-    {{-- Second Section of Careers Page: Video, Footprint Stats & Culture/Expectations --}}
+    {{-- Second Section of Careers Page: Footprint Stats & Current Opportunities Notice --}}
     <x-careers-culture-section />
 
-    {{-- Third Section of Careers Page: Open Positions (Interactive Job Accordions & Application Modal) --}}
-    <x-careers-positions-section />
+    {{-- Hidden for now: re-enable when open positions are published --}}
+    {{-- <x-careers-positions-section /> --}}
 
-    {{-- Call to Action: Let's Build the Future Together --}}
+    {{-- Call to Action --}}
     <x-cta-section />
 </x-layouts.app>
-

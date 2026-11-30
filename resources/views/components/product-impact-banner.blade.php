@@ -10,7 +10,7 @@ Pass custom title, description, or bannerImage props:
 @props([
     'title' => 'Applications That Make an Impact',
     'description' => 'Engineered to meet varied printing requirements, our media supports diverse applications across commercial, industrial, retail and specialised environments with consistent performance and reliability.',
-    'bannerImage' => null,
+    'bannerImage' => '/images/applicationthat.png',
     'bannerAlt' => 'Applications That Make an Impact',
 ])
 
@@ -58,19 +58,22 @@ Pass custom title, description, or bannerImage props:
 @endphp
 
 <section id="product-impact-banner"
-    class="relative w-full min-h-[260px] sm:min-h-[280px] lg:min-h-[300px] flex items-center bg-[#061529] overflow-hidden select-none"
+    class="relative w-full min-h-[315px] sm:min-h-[315px] lg:min-h-[315px] flex items-center bg-[#000000] overflow-hidden select-none"
     aria-labelledby="product-impact-heading">
 
-    {{-- Optional Background Image --}}
+    {{-- Optional Background Image anchored on the right side (cropped slightly past right edge to eliminate studio
+    margin) --}}
     @if ($resolvedBannerUrl)
-        <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}"
-            class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-            loading="lazy" />
+        <div
+            class="absolute inset-y-0 right-0 w-[85%] sm:w-[70%] md:w-[60%] lg:w-[56%] overflow-hidden pointer-events-none">
+            <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}" class="h-full max-w-none object-cover object-center"
+                style="width: 116%;" loading="lazy" />
+        </div>
     @endif
 
-    {{-- Left-to-Right Dark Navy Gradient Overlay --}}
+    {{-- Exact Right-to-Left Gradient Overlay --}}
     <div class="absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, rgba(2, 8, 18, 0.96) 0%, rgba(7, 29, 58, 0.90) 42%, rgba(14, 65, 116, 0.45) 72%, rgba(14, 65, 116, 0.15) 100%);"
+        style="background: linear-gradient(270deg, rgba(14, 65, 116, 0) 21.15%, #0E4174 50.01%, #000000 100%);"
         aria-hidden="true"></div>
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
