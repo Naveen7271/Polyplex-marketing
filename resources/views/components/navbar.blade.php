@@ -150,13 +150,13 @@
             <nav class="hidden lg:flex items-center h-full space-x-7 xl:space-x-9 text-[16px] font-[500] font-normal text-[#000000]"
                 aria-label="Main Navigation">
                 <a href="{{ url('/') }}"
-                    class="py-2 border-b transition-colors {{ request()->is('/') ? 'text-[#0E4174] border-[#0E4174] font-medium' : 'text-[#000000] border-transparent' }}"
+                    class="py-2 border-b transition-colors {{ request()->is('/') ? 'text-[#0E4174] border-[#0E4174] font-medium' : 'text-[#000000] border-transparent hover:text-blue-600' }}"
                     {!! request()->is('/') ? 'aria-current="page"' : '' !!}>
                     Home
                 </a>
 
                 <a href="{{ route('about') }}"
-                    class="py-2 border-b transition-colors {{ request()->routeIs('about') || request()->is('about*') ? 'text-[#0E4174] border-[#0E4174] font-medium' : 'text-[#000000] border-transparent' }}"
+                    class="py-2 border-b transition-colors {{ request()->routeIs('about') || request()->is('about*') ? 'text-[#0E4174] border-[#0E4174] font-medium' : 'text-[#000000] border-transparent hover:text-blue-600' }}"
                     {!! request()->routeIs('about') || request()->is('about*') ? 'aria-current="page"' : '' !!}>
                     About Us
                 </a>
@@ -296,11 +296,11 @@
     <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 bg-white shadow-xl">
         <div class="px-4 pt-3 pb-6 space-y-1 text-base font-medium">
             <a href="{{ url('/') }}"
-                class="block px-3 py-2 rounded-md {{ request()->is('/') ? 'text-[#0E4174] bg-blue-50/50 font-semibold' : 'text-slate-800 hover:bg-slate-50' }}">
+                class="block px-3 py-2 rounded-md {{ request()->is('/') ? 'text-[#0E4174] bg-blue-50/50 font-semibold' : 'text-slate-800 hover:bg-slate-50 hover:text-blue-600' }}">
                 Home
             </a>
             <a href="{{ route('about') }}"
-                class="block px-3 py-2 rounded-md {{ request()->routeIs('about') || request()->is('about*') ? 'text-[#0E4174] bg-blue-50/50 font-semibold' : 'text-slate-800 hover:bg-slate-50' }}">
+                class="block px-3 py-2 rounded-md {{ request()->routeIs('about') || request()->is('about*') ? 'text-[#0E4174] bg-blue-50/50 font-semibold' : 'text-slate-800 hover:bg-slate-50 hover:text-blue-600' }}">
                 About Us
             </a>
 
