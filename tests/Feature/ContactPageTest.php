@@ -83,7 +83,7 @@ class ContactPageTest extends TestCase
         $response->assertSee('Need help selecting a product? Include the printer model, print technology, required size or format, and intended application to help us guide you.');
         $response->assertSee('name="message"', false);
         $response->assertSee('name="privacy_agreed"', false);
-        $response->assertSee('Privacy Policy');
+        $response->assertSee('Privacy &amp; Transparency', false);
         $response->assertSee('id="contact-submit-btn"', false);
         $response->assertSee('Submit');
     }

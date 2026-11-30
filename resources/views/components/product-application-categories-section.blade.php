@@ -165,7 +165,7 @@ or passed via the :categories prop.
             <div class="app-category-carousel" data-category-id="{{ $category['id'] }}" data-has-carousel="{{ $hasCarousel ? 'true' : 'false' }}">
                 {{-- Category Heading aligned with cards --}}
                 <div class="{{ $hasCarousel ? 'px-2 sm:px-5' : 'px-0 sm:px-5' }} mb-4 sm:mb-5">
-                    <h3 class="font-heading font-[700] text-[32px] sm:text-[32px] text-center lg:text-[24px] text-[#0E4174] tracking-tight">
+                    <h3 class="font-heading font-[700] text-[32px] sm:text-[32px] text-left lg:text-[24px] text-[#0E4174] tracking-tight">
                         {{ $category['title'] }}
                     </h3>
                 </div>

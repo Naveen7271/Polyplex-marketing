@@ -673,7 +673,7 @@
         'paragraphs' => (!empty($dbBrand?->paragraphs))
             ? array_values(array_filter(explode("\n\n", $dbBrand->paragraphs)))
             : ($hardcodedBrand['paragraphs'] ?? []),
-        'brochureUrl' => (!empty($dbBrand?->brochure_url)) ? $dbBrand->brochure_url : ($hardcodedBrand['brochureUrl'] ?? '#download-brochure'),
+        'brochureUrl' => $dbBrand ? ($dbBrand->brochure_url ?: null) : ($hardcodedBrand['brochureUrl'] ?? null),
         'brochureText' => $hardcodedBrand['brochureText'] ?? 'Download Brochure',
         'featuresOverline' => ($hardcodedBrand['featuresOverline'] ?? 'KEY FEATURES') === 'FEATURES' ? 'KEY FEATURES' : ($hardcodedBrand['featuresOverline'] ?? 'KEY FEATURES'),
         'features' => ($dbBrand && $dbBrand->features->isNotEmpty())

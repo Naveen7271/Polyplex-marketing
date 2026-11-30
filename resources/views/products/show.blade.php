@@ -470,7 +470,7 @@
             'Non-Tear Films are designed for applications where printed materials need to withstand regular handling while maintaining their appearances and useability.',
             'Their durability and non-tear characteristics make them suitable for photo products, personal memories and commercial print applications where the finished material needs to offer a combination of print quality and long-term usability.',
         ],
-        'brochureUrl' => $dbProduct?->brochure_url ?? '#download-brochure',
+        'brochureUrl' => $dbProduct?->brochure_url ?: null,
         'brands' => $productData['non-tear-media']['brands'] ?? [],
         'technologies' => $productData['non-tear-media']['technologies'] ?? [],
     ];
@@ -491,9 +491,7 @@
         if (!empty($dbProduct->description)) {
             $product['paragraphs'] = array_values(array_filter(explode("\n\n", $dbProduct->description)));
         }
-        if (!empty($dbProduct->brochure_url)) {
-            $product['brochureUrl'] = $dbProduct->brochure_url;
-        }
+        $product['brochureUrl'] = !empty($dbProduct->brochure_url) ? $dbProduct->brochure_url : null;
         if ($dbProduct->relationLoaded('brands')) {
             $product['brands'] = $dbProduct->brands->map(function ($b) {
                 $rawUrl = trim((string) ($b->url ?? ''));

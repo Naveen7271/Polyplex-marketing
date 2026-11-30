@@ -306,7 +306,7 @@ Contact Page Hero & Support Enquiry Section
                         />
                         <span class="font-sans text-[12.5px] sm:text-[13px] text-slate-800 leading-relaxed">
                             I agree to the processing of my enquiry details for the purpose of responding to my request, in accordance with the
-                            <a href="{{ route('privacy-policy') }}" class="font-semibold text-slate-900 hover:text-[#0E4174] underline-offset-2 hover:underline">Privacy Policy</a>.
+                            <a href="{{ route('privacy-transparency') }}" class="font-semibold text-slate-900 hover:text-[#0E4174] underline-offset-2 hover:underline">Privacy &amp; Transparency</a>.
                         </span>
                     </label>
                     @error('privacy_agreed')

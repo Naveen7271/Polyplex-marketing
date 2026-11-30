@@ -214,21 +214,13 @@ Route::post('/contact', function (Request $request) {
     return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
 })->name('contact.submit');
 
-Route::get('/privacy-policy', function () {
-    return view('privacy-policy');
-})->name('privacy-policy');
+Route::get('/privacy-and-transparency', function () {
+    return view('privacy-and-transparency');
+})->name('privacy-transparency');
 
-Route::get('/privacy', function () {
-    return redirect()->route('privacy-policy');
-})->name('privacy');
-
-Route::get('/terms-of-use', function () {
-    return view('terms-of-use');
-})->name('terms-of-use');
-
-Route::get('/terms', function () {
-    return redirect()->route('terms-of-use');
-})->name('terms');
+Route::get('/privacy-transparency', function () {
+    return redirect()->route('privacy-transparency');
+});
 
 Route::get('/products/{slug}', function (string $slug) {
     $brandSlugs = [

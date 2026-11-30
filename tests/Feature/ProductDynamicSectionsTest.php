@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Brand;
 use App\Models\Product;
 use App\Models\ProductApplicationCategory;
 use App\Models\ProductApplicationCategoryItem;
@@ -403,5 +404,66 @@ class ProductDynamicSectionsTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Updated Circle Heading')
             ->assertSee('Updated subtitle');
+    }
+
+    public function test_download_brochure_button_is_only_visible_when_brochure_is_added(): void
+    {
+        $productWithoutBrochure = Product::create([
+            'name' => 'No Brochure Product',
+            'slug' => 'no-brochure-product',
+            'category' => 'No Brochure Product',
+            'brochure_url' => null,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('products.show', $productWithoutBrochure->slug))
+            ->assertStatus(200)
+            ->assertDontSee('Download Brochure');
+
+        $productPlaceholderBrochure = Product::create([
+            'name' => 'Placeholder Brochure Product',
+            'slug' => 'placeholder-brochure-product',
+            'category' => 'Placeholder Brochure Product',
+            'brochure_url' => '#download-brochure',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('products.show', $productPlaceholderBrochure->slug))
+            ->assertStatus(200)
+            ->assertDontSee('Download Brochure');
+
+        $productWithBrochure = Product::create([
+            'name' => 'Brochure Ready Product',
+            'slug' => 'brochure-ready-product',
+            'category' => 'Brochure Ready Product',
+            'brochure_url' => 'storage/brochures/ready.pdf',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('products.show', $productWithBrochure->slug))
+            ->assertStatus(200)
+            ->assertSee('Download Brochure')
+            ->assertSee('storage/brochures/ready.pdf', false);
+
+        $brandWithoutBrochure = Brand::create([
+            'name' => 'NovaNoBrochure',
+            'slug' => 'novanobrochure',
+            'brochure_url' => null,
+        ]);
+
+        $this->get('/'.$brandWithoutBrochure->slug)
+            ->assertStatus(200)
+            ->assertDontSee('Download Brochure');
+
+        $brandWithBrochure = Brand::create([
+            'name' => 'NovaWithBrochure',
+            'slug' => 'novawithbrochure',
+            'brochure_url' => 'storage/brochures/brand.pdf',
+        ]);
+
+        $this->get('/'.$brandWithBrochure->slug)
+            ->assertStatus(200)
+            ->assertSee('Download Brochure')
+            ->assertSee('storage/brochures/brand.pdf', false);
     }
 }

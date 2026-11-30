@@ -24,7 +24,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
         'Their durability and non-tear characteristics make them suitable for photo products, personal memories and commercial print applications where the finished material needs to offer a combination of print quality and long-term usability.',
     ],
     'brochureText' => 'Download Brochure',
-    'brochureUrl' => '#download-brochure',
+    'brochureUrl' => null,
 ])
 
 <section id="product-detail-hero" class="relative w-full select-none" aria-label="{{ $productTitle }} Overview">
@@ -184,19 +184,31 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                         @endforeach
                     </div>
 
-                    {{-- Download Brochure Button --}}
-                    <div class="pt-2 sm:pt-3">
-                        <a href="{{ $brochureUrl }}"
-                            class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 bg-[#0A325E] hover:bg-[#072445] text-white text-sm font-semibold rounded-sm transition-all duration-200 shadow-sm hover:shadow-md group focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
-                            <span>{{ $brochureText }}</span>
-                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
-                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                            </svg>
-                        </a>
-                    </div>
+                    {{-- Download Brochure Button (only visible when a brochure is added) --}}
+                    @php
+                        $trimmedBrochureUrl = trim((string) ($brochureUrl ?? ''));
+                        $hasBrochure = $trimmedBrochureUrl !== '' && ! str_starts_with($trimmedBrochureUrl, '#');
+                        $resolvedBrochureUrl = $hasBrochure
+                            ? ((str_starts_with($trimmedBrochureUrl, 'http://') || str_starts_with($trimmedBrochureUrl, 'https://'))
+                                ? $trimmedBrochureUrl
+                                : asset($trimmedBrochureUrl))
+                            : null;
+                    @endphp
+                    @if ($hasBrochure)
+                        <div class="pt-2 sm:pt-3">
+                            <a href="{{ $resolvedBrochureUrl }}"
+                                target="_blank" rel="noopener"
+                                class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 bg-[#0A325E] hover:bg-[#072445] text-white text-sm font-semibold rounded-sm transition-all duration-200 shadow-sm hover:shadow-md group focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
+                                <span>{{ $brochureText }}</span>
+                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                </svg>
+                            </a>
+                        </div>
+                    @endif
 
                 </div>
 

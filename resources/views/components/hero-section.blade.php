@@ -16,14 +16,14 @@
         </div>
 
         {{-- Slide Pagination Indicator (— • • • •) --}}
-        <div class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10"
+        <!-- <div class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10"
             aria-label="Slider pagination">
             <span class="w-10 sm:w-12 h-1 bg-white rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-white/70 rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-white/70 rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-white/70 rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-white/70 rounded-full"></span>
-        </div>
+        </div> -->
     </div>
 
     {{-- Bottom White Section with Overlapping Circle Badge & Narrative --}}
