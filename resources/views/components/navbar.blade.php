@@ -234,7 +234,7 @@
                 <a href="{{ route('blog') }}"
                     class="py-2 border-b transition-colors {{ request()->routeIs('blog*') || request()->routeIs('news*') || request()->is('blog*') || request()->is('news*') ? 'text-[#0E4174] border-[#0E4174] font-medium' : 'text-[#000000] border-transparent hover:text-blue-600' }}"
                     {!! request()->routeIs('blog*') || request()->routeIs('news*') || request()->is('blog*') || request()->is('news*') ? 'aria-current="page"' : '' !!}>
-                    Blog &amp; News
+                    Insights &amp; News
                 </a>
 
                 <a href="{{ route('careers') }}"

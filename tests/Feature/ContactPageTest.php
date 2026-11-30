@@ -185,7 +185,10 @@ class ContactPageTest extends TestCase
 
         // Corporate Office Location Map Section
         $response->assertSee('Corporate Office Location');
-        $response->assertSee('contact-corporate-location.png');
+        $response->assertDontSee('contact-corporate-location.png');
+        $response->assertSee('<iframe', false);
+        $response->assertSee('https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sTechNova+Printrite+Products+(P)+Limited,+PLOT+NO.-+88,+C2,+MIDC+Rd,+Taloja,+Panvel,+Maharashtra+410208!6i15');
+        $response->assertSee('https://maps.app.goo.gl/WgwMPJy9MLgZNgET7?g_st=aw');
         $response->assertSee('Open in Google Maps');
     }
 

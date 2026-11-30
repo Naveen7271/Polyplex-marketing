@@ -1618,3 +1618,97 @@ document.addEventListener('DOMContentLoaded', () => {
     section.setAttribute('data-view', 'world');
     updateSizes();
 })();
+
+// ========== Careers Hero Typewriter ("Make your ___") ==========
+(function () {
+    const HOLD = 900;
+    const PAUSE_BETWEEN = 120;
+
+    document.querySelectorAll('.tw').forEach((el) => {
+        const box = el.querySelector('.tw__box');
+        const word = el.querySelector('.tw__word');
+        const rawWords = el.getAttribute('data-words');
+        if (!box || !word || !rawWords) { return; }
+
+        const words = rawWords.split('|');
+        const loop = el.getAttribute('data-loop') === 'true';
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const styles = getComputedStyle(el);
+        const duration = parseFloat(styles.getPropertyValue('--tw-duration')) || 650;
+        const easing = styles.getPropertyValue('--tw-ease').trim() || 'cubic-bezier(0.65, 0, 0.35, 1)';
+        let index = 0;
+        let started = false;
+
+        function measureWidth() {
+            return Math.ceil(word.getBoundingClientRect().width);
+        }
+
+        function wait(ms) {
+            return new Promise((resolve) => { setTimeout(resolve, ms); });
+        }
+
+        function animateWidth(fromWidth, toWidth) {
+            if (typeof box.animate !== 'function') {
+                box.style.width = `${toWidth}px`;
+                return wait(duration);
+            }
+
+            box.style.width = `${fromWidth}px`;
+            const anim = box.animate(
+                [
+                    { width: `${fromWidth}px` },
+                    { width: `${toWidth}px` },
+                ],
+                {
+                    duration,
+                    easing,
+                    fill: 'forwards',
+                }
+            );
+
+            return anim.finished
+                .then(() => {
+                    box.style.width = `${toWidth}px`;
+                    anim.cancel();
+                })
+                .catch(() => {
+                    box.style.width = `${toWidth}px`;
+                });
+        }
+
+        function run() {
+            if (index >= words.length - 1 && !loop) { return; }
+            wait(HOLD)
+                .then(() => animateWidth(measureWidth(), 0))
+                .then(() => {
+                    index = (index + 1) % words.length;
+                    word.textContent = words[index];
+                    return wait(PAUSE_BETWEEN);
+                })
+                .then(() => animateWidth(0, measureWidth()))
+                .then(() => {
+                    box.style.width = 'auto';
+                })
+                .then(run);
+        }
+
+        function start() {
+            if (started) { return; }
+            started = true;
+            if (reduce || words.length <= 1) { return; }
+            run();
+        }
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    io.disconnect();
+                    start();
+                }
+            }, { threshold: 0.6 });
+            io.observe(el);
+        } else {
+            start();
+        }
+    });
+})();

@@ -5,8 +5,8 @@ with navy icon badges, followed by the Corporate Office Location map view.
 --}}
 @props([
     'sectionTitle' => 'Our Offices',
-    'mapImage' => 'images/contact-corporate-location.png',
-    'googleMapsUrl' => 'https://maps.google.com/?q=Plot+No.+C2,+M.I.D.C.+Taloja,+District+Raigad,+Maharashtra+410208,+India',
+    'googleMapsEmbedUrl' => 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sTechNova+Printrite+Products+(P)+Limited,+PLOT+NO.-+88,+C2,+MIDC+Rd,+Taloja,+Panvel,+Maharashtra+410208!6i15',
+    'googleMapsUrl' => 'https://maps.app.goo.gl/WgwMPJy9MLgZNgET7?g_st=aw',
 ])
 
 <section id="contact-details-section" class="relative w-full bg-white py-12 sm:py-16 lg:py-[60px] select-none">
@@ -126,11 +126,13 @@ with navy icon badges, followed by the Corporate Office Location map view.
             </h3>
 
             <div
-                class="relative w-full rounded-[4px] sm:rounded-[6px] overflow-hidden border border-slate-200/90 shadow-xs group bg-slate-100">
-                <img src="{{ asset($mapImage) }}"
-                    alt="Corporate Office Location - Polyplex DigiPrint, Plot No. C2, M.I.D.C. Taloja, Maharashtra"
-                    class="w-full h-auto min-h-[260px] sm:min-h-[340px] md:min-h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.01]"
-                    loading="lazy" />
+                class="relative w-full rounded-[4px] sm:rounded-[6px] overflow-hidden border border-slate-200/90 shadow-xs bg-slate-100">
+                <iframe src="{{ $googleMapsEmbedUrl }}"
+                    title="Corporate Office Location - TechNova Printrite Products (P) Limited, Plot No. C2, M.I.D.C. Taloja, Maharashtra"
+                    class="w-full h-[260px] sm:h-[340px] md:h-[420px] border-0 block"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
 
                 @if (!empty($googleMapsUrl))
                     <div class="sr-only">

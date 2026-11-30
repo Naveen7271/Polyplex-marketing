@@ -15,9 +15,12 @@ class CareersPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Verify the tag and headline
+        // Verify the tag and animated headline
         $response->assertSee('CAREERS', false);
         $response->assertSee('Make your mark.', false);
+        $response->assertSee('data-words="mark.|move.|impact.|career."', false);
+        $response->assertSee('class="tw__box"', false);
+        $response->assertSee('class="tw__word">mark.<', false);
 
         // Verify subheadline, description, and CTA button
         $response->assertSee('Build Your Future with Polyplex DigiPrint.', false);

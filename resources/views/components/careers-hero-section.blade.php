@@ -9,6 +9,8 @@ Based on Polyplex DigiPrint Design:
 @props([
     'tag' => 'CAREERS',
     'headline' => 'Make your mark.',
+    'headlineWords' => ['mark.', 'move.', 'impact.', 'career.'],
+    'headlineLoop' => false,
     'subheadline' => 'Build Your Future with Polyplex DigiPrint.',
     'description' => 'At Polyplex DigiPrint, we value curiosity, collaboration, accountability and customer commitment. Contribute to the next chapter of print media innovation by working across business functions that connect materials, products, printing and markets.',
     'buttonText' => 'View Open Positions',
@@ -38,6 +40,27 @@ Based on Polyplex DigiPrint Design:
         $images[3] ?? $defaultImages[3],
         $images[4] ?? $defaultImages[4],
     ];
+
+    $trimmedHeadline = trim((string) $headline);
+    $wordsList = array_values(array_filter(
+        is_array($headlineWords) ? $headlineWords : explode('|', (string) $headlineWords),
+        static fn ($word): bool => trim((string) $word) !== ''
+    ));
+
+    if ($trimmedHeadline === 'Make your mark.' && count($wordsList) > 0) {
+        $headlinePrefix = 'Make your';
+        $animatedWords = $wordsList;
+        $headlineSr = implode(' ', array_map(
+            static fn (string $word): string => $headlinePrefix.' '.$word,
+            $animatedWords
+        ));
+    } else {
+        $parts = preg_split('/\s+/', $trimmedHeadline) ?: [];
+        $lastWord = count($parts) > 0 ? array_pop($parts) : $trimmedHeadline;
+        $headlinePrefix = implode(' ', $parts);
+        $animatedWords = [$lastWord];
+        $headlineSr = $trimmedHeadline;
+    }
 @endphp
 
 <section id="careers-hero" class="relative w-full bg-[#F3F3F3] pt-14 sm:pt-16 md:pt-20 lg:pt-24 pb-14 sm:pb-16 md:pb-20 select-none overflow-hidden" aria-label="Careers at Polyplex DigiPrint">
@@ -46,20 +69,28 @@ Based on Polyplex DigiPrint Design:
         {{-- Top Section: Two-Column Split (Tag & Headline on Left, Subtitle & CTA on Right) --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 sm:mb-16 md:mb-20">
             
-            {{-- Left Column: CAREERS Tag + "Make your mark." Headline --}}
+            {{-- Left Column: CAREERS Tag + "Make your mark." Typewriter Headline --}}
             <div class="lg:col-span-7 xl:col-span-7">
                 {{-- CAREERS Tag with Horizontal Underline Accent --}}
-                <div class="inline-block mb-6 sm:mb-8">
-                    <span class="block text-xs sm:text-[13px] font-semibold text-slate-700 tracking-[0.2em] uppercase font-sans">
-                        {{ $tag }}
-                    </span>
-                    <div class="w-10 sm:w-11 h-[2px] bg-slate-500 mt-2" aria-hidden="true"></div>
+                <div class="mb-6 sm:mb-8">
+                    <div class="inline-block">
+                        <span class="block text-xs sm:text-[13px] font-semibold text-slate-700 tracking-[0.2em] uppercase font-sans">
+                            {{ $tag }}
+                        </span>
+                        <div class="w-10 sm:w-11 h-[2px] bg-slate-500 mt-2" aria-hidden="true"></div>
+                    </div>
                 </div>
 
-                {{-- Headline with Vertical Bar Accent --}}
-                <h1 class="font-heading font-[400] text-4xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] text-slate-900 tracking-tight leading-[1.08] flex items-center flex-wrap">
-                    <span>{{ $headline }}</span>
-                    <span class="inline-block w-[2px] sm:w-[2.5px] h-[0.88em] bg-slate-900 ml-2 sm:ml-3 self-center" aria-hidden="true"></span>
+                {{-- Headline with Typewriter Box & Vertical Bar Accent --}}
+                <h1 class="tw w-full font-heading font-[400] text-[clamp(28px,8.2vw,36px)] sm:text-5xl md:text-6xl lg:text-[56px] xl:text-[72px] text-slate-900 tracking-tight leading-[1.08]"
+                    data-words="{{ implode('|', $animatedWords) }}"
+                    data-loop="{{ $headlineLoop ? 'true' : 'false' }}">
+                    <span class="tw__sr">{{ $headlineSr }}</span>
+                    @if($headlinePrefix !== '')
+                        <span class="shrink-0" aria-hidden="true">{{ $headlinePrefix }}</span>
+                    @endif
+                    <span class="tw__box" aria-hidden="true"><span class="tw__word">{{ $animatedWords[0] }}</span></span>
+                    <span class="inline-block w-[2px] sm:w-[2.5px] h-[0.88em] bg-slate-900 ml-2 sm:ml-3 shrink-0 self-center" aria-hidden="true"></span>
                 </h1>
             </div>
 
