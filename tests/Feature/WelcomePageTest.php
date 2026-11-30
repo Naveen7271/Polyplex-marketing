@@ -190,4 +190,17 @@ class WelcomePageTest extends TestCase
         $response->assertSee(route('blog', ['tab' => 'news']), false);
         $response->assertSee('View More');
     }
+
+    /**
+     * Test that Applications section renders the Explore Industries button linking to industries.
+     */
+    public function test_applications_section_renders_industries_button(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('id="applications"', false);
+        $response->assertSee(route('industries'), false);
+        $response->assertSee('Explore Industries');
+    }
 }

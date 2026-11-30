@@ -103,7 +103,7 @@ class BlogPageTest extends TestCase
     }
 
     /**
-     * Test second section renders "MORE TO EXPLORE" with the 4 featured cards.
+     * Test second section renders "MORE TO EXPLORE" with the 3-column featured cards.
      */
     public function test_second_section_renders_more_to_explore_grid(): void
     {
@@ -111,28 +111,29 @@ class BlogPageTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Eyebrow Header
+        // Eyebrow Header & Lead Subtitle
         $response->assertSee('MORE TO EXPLORE');
+        $response->assertSee('From choosing substrates for photobooks to understanding media for labels and wide-format displays', false);
 
         // Card 1
-        $response->assertSee('Customised Print Solutions for Businesses');
-        $response->assertSee('Professional printing for growing brands');
-        $response->assertSee('images/blog/explore-1-customised-print.jpg');
+        $response->assertSee('Beyond Traditional Photo Paper');
+        $response->assertSee('Could a film-based surface open new possibilities for photographic printing?');
+        $response->assertSee('images/blog/beyond-traditional-photo-paper.jpg');
 
         // Card 2
-        $response->assertSee('Choosing Media for Business Printing');
-        $response->assertSee('Find the perfect paper finish');
-        $response->assertSee('images/blog/explore-2-choosing-media.jpg');
+        $response->assertSee('From Photographs to Wall Art');
+        $response->assertSee('The magic of printable canvas in cut-sheet form');
+        $response->assertSee('images/blog/from-photographs-to-wall-art.jpg');
 
         // Card 3
-        $response->assertSee('Business Cards That Last Longer');
-        $response->assertSee('Make every first impression count');
-        $response->assertSee('images/blog/explore-3-business-cards.jpg');
+        $response->assertSee('Think Big. Print Beautiful.');
+        $response->assertSee('How roll-form canvas can transform spaces and business opportunities');
+        $response->assertSee('images/blog/think-big-print-beautiful.jpg');
 
-        // Card 4
-        $response->assertSee('Brochure Designs That Drive Engagement');
-        $response->assertSee('Turn business information into interest');
-        $response->assertSee('images/blog/explore-4-brochure-designs.jpg');
+        // Author, Date & Read more link
+        $response->assertSee('Rahul Sharma');
+        $response->assertSee('17 Nov, 2026');
+        $response->assertSee('Read more');
     }
 
     /**
@@ -143,9 +144,11 @@ class BlogPageTest extends TestCase
         $response = $this->get('/blog');
 
         $response->assertStatus(200);
+        $response->assertSee('id="explore-prev-btn"', false);
         $response->assertSee('id="explore-dot-1"', false);
         $response->assertSee('id="explore-dot-2"', false);
         $response->assertSee('id="explore-dot-3"', false);
+        $response->assertSee('id="explore-dot-4"', false);
         $response->assertSee('id="explore-next-btn"', false);
 
         // Verify CTA section exists below More to Explore

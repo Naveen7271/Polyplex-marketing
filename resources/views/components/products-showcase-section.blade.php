@@ -5,7 +5,7 @@
             'title' => 'Non-Tear Media',
             'title_lines' => ['Non-Tear', 'Media'],
             'description' => 'Durable Print Media for Demanding Digital Applications',
-            'default_img' => 'images/product-non-tear.png',
+            'default_img' => 'images/product-non-tear.jpg',
             'alt' => 'Non-Tear Media luggage tag application',
             'category' => 'High Durability Synthetic Substrates',
             'link' => route('products.show', 'non-tear-media'),
@@ -15,7 +15,7 @@
             'title' => 'Digital Labels',
             'title_lines' => ['Digital Labels'],
             'description' => 'Self-Adhesive Solutions for High-Impact Packaging & Branding',
-            'default_img' => 'images/product-digital-labels.png',
+            'default_img' => 'images/product-digital-labels.jpg',
             'alt' => 'Digital Labels gourmet jar packaging application',
             'category' => 'Self-Adhesive Digital Press Labels',
             'link' => route('products.show', 'digital-labels'),
@@ -25,7 +25,7 @@
             'title' => 'Inkjet Photo Media',
             'title_lines' => ['Inkjet Photo', 'Media'],
             'description' => 'Gallery-Grade Archival Substrates for High-Fidelity Prints',
-            'default_img' => 'images/product-inkjet-photo.png',
+            'default_img' => 'images/product-inkjet-photo.jpg',
             'alt' => 'Inkjet Photo Media fine art gallery canvas display',
             'category' => 'Gallery-Grade Archival Photo Substrates',
             'link' => route('products.show', 'inkjet-photo-media'),
@@ -82,9 +82,7 @@
                 <a href="{{ $prod['link'] }}"
                     class="relative w-full max-w-[323px] h-[392px] rounded-[5px] overflow-hidden border-[1px] border-[#FFFFFF] shadow-xl block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-white/60">
                     {{-- Product Image --}}
-                    <img src="{{ $cardImg }}" alt="{{ $prod['alt'] }}"
-                        class="w-full h-full object-cover"
-                        loading="lazy">
+                    <img src="{{ $cardImg }}" alt="{{ $prod['alt'] }}" class="w-full h-full object-cover" loading="lazy">
 
                     {{-- Subtle Dark Vignette Overlay for Text Legibility --}}
                     <div
@@ -92,8 +90,7 @@
                     </div>
 
                     {{-- Product Title Overlay (Top-Left, Montserrat Bold, White Text) --}}
-                    <div
-                        class="absolute top-0 left-0 pt-[32px] px-[28px] z-10 text-left pointer-events-none">
+                    <div class="absolute top-0 left-0 pt-[32px] px-[28px] z-10 text-left pointer-events-none">
                         <h3
                             class="font-heading font-[700] text-[28px] sm:text-xl lg:text-[28px] text-white tracking-tight leading-tight drop-shadow-md">
                             @foreach ($prod['title_lines'] as $line)

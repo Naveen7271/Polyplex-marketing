@@ -92,7 +92,7 @@
     id="capabilities-scroll-section" 
     class="relative w-full bg-white border-b border-slate-200"
 >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 pb-24 sm:pb-36 lg:pb-48">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 pb-24 sm:pb-36 lg:pb-28">
         
         {{-- Cards Container: Cards stack and cover each other as user scrolls --}}
         <div id="capabilities-cards-list" class="relative w-full">

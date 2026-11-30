@@ -38,12 +38,12 @@
                 </p>
 
                 {{-- Action Button --}}
-                <!-- <div class="pt-2">
-                    <a href="#about"
-                        class="inline-flex items-center justify-center px-6 py-2.5 rounded-xs sm:rounded-sm bg-white hover:bg-slate-100 text-[#021226] font-semibold text-sm transition-all shadow-md hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#021226]">
+                <div class="pt-2">
+                    <a href="/about"
+                        class="inline-flex items-center justify-center px-6 py-2.5 rounded-xs sm:rounded-sm bg-white hover:bg-slate-100 text-[#021226] font-semibold text-sm transition-all shadow-md hover:shadow-lg ">
                         Know More
                     </a>
-                </div> -->
+                </div>
 
             </div>
         </div>

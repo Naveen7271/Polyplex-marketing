@@ -146,12 +146,171 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Search Modal Toggle ---
+    // --- Search Modal Toggle & Live Site Search ---
     const openSearchBtn = document.getElementById('open-search-btn');
     const searchTriggers = document.querySelectorAll('[data-open-search]');
     const closeSearchBtn = document.getElementById('close-search-btn');
     const searchModal = document.getElementById('search-modal');
     const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+    const searchPopularPanel = document.getElementById('search-popular-panel');
+    const searchResultsPanel = document.getElementById('search-results-panel');
+    const searchLoading = document.getElementById('search-loading');
+    const searchResultsList = document.getElementById('search-results-list');
+    const searchEmpty = document.getElementById('search-empty');
+    const searchEmptyText = document.getElementById('search-empty-text');
+    const searchSuggestionButtons = document.querySelectorAll('.search-suggestion-btn');
+
+    let searchDebounceTimer = null;
+    let searchAbortController = null;
+    let activeResultIndex = -1;
+
+    const TYPE_BADGE_CLASSES = {
+        Product: 'bg-blue-50 text-[#0E4174] border-blue-200',
+        Brand: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'Product Grade': 'bg-sky-50 text-sky-700 border-sky-200',
+        Application: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        Industry: 'bg-amber-50 text-amber-800 border-amber-200',
+        Insight: 'bg-rose-50 text-rose-700 border-rose-200',
+        News: 'bg-red-50 text-[#D6001C] border-red-200',
+        Page: 'bg-slate-100 text-slate-700 border-slate-200',
+    };
+
+    const setActiveSearchResult = (nextIndex) => {
+        if (!searchResultsList) return;
+        const items = Array.from(searchResultsList.querySelectorAll('.search-result-item'));
+        if (items.length === 0) {
+            activeResultIndex = -1;
+            return;
+        }
+        activeResultIndex = Math.max(0, Math.min(items.length - 1, nextIndex));
+        items.forEach((item, idx) => {
+            const isSelected = idx === activeResultIndex;
+            item.classList.toggle('bg-blue-50/80', isSelected);
+            item.classList.toggle('ring-1', isSelected);
+            item.classList.toggle('ring-[#0E4174]/25', isSelected);
+            item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+        items[activeResultIndex]?.scrollIntoView({ block: 'nearest' });
+    };
+
+    const resetSearchUI = () => {
+        if (searchDebounceTimer) {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = null;
+        }
+        if (searchAbortController) {
+            searchAbortController.abort();
+            searchAbortController = null;
+        }
+        activeResultIndex = -1;
+        if (searchClearBtn) searchClearBtn.classList.add('hidden');
+        if (searchPopularPanel) searchPopularPanel.classList.remove('hidden');
+        if (searchResultsPanel) searchResultsPanel.classList.add('hidden');
+        if (searchLoading) searchLoading.classList.add('hidden');
+        if (searchEmpty) searchEmpty.classList.add('hidden');
+        if (searchResultsList) searchResultsList.replaceChildren();
+    };
+
+    const renderSearchResults = (query, results) => {
+        if (!searchResultsList || !searchEmpty) return;
+
+        searchResultsList.replaceChildren();
+        activeResultIndex = -1;
+
+        if (!results || results.length === 0) {
+            if (searchEmptyText) {
+                searchEmptyText.textContent = `No results found for "${query}"`;
+            }
+            searchEmpty.classList.remove('hidden');
+            return;
+        }
+
+        searchEmpty.classList.add('hidden');
+
+        results.forEach((item, idx) => {
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.role = 'option';
+            link.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+            link.className = 'search-result-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group';
+
+            const textWrap = document.createElement('div');
+            textWrap.className = 'min-w-0 flex-1';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex items-center gap-2 flex-wrap';
+
+            const badge = document.createElement('span');
+            const badgeTone = TYPE_BADGE_CLASSES[item.type] || TYPE_BADGE_CLASSES.Page;
+            badge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${badgeTone}`;
+            badge.textContent = item.type;
+
+            const title = document.createElement('span');
+            title.className = 'text-sm font-semibold text-slate-900 group-hover:text-[#0E4174] truncate';
+            title.textContent = item.title;
+
+            topRow.appendChild(badge);
+            topRow.appendChild(title);
+            textWrap.appendChild(topRow);
+
+            if (item.subtitle) {
+                const subtitle = document.createElement('p');
+                subtitle.className = 'text-xs text-slate-500 mt-1 line-clamp-1';
+                subtitle.textContent = item.subtitle;
+                textWrap.appendChild(subtitle);
+            }
+
+            const arrow = document.createElement('span');
+            arrow.className = 'text-slate-400 group-hover:text-[#0E4174] text-sm shrink-0 transition-transform group-hover:translate-x-0.5';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+
+            link.appendChild(textWrap);
+            link.appendChild(arrow);
+            searchResultsList.appendChild(link);
+        });
+
+        setActiveSearchResult(0);
+    };
+
+    const executeSearch = async (rawQuery) => {
+        const query = rawQuery.trim();
+        if (!query) {
+            resetSearchUI();
+            return;
+        }
+
+        if (searchClearBtn) searchClearBtn.classList.remove('hidden');
+        if (searchPopularPanel) searchPopularPanel.classList.add('hidden');
+        if (searchResultsPanel) searchResultsPanel.classList.remove('hidden');
+        if (searchEmpty) searchEmpty.classList.add('hidden');
+        if (searchLoading) searchLoading.classList.remove('hidden');
+
+        if (searchAbortController) {
+            searchAbortController.abort();
+        }
+        searchAbortController = new AbortController();
+
+        const searchEndpoint = searchInput?.getAttribute('data-search-url') || '/search';
+
+        try {
+            const response = await fetch(`${searchEndpoint}?q=${encodeURIComponent(query)}`, {
+                headers: { Accept: 'application/json' },
+                signal: searchAbortController.signal,
+            });
+            if (!response.ok) {
+                throw new Error('Search request failed');
+            }
+            const payload = await response.json();
+            if (searchLoading) searchLoading.classList.add('hidden');
+            renderSearchResults(query, payload.results || []);
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            if (searchLoading) searchLoading.classList.add('hidden');
+            renderSearchResults(query, []);
+        }
+    };
 
     const openSearch = () => {
         if (!searchModal) return;
@@ -167,6 +326,61 @@ document.addEventListener('DOMContentLoaded', () => {
         searchModal.classList.remove('flex');
         document.body.style.overflow = '';
     };
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const val = searchInput.value.trim();
+            if (!val) {
+                resetSearchUI();
+                return;
+            }
+            if (searchClearBtn) searchClearBtn.classList.remove('hidden');
+            if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                executeSearch(val);
+            }, 180);
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (!searchResultsList) return;
+            const items = Array.from(searchResultsList.querySelectorAll('.search-result-item'));
+            if (e.key === 'ArrowDown' && items.length > 0) {
+                e.preventDefault();
+                setActiveSearchResult(activeResultIndex + 1);
+            } else if (e.key === 'ArrowUp' && items.length > 0) {
+                e.preventDefault();
+                setActiveSearchResult(activeResultIndex - 1);
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (items.length > 0) {
+                    const target = items[activeResultIndex >= 0 ? activeResultIndex : 0];
+                    if (target && target.href) {
+                        window.location.href = target.href;
+                    }
+                } else if (searchInput.value.trim()) {
+                    executeSearch(searchInput.value.trim());
+                }
+            }
+        });
+    }
+
+    if (searchClearBtn && searchInput) {
+        searchClearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            resetSearchUI();
+            searchInput.focus();
+        });
+    }
+
+    searchSuggestionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-search-tag') || '';
+            if (!searchInput || !tag) return;
+            searchInput.value = tag;
+            executeSearch(tag);
+            searchInput.focus();
+        });
+    });
 
     if (openSearchBtn) {
         openSearchBtn.addEventListener('click', openSearch);
@@ -1014,33 +1228,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- More to Explore Section Pagination ---
-    const explorePage1 = document.getElementById('explore-grid-page-1');
-    const explorePage2 = document.getElementById('explore-grid-page-2');
-    const explorePage3 = document.getElementById('explore-grid-page-3');
-    const exploreDot1 = document.getElementById('explore-dot-1');
-    const exploreDot2 = document.getElementById('explore-dot-2');
-    const exploreDot3 = document.getElementById('explore-dot-3');
+    const explorePages = Array.from(document.querySelectorAll('#more-to-explore [id^="explore-grid-page-"]'));
+    const exploreDots = Array.from(document.querySelectorAll('#more-to-explore [id^="explore-dot-"]'));
+    const explorePrevBtn = document.getElementById('explore-prev-btn');
     const exploreNextBtn = document.getElementById('explore-next-btn');
 
-    if (explorePage1 && (exploreDot1 || exploreNextBtn)) {
+    if (explorePages.length > 0 && (exploreDots.length > 0 || explorePrevBtn || exploreNextBtn)) {
         let currentExplorePage = 1;
-        const totalExplorePages = explorePage3 ? 3 : (explorePage2 ? 2 : 1);
+        const totalExplorePages = explorePages.length;
 
         const setExplorePage = (p) => {
             currentExplorePage = p;
-            const pages = [explorePage1, explorePage2, explorePage3];
-            pages.forEach((pg, idx) => {
-                if (!pg) return;
-                if (idx + 1 === currentExplorePage) {
-                    pg.classList.remove('hidden');
-                } else {
-                    pg.classList.add('hidden');
-                }
+            explorePages.forEach((pg, idx) => {
+                pg.classList.toggle('hidden', idx + 1 !== currentExplorePage);
             });
 
-            const dots = [exploreDot1, exploreDot2, exploreDot3];
-            dots.forEach((dot, idx) => {
-                if (!dot) return;
+            exploreDots.forEach((dot, idx) => {
                 if (idx + 1 === currentExplorePage) {
                     dot.className = 'w-2 h-2 rounded-full bg-[#0E4174] transition-all cursor-pointer focus:outline-hidden';
                     dot.setAttribute('aria-current', 'true');
@@ -1051,9 +1254,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
-        if (exploreDot1) exploreDot1.addEventListener('click', () => setExplorePage(1));
-        if (exploreDot2) exploreDot2.addEventListener('click', () => setExplorePage(2));
-        if (exploreDot3) exploreDot3.addEventListener('click', () => setExplorePage(3));
+        exploreDots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => setExplorePage(idx + 1));
+        });
+
+        if (explorePrevBtn) {
+            explorePrevBtn.addEventListener('click', () => {
+                const prevP = currentExplorePage <= 1 ? totalExplorePages : currentExplorePage - 1;
+                setExplorePage(prevP);
+            });
+        }
 
         if (exploreNextBtn) {
             exploreNextBtn.addEventListener('click', () => {

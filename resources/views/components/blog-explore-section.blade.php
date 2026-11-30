@@ -1,289 +1,241 @@
 {{--
 Blog & News Page - Curated Articles Grid Section: "MORE TO EXPLORE" / "LATEST BLOGS"
 Displays:
-1. Centered Section Eyebrow: "MORE TO EXPLORE" or "LATEST BLOGS" (configurable via :title prop)
-2. 2x2 Grid of 4 Curated Article Cards (Responsive 1-col on mobile, 2-col on md/lg)
-3. Each Card features: High-resolution media preview, Date (e.g. NOV 26), Navy Headline, and Subtitle
-4. Interactive Pagination Controls: 3 Dots + Circular Next Chevron Button to cycle through additional curated articles
+1. Centered Section Eyebrow ("MORE TO EXPLORE" / "LATEST BLOGS") & Navy Intro Heading
+2. 3-Column Grid of Curated Article Cards (3 cards per page across 4 pages)
+3. Each Card features: Media preview, Author & Date row, Navy Title, Description, and "Read more ->" link
+4. Interactive Pagination Controls: Prev Arrow, 4 Dots & Next Arrow
 --}}
 @props([
     'title' => 'MORE TO EXPLORE',
+    'subtitle' => 'From choosing substrates for photobooks to understanding media for labels and wide-format displays, find approachable guides that connect technical knowledge to everyday printing challenges.',
 ])
 
 @php
-    $exploreItemsPage1 = [
+    $exploreItems = [
         [
             'id' => 1,
+            'slug' => 'beyond-traditional-photo-paper',
+            'author' => 'Rahul Sharma',
+            'date' => '17 Nov, 2026',
+            'title' => 'Beyond Traditional Photo Paper',
+            'description' => 'Could a film-based surface open new possibilities for photographic printing?',
+            'image' => 'images/blog/beyond-traditional-photo-paper.png',
+            'alt' => 'High-resolution photograph printed on film-based photo media',
+        ],
+        [
+            'id' => 2,
+            'slug' => 'from-photographs-to-wall-art',
+            'author' => 'Rahul Sharma',
+            'date' => '17 Nov, 2026',
+            'title' => 'From Photographs to Wall Art',
+            'description' => 'The magic of printable canvas in cut-sheet form',
+            'image' => 'images/blog/from-photographs-to-wall-art.png',
+            'alt' => 'Printed scenic landscape on cut-sheet printable canvas on easel',
+        ],
+        [
+            'id' => 3,
+            'slug' => 'think-big-print-beautiful',
+            'author' => 'Rahul Sharma',
+            'date' => '17 Nov, 2026',
+            'title' => 'Think Big. Print Beautiful.',
+            'description' => 'How roll-form canvas can transform spaces and business opportunities',
+            'image' => 'images/blog/think-big-print-beautiful.png',
+            'alt' => 'Large-format roll-form canvas wall art displayed in living room',
+        ],
+        [
+            'id' => 4,
             'slug' => 'customised-print-solutions-for-businesses',
-            'date' => 'NOV 26',
+            'author' => 'Rahul Sharma',
+            'date' => '26 Nov, 2026',
             'title' => 'Customised Print Solutions for Businesses',
             'description' => 'Professional printing for growing brands',
             'image' => 'images/blog/explore-1-customised-print.jpg',
             'alt' => 'Customised industrial printing machine with golden cylinder',
         ],
         [
-            'id' => 2,
+            'id' => 5,
             'slug' => 'choosing-media-for-business-printing',
-            'date' => 'NOV 26',
+            'author' => 'Rahul Sharma',
+            'date' => '26 Nov, 2026',
             'title' => 'Choosing Media for Business Printing',
             'description' => 'Find the perfect paper finish',
             'image' => 'images/blog/explore-2-choosing-media.jpg',
             'alt' => 'Curved perforated flexible synthetic print media sheet',
         ],
         [
-            'id' => 3,
+            'id' => 6,
             'slug' => 'business-cards-that-last-longer',
-            'date' => 'OCT 26',
+            'author' => 'Rahul Sharma',
+            'date' => '26 Oct, 2026',
             'title' => 'Business Cards That Last Longer',
             'description' => 'Make every first impression count',
             'image' => 'images/blog/explore-3-business-cards.jpg',
             'alt' => 'Business professionals exchanging durable synthetic business cards',
         ],
         [
-            'id' => 4,
+            'id' => 7,
             'slug' => 'brochure-designs-that-drive-engagement',
-            'date' => 'OCT 26',
+            'author' => 'Rahul Sharma',
+            'date' => '26 Oct, 2026',
             'title' => 'Brochure Designs That Drive Engagement',
             'description' => 'Turn business information into interest',
             'image' => 'images/blog/explore-4-brochure-designs.jpg',
             'alt' => 'Creative restaurant menu and promotional brochure flat lay layout',
         ],
-    ];
-
-    $exploreItemsPage2 = [
         [
-            'id' => 5,
+            'id' => 8,
             'slug' => 'packaging-labelling',
-            'date' => 'OCT 18',
+            'author' => 'Rahul Sharma',
+            'date' => '18 Oct, 2026',
             'title' => 'High-Performance Synthetic Papers in Modern Packaging',
             'description' => 'Elevating shelf-life and brand prestige',
             'image' => 'images/products/packaging-labelling.jpg',
             'alt' => 'Synthetic packaging and label substrates',
         ],
         [
-            'id' => 6,
+            'id' => 9,
             'slug' => 'digital-wide-format-media',
-            'date' => 'OCT 10',
+            'author' => 'Rahul Sharma',
+            'date' => '10 Oct, 2026',
             'title' => 'The Science Behind Water-Resistant Digital Media',
             'description' => 'Durability for harsh outdoor environments',
             'image' => 'images/products/digital-wide-format-media.jpg',
             'alt' => 'Water resistant digital wide format media',
         ],
         [
-            'id' => 7,
+            'id' => 10,
             'slug' => 'non-tear-media',
-            'date' => 'SEPT 28',
+            'author' => 'Rahul Sharma',
+            'date' => '28 Sept, 2026',
             'title' => 'Eco-Conscious Printing: Mono-Material Substrates',
             'description' => 'Designing for circular economy recyclability',
             'image' => 'images/products/non-tear-media.jpg',
             'alt' => 'Recyclable mono-material printing substrates',
         ],
         [
-            'id' => 8,
+            'id' => 11,
             'slug' => 'inkjet-photo-media',
-            'date' => 'SEPT 15',
+            'author' => 'Rahul Sharma',
+            'date' => '15 Sept, 2026',
             'title' => 'Wide-Format Digital Graphics: Maximizing Impact',
             'description' => 'Vibrant color fidelity for retail displays',
             'image' => 'images/products/inkjet-photo-media.jpg',
             'alt' => 'Wide format digital graphics and point of sale media',
         ],
-    ];
-
-    $exploreItemsPage3 = [
         [
-            'id' => 9,
+            'id' => 12,
             'slug' => 'polyester-offset-plates',
-            'date' => 'SEPT 05',
+            'author' => 'Rahul Sharma',
+            'date' => '05 Sept, 2026',
             'title' => 'Polyester Offset Plates in Fast-Paced Commercial Press',
             'description' => 'Cost-effective precision for medium run lengths',
             'image' => 'images/products/polyester-offset-plates.jpg',
             'alt' => 'Polyester offset plates in commercial print production',
         ],
-        [
-            'id' => 10,
-            'slug' => 'digital-labels',
-            'date' => 'AUG 28',
-            'title' => 'Self-Adhesive Labels: Choosing the Right Adhesive Type',
-            'description' => 'Removable vs permanent tack for variable packaging surfaces',
-            'image' => 'images/products/digital-labels.jpg',
-            'alt' => 'Self-adhesive digital label media rolls',
-        ],
-        [
-            'id' => 11,
-            'slug' => 'digital-yatra-delhi',
-            'date' => 'AUG 19',
-            'title' => 'Digital Yatra Insights: Emerging Substrate Trends in India',
-            'description' => 'Connecting commercial printers with next-gen media',
-            'image' => 'images/news-4-digital-yatra-delhi.png',
-            'alt' => 'Digital Yatra printing industry conference',
-        ],
-        [
-            'id' => 12,
-            'slug' => 'laser-and-inkjet-positive-films',
-            'date' => 'AUG 08',
-            'title' => 'Laser & Inkjet Positive Films for Sharp Screen Exposures',
-            'description' => 'High optical density for high-density screen stencils',
-            'image' => 'images/products/laser-and-inkjet-positive-films.jpg',
-            'alt' => 'Positive films for screen printing and reprographics',
-        ],
     ];
+
+    $explorePages = array_chunk($exploreItems, 3);
 @endphp
 
-<section id="more-to-explore" class="w-full bg-[#FBFBFB] py-12 sm:py-16 md:py-20 select-none" aria-label="{{ $title }}">
+<section id="more-to-explore" class="w-full bg-[#F3F3F3] py-12 sm:py-16 lg:py-[60px] select-none" aria-label="{{ $title }}">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- Section Eyebrow Header: Centered --}}
-        <div class="text-center max-w-4xl mx-auto mb-8 sm:mb-10 lg:mb-12">
-            <h2 class="font-heading font-[600] text-[13px] sm:text-[14px] text-slate-900 tracking-[0.2em] uppercase">
+        {{-- Section Header: Eyebrow & Centered Lead Copy --}}
+        <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
+            <p class="font-heading font-[500] text-xs sm:text-[13px] text-slate-900 tracking-[0.22em] uppercase mb-3">
                 {{ $title }}
+            </p>
+            <h2 class="font-heading font-[600] text-[18px] sm:text-[21px] lg:text-[23px] text-[#0E4174] leading-[1.4] max-w-3xl mx-auto">
+                {{ $subtitle }}
             </h2>
         </div>
 
-        {{-- Page 1: 2x2 Grid of 4 Cards (Active by default) --}}
-        <div id="explore-grid-page-1" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 max-w-5xl mx-auto transition-opacity duration-300">
-            @foreach ($exploreItemsPage1 as $item)
-                @php
-                    $imgSrc = asset($item['image']);
-                    $cardUrl = route('blog.show', $item['slug']);
-                @endphp
-                <article class="bg-white rounded-xl border border-slate-200/80 p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-shadow group flex flex-col justify-between">
-                    <div>
-                        {{-- Thumbnail Image Container --}}
-                        <a href="{{ $cardUrl }}" class="block w-full h-[180px] sm:h-[195px] md:h-[205px] rounded-lg overflow-hidden bg-slate-100 mb-3.5 relative">
-                            <img 
-                                src="{{ $imgSrc }}" 
-                                alt="{{ $item['alt'] }}" 
-                                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                                loading="lazy"
-                            />
-                        </a>
+        {{-- Paginated 3-Column Grids of Article Cards (3 per page) --}}
+        @foreach ($explorePages as $pageIndex => $pageItems)
+            <div
+                id="explore-grid-page-{{ $pageIndex + 1 }}"
+                class="{{ $pageIndex > 0 ? 'hidden ' : '' }}grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-[24px] justify-items-center sm:justify-items-stretch transition-opacity duration-300"
+            >
+                @foreach ($pageItems as $item)
+                    @php
+                        $imgSrc = asset($item['image']);
+                        $cardUrl = route('blog.show', $item['slug']);
+                    @endphp
+                    <article class="bg-white w-full max-w-[400px] sm:max-w-none rounded-[4px] shadow-xs border border-slate-200/70 p-4 flex flex-col justify-between hover:shadow-md transition-shadow group">
+                        <div>
+                            {{-- Card Thumbnail Image --}}
+                            <a href="{{ $cardUrl }}" class="block w-full aspect-[16/10] rounded-[2px] overflow-hidden bg-slate-100 mb-3.5 relative">
+                                <img
+                                    src="{{ $imgSrc }}"
+                                    alt="{{ $item['alt'] }}"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    loading="lazy"
+                                />
+                            </a>
 
-                        {{-- Card Metadata --}}
-                        <div class="px-1 pb-1">
-                            {{-- Date --}}
-                            <p class="font-sans text-[11px] sm:text-xs font-[600] text-[#0E4174] uppercase tracking-wider mb-1.5 sm:mb-2">
-                                {{ $item['date'] }}
-                            </p>
+                            {{-- Author & Date --}}
+                            <div class="flex items-center justify-between gap-3 font-sans text-[12px] font-normal text-slate-500 leading-[1.45] mb-2">
+                                <span>{{ $item['author'] }}</span>
+                                <span>{{ $item['date'] }}</span>
+                            </div>
 
                             {{-- Title --}}
-                            <h3 class="font-heading font-[600] text-[16px] sm:text-[18px] text-[#0E4174] leading-snug mb-1 group-hover:text-blue-900 transition-colors">
+                            <h3 class="font-heading font-[600] text-[17px] sm:text-[18px] text-[#0E4174] leading-snug mb-2 group-hover:text-blue-900 transition-colors">
                                 <a href="{{ $cardUrl }}" class="hover:underline">
                                     {{ $item['title'] }}
                                 </a>
                             </h3>
 
-                            {{-- Description / Subtitle --}}
-                            <p class="font-sans text-[13px] sm:text-[14px] text-slate-500 font-normal leading-relaxed">
+                            {{-- Description --}}
+                            <p class="font-sans text-[12.5px] sm:text-[13px] font-normal text-slate-600 leading-[1.55] line-clamp-3">
                                 {{ $item['description'] }}
                             </p>
                         </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
 
-        {{-- Page 2: Additional Curated Articles (Initially hidden) --}}
-        <div id="explore-grid-page-2" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 max-w-5xl mx-auto transition-opacity duration-300">
-            @foreach ($exploreItemsPage2 as $item)
-                @php
-                    $imgSrc = asset($item['image']);
-                    $cardUrl = route('blog.show', $item['slug']);
-                @endphp
-                <article class="bg-white rounded-xl border border-slate-200/80 p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-shadow group flex flex-col justify-between">
-                    <div>
-                        <a href="{{ $cardUrl }}" class="block w-full h-[180px] sm:h-[195px] md:h-[205px] rounded-lg overflow-hidden bg-slate-100 mb-3.5 relative">
-                            <img 
-                                src="{{ $imgSrc }}" 
-                                alt="{{ $item['alt'] }}" 
-                                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                                loading="lazy"
-                            />
-                        </a>
-
-                        <div class="px-1 pb-1">
-                            <p class="font-sans text-[11px] sm:text-xs font-[600] text-[#0E4174] uppercase tracking-wider mb-1.5 sm:mb-2">
-                                {{ $item['date'] }}
-                            </p>
-
-                            <h3 class="font-heading font-[600] text-[16px] sm:text-[18px] text-[#0E4174] leading-snug mb-1 group-hover:text-blue-900 transition-colors">
-                                <a href="{{ $cardUrl }}" class="hover:underline">
-                                    {{ $item['title'] }}
-                                </a>
-                            </h3>
-
-                            <p class="font-sans text-[13px] sm:text-[14px] text-slate-500 font-normal leading-relaxed">
-                                {{ $item['description'] }}
-                            </p>
+                        {{-- Read more Link --}}
+                        <div class="pt-5 mt-auto">
+                            <a
+                                href="{{ $cardUrl }}"
+                                class="font-sans text-[13px] font-[500] text-[#D6001C] hover:text-[#b00017] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                                <span>Read more</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
                         </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
+                    </article>
+                @endforeach
+            </div>
+        @endforeach
 
-        {{-- Page 3: Additional Curated Articles (Initially hidden) --}}
-        <div id="explore-grid-page-3" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 max-w-5xl mx-auto transition-opacity duration-300">
-            @foreach ($exploreItemsPage3 as $item)
-                @php
-                    $imgSrc = asset($item['image']);
-                    $cardUrl = route('blog.show', $item['slug']);
-                @endphp
-                <article class="bg-white rounded-xl border border-slate-200/80 p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-shadow group flex flex-col justify-between">
-                    <div>
-                        <a href="{{ $cardUrl }}" class="block w-full h-[180px] sm:h-[195px] md:h-[205px] rounded-lg overflow-hidden bg-slate-100 mb-3.5 relative">
-                            <img 
-                                src="{{ $imgSrc }}" 
-                                alt="{{ $item['alt'] }}" 
-                                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                                loading="lazy"
-                            />
-                        </a>
+        {{-- Pagination Prev Arrow, Dots & Next Arrow Controls --}}
+        <div class="flex items-center justify-center gap-2 mt-10 sm:mt-12" aria-label="Explore articles pagination">
+            <button
+                id="explore-prev-btn"
+                type="button"
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-300 hover:border-[#0E4174] text-slate-600 hover:text-[#0E4174] flex items-center justify-center transition-colors mr-3 cursor-pointer focus:outline-hidden"
+                aria-label="Previous explore articles"
+            >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
 
-                        <div class="px-1 pb-1">
-                            <p class="font-sans text-[11px] sm:text-xs font-[600] text-[#0E4174] uppercase tracking-wider mb-1.5 sm:mb-2">
-                                {{ $item['date'] }}
-                            </p>
-
-                            <h3 class="font-heading font-[600] text-[16px] sm:text-[18px] text-[#0E4174] leading-snug mb-1 group-hover:text-blue-900 transition-colors">
-                                <a href="{{ $cardUrl }}" class="hover:underline">
-                                    {{ $item['title'] }}
-                                </a>
-                            </h3>
-
-                            <p class="font-sans text-[13px] sm:text-[14px] text-slate-500 font-normal leading-relaxed">
-                                {{ $item['description'] }}
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-
-        {{-- Pagination Dots & Next Arrow Controls --}}
-        <div class="flex items-center justify-center gap-2 mt-8 sm:mt-10" aria-label="Explore articles pagination">
             <div class="flex items-center gap-2">
-                <button 
-                    id="explore-dot-1" 
-                    type="button" 
-                    class="w-2 h-2 rounded-full bg-[#0E4174] transition-all cursor-pointer focus:outline-hidden"
-                    aria-label="Go to explore page 1"
-                ></button>
-                <button 
-                    id="explore-dot-2" 
-                    type="button" 
-                    class="w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer focus:outline-hidden"
-                    aria-label="Go to explore page 2"
-                ></button>
-                <button 
-                    id="explore-dot-3" 
-                    type="button" 
-                    class="w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer focus:outline-hidden"
-                    aria-label="Go to explore page 3"
-                ></button>
+                @foreach ($explorePages as $pageIndex => $_)
+                    <button
+                        id="explore-dot-{{ $pageIndex + 1 }}"
+                        type="button"
+                        class="{{ $pageIndex === 0 ? 'w-2 h-2 rounded-full bg-[#0E4174]' : 'w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400' }} transition-all cursor-pointer focus:outline-hidden"
+                        aria-label="Go to explore page {{ $pageIndex + 1 }}"
+                        @if ($pageIndex === 0) aria-current="true" @endif
+                    ></button>
+                @endforeach
             </div>
 
-            <button 
-                id="explore-next-btn" 
-                type="button" 
+            <button
+                id="explore-next-btn"
+                type="button"
                 class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-300 hover:border-[#0E4174] text-slate-600 hover:text-[#0E4174] flex items-center justify-center transition-colors ml-3 cursor-pointer focus:outline-hidden"
                 aria-label="Next explore articles"
             >

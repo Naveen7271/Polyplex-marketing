@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\AdminProductBenefitController;
 use App\Http\Controllers\Admin\AdminProductBrandController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminProductTechnologyController;
+use App\Http\Controllers\SearchController;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Support\BlogData;
@@ -119,6 +120,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/search', SearchController::class)->name('search');
 
 Route::get('/about', function () {
     return view('about');
