@@ -375,4 +375,20 @@ class BrandProductCatalogTest extends TestCase
             $footerHtml
         );
     }
+
+    public function test_products_showcase_section_cards_link_to_product_pages(): void
+    {
+        $response = $this->get('/')->assertStatus(200);
+        $html = $response->getContent();
+        $sectionStart = strpos($html, 'id="products"');
+        $sectionEnd = strpos($html, '</section>', (int) $sectionStart);
+        $sectionHtml = substr($html, (int) $sectionStart, $sectionEnd - (int) $sectionStart);
+
+        $this->assertStringContainsString('href="'.route('products.show', 'non-tear-media').'"', $sectionHtml);
+        $this->assertStringContainsString('href="'.route('products.show', 'digital-labels').'"', $sectionHtml);
+        $this->assertStringContainsString('href="'.route('products.show', 'inkjet-photo-media').'"', $sectionHtml);
+        $this->assertStringNotContainsString('href="#non-tear-media"', $sectionHtml);
+        $this->assertStringNotContainsString('href="#digital-labels"', $sectionHtml);
+        $this->assertStringNotContainsString('href="#inkjet-photo-media"', $sectionHtml);
+    }
 }

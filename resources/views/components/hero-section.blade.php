@@ -5,7 +5,7 @@
     <div class="relative min-h-[499px] sm:min-h-[420px] lg:min-h-[499px] pt-[126px] sm:pt-20 pb-36 sm:pb-44 lg:pb-48 bg-cover bg-center overflow-hidden"
         style="background-image: linear-gradient(to right, rgba(11, 25, 44, 0.85) 0%, rgba(11, 25, 44, 0.5) 50%, rgba(11, 25, 44, 0.8) 100%), url('{{ asset('images/hero-bg.jpg') }}');">
         {{-- Banner Content Container --}}
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-[10px] z-10">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-[50px] z-10">
             <div class="max-w-3xl">
                 <h1
                     class="font-heading font-[600] text-3xl sm:text-4xl md:text-5xl lg:text-[40px] text-white tracking-tight leading-[1.15]">

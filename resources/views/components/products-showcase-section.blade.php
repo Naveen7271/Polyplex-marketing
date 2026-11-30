@@ -8,7 +8,7 @@
             'default_img' => 'images/product-non-tear.png',
             'alt' => 'Non-Tear Media luggage tag application',
             'category' => 'High Durability Synthetic Substrates',
-            'link' => '#non-tear-media',
+            'link' => route('products.show', 'non-tear-media'),
         ],
         [
             'id' => 'digital-labels',
@@ -18,7 +18,7 @@
             'default_img' => 'images/product-digital-labels.png',
             'alt' => 'Digital Labels gourmet jar packaging application',
             'category' => 'Self-Adhesive Digital Press Labels',
-            'link' => '#digital-labels',
+            'link' => route('products.show', 'digital-labels'),
         ],
         [
             'id' => 'inkjet-photo-media',
@@ -28,7 +28,7 @@
             'default_img' => 'images/product-inkjet-photo.png',
             'alt' => 'Inkjet Photo Media fine art gallery canvas display',
             'category' => 'Gallery-Grade Archival Photo Substrates',
-            'link' => '#inkjet-photo-media',
+            'link' => route('products.show', 'inkjet-photo-media'),
         ],
     ];
 
@@ -80,43 +80,26 @@
                 @endphp
 
                 <a href="{{ $prod['link'] }}"
-                    class="group relative w-full max-w-[323px] h-[392px] rounded-[5px] overflow-hidden border-[1px] border-[#FFFFFF] hover:border-white/70 transition-all duration-300 shadow-xl block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-white/60">
+                    class="relative w-full max-w-[323px] h-[392px] rounded-[5px] overflow-hidden border-[1px] border-[#FFFFFF] shadow-xl block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-white/60">
                     {{-- Product Image --}}
                     <img src="{{ $cardImg }}" alt="{{ $prod['alt'] }}"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                        class="w-full h-full object-cover"
                         loading="lazy">
 
                     {{-- Subtle Dark Vignette Overlay for Text Legibility --}}
                     <div
-                        class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/35 pointer-events-none group-hover:from-black/45 transition-colors duration-300">
+                        class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/35 pointer-events-none">
                     </div>
 
-                    {{-- Default Product Title Overlay (Top-Left, Montserrat Bold, White Text) --}}
+                    {{-- Product Title Overlay (Top-Left, Montserrat Bold, White Text) --}}
                     <div
-                        class="absolute top-0 left-0 pt-[32px] px-[28px] z-10 text-left pointer-events-none group-hover:opacity-0 transition-opacity duration-300">
+                        class="absolute top-0 left-0 pt-[32px] px-[28px] z-10 text-left pointer-events-none">
                         <h3
                             class="font-heading font-[700] text-[28px] sm:text-xl lg:text-[28px] text-white tracking-tight leading-tight drop-shadow-md">
                             @foreach ($prod['title_lines'] as $line)
                                 <span class="block">{{ $line }}</span>
                             @endforeach
                         </h3>
-                    </div>
-
-                    {{-- Hover State Overlay: White background with Deep Navy Title & Black Description --}}
-                    <div
-                        class="absolute inset-0 z-20 bg-white pt-[32px] px-[28px] text-left opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-300 pointer-events-none flex flex-col justify-start">
-                        <h3
-                            class="font-heading font-[700] text-[28px] sm:text-xl lg:text-[28px] text-[#0E4174] tracking-tight leading-tight">
-                            @foreach ($prod['title_lines'] as $line)
-                                <span class="block">{{ $line }}</span>
-                            @endforeach
-                        </h3>
-
-                        @if (!empty($prod['description'] ?? $prod['category'] ?? null))
-                            <p class="mt-[22px] font-sans font-[700] text-[16px] text-black leading-snug max-w-[245px]">
-                                {{ $prod['description'] ?? $prod['category'] }}
-                            </p>
-                        @endif
                     </div>
                 </a>
             @endforeach
@@ -125,7 +108,7 @@
         {{-- Centered Explore All Products Button --}}
         <div class="mt-10 sm:mt-12 lg:mt-14 flex justify-center">
             <a href="/products"
-                class="inline-flex items-center justify-center bg-white text-slate-900 font-sans font-semibold text-sm sm:text-base px-8 sm:px-10 py-3 rounded-md shadow-md hover:bg-slate-100 hover:shadow-xl hover:scale-[1.02] active:scale-[0.99] transition-all duration-200">
+                class="inline-flex items-center justify-center bg-white text-slate-900 font-sans font-semibold text-sm sm:text-base px-8 sm:px-10 py-3 rounded-md shadow-md hover:bg-slate-100">
                 Explore All Products
             </a>
         </div>
