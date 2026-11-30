@@ -645,6 +645,120 @@
             </div>
         </div>
 
+        {{-- 5. COMPATIBLE TECHNOLOGIES (COMPATIBILITY Section) --}}
+        <div class="pt-4 border-t border-gray-200" id="admin-compatible-technologies">
+            <div class="mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <h3 class="text-lg font-bold text-gray-900">5. Compatible Technologies (COMPATIBILITY Section)</h3>
+                </div>
+                <p class="text-sm text-gray-500 mt-0.5">Printing technologies compatible with {{ $product->name }} (e.g. HP Indigo, Dry Toner, Inkjet). Add presets from the dropdown or create custom technologies with image uploads.</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 border border-blue-200 rounded-xl p-5 mb-5 shadow-sm">
+                <form action="{{ route('admin.products.technologies.store', $product) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                        <select name="preset_key" id="product-tech-preset-selector" required onchange="handleProductTechnologyPresetChange(this.value)"
+                                class="flex-1 px-4 py-2.5 bg-white border border-blue-300 rounded-lg text-sm text-gray-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">-- Select a Compatible Technology from Dropdown --</option>
+                            <optgroup label="Standard Printing Technologies">
+                                @foreach($presetTechnologies as $key => $preset)
+                                    <option value="{{ $key }}">{{ $preset['title'] }} — ({{ Str::limit($preset['description'], 50) }})</option>
+                                @endforeach
+                            </optgroup>
+                            <optgroup label="Custom">
+                                <option value="custom">✏️ + Custom Printing Technology (Upload image &amp; enter details)</option>
+                            </optgroup>
+                        </select>
+
+                        <button type="submit"
+                                class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer shrink-0">
+                            + Add Technology
+                        </button>
+                    </div>
+
+                    <div id="custom-product-tech-fields" class="hidden mt-4 pt-4 border-t border-blue-200 space-y-3">
+                        <p class="text-xs font-semibold text-blue-900">Custom Technology Details:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs text-gray-600 mb-1">Technology Title <span class="text-red-500">*</span></label>
+                                <input type="text" name="title" id="custom-product-tech-title" placeholder="e.g. UV-Curable Inkjet"
+                                       class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs text-gray-600 mb-1">Description</label>
+                                <textarea name="description" rows="2" placeholder="Compatibility details..."
+                                          class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 resize-none"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Upload Card Image</label>
+                                <input type="file" name="image_file" accept="image/*"
+                                       class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer border border-gray-300 rounded p-1 bg-white" />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Or Direct Image Path</label>
+                                <input type="text" name="image" placeholder="images/products/technologies/uv-curable.png"
+                                       class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-600">Attached Compatible Technologies ({{ $product->technologies->count() }})</h4>
+                </div>
+                @if($product->technologies->isEmpty())
+                    <p class="text-sm text-gray-400 py-8 text-center">No compatible technologies configured yet for {{ $product->name }}.</p>
+                @else
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-gray-50/70 border-b border-gray-200">
+                                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">#</th>
+                                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Image</th>
+                                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Technology</th>
+                                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                @foreach($product->technologies as $tech)
+                                    <tr class="hover:bg-gray-50/60 transition-colors">
+                                        <td class="px-5 py-3.5 text-gray-400 text-xs">{{ $loop->iteration }}</td>
+                                        <td class="px-5 py-3.5 whitespace-nowrap">
+                                            @if(!empty($tech->image))
+                                                <img src="{{ (str_starts_with($tech->image, 'http://') || str_starts_with($tech->image, 'https://')) ? $tech->image : asset($tech->image) }}"
+                                                     alt="{{ $tech->title }}"
+                                                     class="w-12 h-10 object-cover rounded-md border border-gray-200 bg-gray-50 shadow-xs" />
+                                            @else
+                                                <span class="w-12 h-10 flex items-center justify-center bg-gray-100 rounded-md text-[10px] text-gray-400 border border-gray-200">No img</span>
+                                            @endif
+                                        </td>
+                                        <td class="px-5 py-3.5 font-semibold text-gray-900 whitespace-nowrap">{{ $tech->title }}</td>
+                                        <td class="px-5 py-3.5 text-gray-600 text-xs max-w-md">{{ $tech->description }}</td>
+                                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                            <form action="{{ route('admin.products.technologies.destroy', [$product, $tech]) }}" method="POST"
+                                                  onsubmit="return confirm('Remove technology &quot;{{ addslashes($tech->title) }}&quot;?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                        class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 rounded transition-colors cursor-pointer">
+                                                    Remove
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -682,6 +796,20 @@
                 if (imageInput) {
                     imageInput.value = '';
                 }
+            }
+        }
+
+        function handleProductTechnologyPresetChange(val) {
+            const customBox = document.getElementById('custom-product-tech-fields');
+            const customTitle = document.getElementById('custom-product-tech-title');
+            if (!customBox || !customTitle) return;
+            if (val === 'custom') {
+                customBox.classList.remove('hidden');
+                customTitle.setAttribute('required', 'required');
+                customTitle.focus();
+            } else {
+                customBox.classList.add('hidden');
+                customTitle.removeAttribute('required');
             }
         }
     </script>

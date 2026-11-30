@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
 use App\Http\Controllers\Admin\AdminProductBrandController;
 use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AdminProductTechnologyController;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Support\BlogData;
@@ -90,6 +91,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/', [AdminProductBenefitController::class, 'store'])->name('store');
             Route::put('{benefit}', [AdminProductBenefitController::class, 'update'])->name('update');
             Route::delete('{benefit}', [AdminProductBenefitController::class, 'destroy'])->name('destroy');
+        });
+
+        // Product Compatible Technologies (nested)
+        Route::prefix('products/{product}/technologies')->name('products.technologies.')->group(function () {
+            Route::post('/', [AdminProductTechnologyController::class, 'store'])->name('store');
+            Route::delete('{technology}', [AdminProductTechnologyController::class, 'destroy'])->name('destroy');
         });
 
         // Product Application Categories & Items (nested)
@@ -219,6 +226,10 @@ Route::get('/privacy-and-transparency', function () {
 })->name('privacy-transparency');
 
 Route::get('/privacy-transparency', function () {
+    return redirect()->route('privacy-transparency');
+});
+
+Route::get('/privacy-and-terms-of-use', function () {
     return redirect()->route('privacy-transparency');
 });
 

@@ -455,6 +455,9 @@
             if (\Illuminate\Support\Facades\Schema::hasTable('product_application_categories')) {
                 $relations[] = 'applicationCategories.items';
             }
+            if (\Illuminate\Support\Facades\Schema::hasTable('product_technologies')) {
+                $relations[] = 'technologies';
+            }
             $dbProduct = \App\Models\Product::with($relations)->where('slug', $currentSlug)->first();
         }
     } catch (\Throwable) {
@@ -472,7 +475,7 @@
         ],
         'brochureUrl' => $dbProduct?->brochure_url ?: null,
         'brands' => $productData['non-tear-media']['brands'] ?? [],
-        'technologies' => $productData['non-tear-media']['technologies'] ?? [],
+        'technologies' => [],
     ];
 
     if ($dbProduct) {
@@ -537,6 +540,17 @@
                 $product['benefits'] = [];
             }
         }
+        if ($dbProduct->relationLoaded('technologies') && $dbProduct->technologies->isNotEmpty()) {
+            $product['technologies'] = $dbProduct->technologies->map(function ($tech) {
+                return [
+                    'id' => \Illuminate\Support\Str::slug($tech->title) ?: (string) $tech->id,
+                    'title' => $tech->title,
+                    'description' => $tech->description,
+                    'image' => $tech->image,
+                    'alt' => $tech->alt ?? $tech->title,
+                ];
+            })->toArray();
+        }
         if ($dbProduct->relationLoaded('applicationCategories')) {
             $product['applicationCategories'] = $dbProduct->applicationCategories->map(function ($cat) {
                 return [
@@ -572,8 +586,10 @@
         :description="$product['benefitsDescription'] ?? null" :overline="$product['benefitsOverline'] ?? 'KEY BENEFITS'" :benefits="$product['benefits'] ?? null" />
 
     {{-- Fourth Section of Individual Product Page: Compatible Technologies --}}
-    <x-product-technologies-section :title="$product['technologiesTitle'] ?? 'Compatible Technologies'"
-        :technologies="$product['technologies'] ?? null" />
+    @if (!empty($product['technologies']))
+        <x-product-technologies-section :title="$product['technologiesTitle'] ?? 'Compatible Technologies'"
+            :technologies="$product['technologies']" />
+    @endif
 
     {{-- Fifth Section of Individual Product Page: Applications Impact Banner --}}
     <x-product-impact-banner />

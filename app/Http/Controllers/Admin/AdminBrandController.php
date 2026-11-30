@@ -63,11 +63,6 @@ class AdminBrandController
             'features' => ['nullable', 'array'],
             'features.*.title' => ['nullable', 'string', 'max:255'],
             'features.*.description' => ['nullable', 'string'],
-            'compatibilities' => ['nullable', 'array'],
-            'compatibilities.*.title' => ['nullable', 'string', 'max:255'],
-            'compatibilities.*.description' => ['nullable', 'string'],
-            'compatibilities.*.image' => ['nullable', 'string', 'max:500'],
-            'compatibilities.*.image_file' => ['nullable', 'file', 'image', 'max:10240'],
             'product_categories' => ['nullable', 'array'],
             'product_categories.*.name' => ['nullable', 'string', 'max:255'],
             'product_categories.*.sort_order' => ['nullable', 'integer', 'min:0'],
@@ -119,7 +114,6 @@ class AdminBrandController
             $validated['banner_file'],
             $validated['brochure_file'],
             $validated['features'],
-            $validated['compatibilities'],
             $validated['product_categories'],
             $validated['brand_products']
         );
@@ -142,29 +136,6 @@ class AdminBrandController
                 'title' => $title,
                 'description' => trim((string) ($featureInput['description'] ?? '')) ?: null,
                 'sort_order' => $featureOrder++,
-            ]);
-        }
-
-        // Create initial brand compatibilities
-        $compOrder = 1;
-        foreach ($request->input('compatibilities', []) as $compIdx => $compInput) {
-            $title = trim((string) ($compInput['title'] ?? ''));
-            if ($title === '') {
-                continue;
-            }
-
-            $image = trim((string) ($compInput['image'] ?? '')) ?: null;
-            if ($request->hasFile("compatibilities.{$compIdx}.image_file")) {
-                $path = $request->file("compatibilities.{$compIdx}.image_file")->store('compatibilities', 'public');
-                $image = 'storage/'.$path;
-            }
-
-            $brand->compatibilities()->create([
-                'title' => $title,
-                'description' => trim((string) ($compInput['description'] ?? '')) ?: null,
-                'image' => $image,
-                'alt' => $title.' technology compatibility for '.$brand->name,
-                'sort_order' => $compOrder++,
             ]);
         }
 

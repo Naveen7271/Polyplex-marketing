@@ -208,10 +208,9 @@ class BrandProductCatalogTest extends TestCase
         $createPage->assertSee('2. Brand Page Content (Hero &amp; Narrative)', false);
         $createPage->assertSee('3. Featured Under Products', false);
         $createPage->assertSee('4. Brand Features (FEATURES Section)', false);
-        $createPage->assertSee('5. Brand Compatibility (COMPATIBILITY Section)', false);
-        $createPage->assertSee('6. Brand Product Catalog (Categories &amp; Expandable Spec Sheets)', false);
+        $createPage->assertDontSee('Brand Compatibility (COMPATIBILITY Section)', false);
+        $createPage->assertSee('5. Brand Product Catalog (Categories &amp; Expandable Spec Sheets)', false);
 
-        $compImage = UploadedFile::fake()->image('hp-indigo.png');
         $litPdf = UploadedFile::fake()->create('spec.pdf', 300, 'application/pdf');
 
         $response = $this->withSession($this->adminSession())
@@ -225,13 +224,6 @@ class BrandProductCatalogTest extends TestCase
                     [
                         'title' => 'Create Feature One',
                         'description' => 'Created directly on brand create.',
-                    ],
-                ],
-                'compatibilities' => [
-                    [
-                        'title' => 'HP Indigo Press',
-                        'description' => 'Certified press compatibility.',
-                        'image_file' => $compImage,
                     ],
                 ],
                 'product_categories' => [
@@ -261,8 +253,7 @@ class BrandProductCatalogTest extends TestCase
         $response->assertRedirect(route('admin.brands.edit', $brand));
 
         $this->assertCount(1, $brand->features);
-        $this->assertCount(1, $brand->compatibilities);
-        $this->assertStringStartsWith('storage/compatibilities/', (string) $brand->compatibilities->first()->image);
+        $this->assertCount(0, $brand->compatibilities);
         $this->assertCount(1, $brand->productCategories);
         $this->assertCount(1, $brand->brandProducts);
         $this->assertEquals($brand->productCategories->first()->id, $brand->brandProducts->first()->brand_product_category_id);
@@ -271,7 +262,6 @@ class BrandProductCatalogTest extends TestCase
         $this->get('/novacreate')
             ->assertStatus(200)
             ->assertSee('Create Feature One')
-            ->assertSee('HP Indigo Press')
             ->assertSee('Canvas Media')
             ->assertSee('NovaCreate Matte Canvas')
             ->assertSee('Order code: NCMC 345');
@@ -363,5 +353,26 @@ class BrandProductCatalogTest extends TestCase
             ->get(route('admin.brands.index'))
             ->assertStatus(200)
             ->assertSee('/novaflex-ultra', false);
+
+        // Footer uses /products/{slug} for both newly created product and newly created brand (matching navbar)
+        $homeHtml = $this->get('/')->assertStatus(200)->getContent();
+        $footerHtml = substr($homeHtml, (int) strpos($homeHtml, '<footer'));
+
+        $this->assertStringContainsString(
+            'href="'.route('products.show', 'thermal-laminating-films').'"',
+            $footerHtml
+        );
+        $this->assertStringContainsString(
+            'href="'.route('products.show', 'novaflex-ultra').'"',
+            $footerHtml
+        );
+        $this->assertStringNotContainsString(
+            'href="'.url('/novaflex-ultra').'"',
+            $footerHtml
+        );
+        $this->assertStringNotContainsString(
+            'href="/novaflex-ultra"',
+            $footerHtml
+        );
     }
 }

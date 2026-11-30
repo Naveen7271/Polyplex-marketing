@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Product;
 use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
+use App\Models\ProductTechnology;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -49,12 +50,14 @@ class AdminProductController
         $allBrands = Brand::orderBy('name')->get();
         $presetApplicationCategories = ProductApplicationCategory::getPresets();
         $presetCategoryItems = ProductApplicationCategory::getItemPresets();
+        $presetTechnologies = ProductTechnology::getPresets();
 
         return view('admin.products.create', compact(
             'categories',
             'allBrands',
             'presetApplicationCategories',
-            'presetCategoryItems'
+            'presetCategoryItems',
+            'presetTechnologies'
         ));
     }
 
@@ -83,6 +86,11 @@ class AdminProductController
             'brand_ids.*' => ['exists:brands,id'],
             'benefits' => ['nullable', 'array'],
             'benefits.*' => ['nullable', 'string'],
+            'technologies' => ['nullable', 'array'],
+            'technologies.*.title' => ['nullable', 'string', 'max:255'],
+            'technologies.*.description' => ['nullable', 'string'],
+            'technologies.*.image' => ['nullable', 'string', 'max:500'],
+            'technologies.*.image_file' => ['nullable', 'file', 'image', 'max:10240'],
             'application_categories' => ['nullable', 'array'],
             'application_categories.*.title' => ['nullable', 'string', 'max:255'],
             'application_categories.*.has_carousel' => ['nullable', 'boolean'],
@@ -111,6 +119,7 @@ class AdminProductController
             $validated['banner_image_file'],
             $validated['brochure_file'],
             $validated['benefits'],
+            $validated['technologies'],
             $validated['application_categories']
         );
 
@@ -131,6 +140,29 @@ class AdminProductController
                     'sort_order' => $benefitOrder++,
                 ]);
             }
+        }
+
+        // Create initial compatible technologies
+        $techOrder = 1;
+        foreach ($request->input('technologies', []) as $techIdx => $techInput) {
+            $title = trim((string) ($techInput['title'] ?? ''));
+            if ($title === '') {
+                continue;
+            }
+
+            $image = trim((string) ($techInput['image'] ?? '')) ?: null;
+            if ($request->hasFile("technologies.{$techIdx}.image_file")) {
+                $path = $request->file("technologies.{$techIdx}.image_file")->store('products/technologies', 'public');
+                $image = 'storage/'.$path;
+            }
+
+            $product->technologies()->create([
+                'title' => $title,
+                'description' => trim((string) ($techInput['description'] ?? '')) ?: null,
+                'image' => $image,
+                'alt' => $title.' technology compatibility for '.$product->name,
+                'sort_order' => $techOrder++,
+            ]);
         }
 
         // Create initial application categories and items
@@ -182,10 +214,11 @@ class AdminProductController
     public function edit(Product $product): View
     {
         $categories = $this->getProductCategories();
-        $product->load(['brands', 'benefits', 'applicationCategories.items']);
+        $product->load(['brands', 'benefits', 'technologies', 'applicationCategories.items']);
         $allBrands = Brand::orderBy('name')->get();
         $presetApplicationCategories = ProductApplicationCategory::getPresets();
         $presetCategoryItems = ProductApplicationCategory::getItemPresets();
+        $presetTechnologies = ProductTechnology::getPresets();
         $existingApplicationCategories = ProductApplicationCategory::with(['product', 'items'])
             ->where('product_id', '!=', $product->id)
             ->orderBy('title')
@@ -197,6 +230,7 @@ class AdminProductController
             'allBrands',
             'presetApplicationCategories',
             'presetCategoryItems',
+            'presetTechnologies',
             'existingApplicationCategories'
         ));
     }

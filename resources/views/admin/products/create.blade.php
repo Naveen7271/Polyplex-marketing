@@ -271,6 +271,39 @@
                     </div>
                 </div>
 
+                {{-- 5. COMPATIBLE TECHNOLOGIES (COMPATIBILITY Section) --}}
+                <div class="pt-5 border-t border-gray-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                                <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider">5. Compatible Technologies (COMPATIBILITY Section)</h3>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Select printing technologies compatible with this product (e.g. HP Indigo, Dry Toner, Inkjet) or add custom technologies</p>
+                        </div>
+                        <button type="button" onclick="addProductTechnologyRow()"
+                                class="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg cursor-pointer shrink-0">
+                            + Add Custom Technology
+                        </button>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                        <select id="create-technology-preset-selector"
+                                class="flex-1 px-3.5 py-2 bg-white border border-blue-300 rounded-lg text-sm text-gray-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">-- Select a Printing Technology Preset to Add --</option>
+                            @foreach($presetTechnologies as $key => $preset)
+                                <option value="{{ $key }}">{{ $preset['title'] }} — ({{ Str::limit($preset['description'], 50) }})</option>
+                            @endforeach
+                        </select>
+                        <button type="button" onclick="addPresetTechnologyRow()"
+                                class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0">
+                            + Add Preset Technology
+                        </button>
+                    </div>
+
+                    <div id="create-product-technologies-list" class="space-y-3"></div>
+                </div>
+
                 {{-- Submit Actions Inside Card Container --}}
                 <div class="pt-5 border-t border-gray-200 flex flex-wrap items-center gap-3">
                     <button type="submit"
@@ -412,6 +445,61 @@
                 row.querySelector('select').value = presetTitle;
             }
             itemsContainer.appendChild(row);
+        }
+
+        const productPresetTechnologies = @json($presetTechnologies);
+        let nextTechnologyIndex = 0;
+
+        function escapeTechnologyAttr(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function addProductTechnologyRow(title = '', description = '', image = '') {
+            const idx = nextTechnologyIndex++;
+            const container = document.getElementById('create-product-technologies-list');
+            const row = document.createElement('div');
+            row.className = 'p-4 bg-blue-50/40 border border-blue-200 rounded-xl space-y-2.5';
+            row.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-blue-900">Compatible Technology #${idx + 1}</span>
+                    <button type="button" onclick="this.closest('.p-4').remove()"
+                            class="px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50 rounded border border-red-200 cursor-pointer">Remove</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="sm:col-span-2">
+                        <input type="text" name="technologies[${idx}][title]" value="${escapeTechnologyAttr(title)}" placeholder="Technology Title (e.g. HP Indigo)"
+                               class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <textarea name="technologies[${idx}][description]" rows="2" placeholder="Compatibility description..."
+                                  class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm resize-none">${escapeTechnologyAttr(description)}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-gray-600 mb-1">Upload Card Image</label>
+                        <input type="file" name="technologies[${idx}][image_file]" accept="image/*"
+                               class="w-full text-xs text-gray-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:bg-blue-50 file:text-blue-700 border border-gray-300 rounded p-1 bg-white" />
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-gray-600 mb-1">Or Direct Image Path</label>
+                        <input type="text" name="technologies[${idx}][image]" value="${escapeTechnologyAttr(image)}" placeholder="images/products/technologies/hp-indigo.png"
+                               class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono" />
+                    </div>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function addPresetTechnologyRow() {
+            const selector = document.getElementById('create-technology-preset-selector');
+            const key = selector.value;
+            if (!key || !productPresetTechnologies[key]) return;
+            const preset = productPresetTechnologies[key];
+            addProductTechnologyRow(preset.title || '', preset.description || '', preset.image || '');
+            selector.value = '';
         }
     </script>
 

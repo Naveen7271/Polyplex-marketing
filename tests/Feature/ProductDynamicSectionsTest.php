@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductApplicationCategory;
 use App\Models\ProductApplicationCategoryItem;
 use App\Models\ProductBenefit;
+use App\Models\ProductTechnology;
 use Database\Seeders\ProductDynamicSectionsSeeder;
 use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -465,5 +466,96 @@ class ProductDynamicSectionsTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Download Brochure')
             ->assertSee('storage/brochures/brand.pdf', false);
+    }
+
+    public function test_product_create_and_edit_manage_compatible_technologies_and_render_on_product_page(): void
+    {
+        Storage::fake('public');
+
+        $createPage = $this->withSession($this->adminSession())
+            ->get(route('admin.products.create'));
+
+        $createPage->assertStatus(200)
+            ->assertSee('5. Compatible Technologies (COMPATIBILITY Section)', false);
+
+        $techImage = UploadedFile::fake()->image('hp-indigo-press.png');
+
+        $storeResponse = $this->withSession($this->adminSession())
+            ->post(route('admin.products.store'), [
+                'name' => 'Tech Film',
+                'slug' => 'tech-film',
+                'short_description' => 'Product with compatible technologies.',
+                'is_active' => '1',
+                'technologies' => [
+                    [
+                        'title' => 'HP Indigo Press',
+                        'description' => 'Certified press compatibility.',
+                        'image_file' => $techImage,
+                    ],
+                ],
+            ]);
+
+        $product = Product::where('slug', 'tech-film')->firstOrFail();
+        $storeResponse->assertRedirect(route('admin.products.edit', $product));
+
+        $this->assertCount(1, $product->technologies);
+        $this->assertStringStartsWith('storage/products/technologies/', (string) $product->technologies->first()->image);
+
+        $this->get('/products/tech-film')
+            ->assertStatus(200)
+            ->assertSee('id="compatible-technologies"', false)
+            ->assertSee('HP Indigo Press');
+
+        $editPage = $this->withSession($this->adminSession())
+            ->get(route('admin.products.edit', $product));
+
+        $editPage->assertStatus(200)
+            ->assertSee('5. Compatible Technologies (COMPATIBILITY Section)', false)
+            ->assertSee('HP Indigo Press');
+
+        // Add preset technology via edit page endpoint.
+        $this->withSession($this->adminSession())
+            ->post(route('admin.products.technologies.store', $product), [
+                'preset_key' => 'dry-toner',
+            ])
+            ->assertRedirect(route('admin.products.edit', $product).'#admin-compatible-technologies');
+
+        // Add custom technology via edit page endpoint.
+        $customImage = UploadedFile::fake()->image('custom-tech.png');
+        $this->withSession($this->adminSession())
+            ->post(route('admin.products.technologies.store', $product), [
+                'title' => 'UV Offset Press',
+                'description' => 'Custom UV technology.',
+                'image_file' => $customImage,
+            ])
+            ->assertRedirect(route('admin.products.edit', $product).'#admin-compatible-technologies');
+
+        $product->refresh();
+        $this->assertCount(3, $product->technologies);
+        $this->assertDatabaseHas('product_technologies', [
+            'product_id' => $product->id,
+            'title' => 'Dry Toner',
+        ]);
+        $this->assertDatabaseHas('product_technologies', [
+            'product_id' => $product->id,
+            'title' => 'UV Offset Press',
+        ]);
+
+        $this->get('/products/tech-film')
+            ->assertStatus(200)
+            ->assertSee('Dry Toner')
+            ->assertSee('UV Offset Press');
+
+        $customTech = ProductTechnology::where('product_id', $product->id)
+            ->where('title', 'UV Offset Press')
+            ->firstOrFail();
+
+        $this->withSession($this->adminSession())
+            ->delete(route('admin.products.technologies.destroy', [$product, $customTech]))
+            ->assertRedirect(route('admin.products.edit', $product).'#admin-compatible-technologies');
+
+        $this->assertDatabaseMissing('product_technologies', [
+            'id' => $customTech->id,
+        ]);
     }
 }

@@ -65,6 +65,14 @@ class Product extends Model
     }
 
     /**
+     * Get all compatible technologies for this product.
+     */
+    public function technologies(): HasMany
+    {
+        return $this->hasMany(ProductTechnology::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
      * Get all application categories for this product.
      */
     public function applicationCategories(): HasMany

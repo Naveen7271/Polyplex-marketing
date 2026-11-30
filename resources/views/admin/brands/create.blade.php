@@ -183,45 +183,15 @@
                 <div id="create-brand-features-list" class="space-y-3"></div>
             </div>
 
-            {{-- Card 5: Brand Compatibility (COMPATIBILITY Section) --}}
-            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-800">5. Brand Compatibility (COMPATIBILITY Section)</h3>
-                    </div>
-                    <button type="button" onclick="addBrandCompatibilityRow()"
-                            class="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg cursor-pointer">
-                        + Add Custom Technology
-                    </button>
-                </div>
-
-                <div class="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-                    <select id="create-compatibility-preset-selector"
-                            class="flex-1 px-3.5 py-2 bg-white border border-blue-300 rounded-lg text-sm text-gray-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <option value="">-- Select a Printing Technology Preset to Add --</option>
-                        @foreach($presetCompatibilities as $key => $preset)
-                            <option value="{{ $key }}">{{ $preset['title'] }} — ({{ Str::limit($preset['description'], 50) }})</option>
-                        @endforeach
-                    </select>
-                    <button type="button" onclick="addPresetCompatibilityRow()"
-                            class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0">
-                        + Add Preset Technology
-                    </button>
-                </div>
-
-                <div id="create-brand-compatibilities-list" class="space-y-3"></div>
-            </div>
-
-            {{-- Card 6: Brand Product Catalog (Categories & Expandable Spec Sheets) --}}
+            {{-- Card 5: Brand Product Catalog (Categories & Expandable Spec Sheets) --}}
             <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-5">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-800">6. Brand Product Catalog (Categories &amp; Expandable Spec Sheets)</h3>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-800">5. Brand Product Catalog (Categories &amp; Expandable Spec Sheets)</h3>
                 </div>
                 <p class="text-xs text-gray-500">Add filter tab categories and expandable product specification sheets displayed after Key Features.</p>
 
-                {{-- 6A. Catalog Categories --}}
+                {{-- 5A. Catalog Categories --}}
                 <div class="bg-gray-50/70 border border-gray-200 rounded-xl p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-900">Catalog Categories (Filter Tabs)</h4>
@@ -264,10 +234,8 @@
 
     <script>
         const brandPresetFeatures = @json($presetFeatures);
-        const brandPresetCompatibilities = @json($presetCompatibilities);
 
         let nextFeatureIndex = 0;
-        let nextCompatibilityIndex = 0;
         let nextCatalogCategoryIndex = 0;
         let nextCatalogProductIndex = 0;
 
@@ -304,50 +272,6 @@
             if (!key || !brandPresetFeatures[key]) return;
             const preset = brandPresetFeatures[key];
             addBrandFeatureRow(preset.title || '', preset.description || '');
-            selector.value = '';
-        }
-
-        function addBrandCompatibilityRow(title = '', description = '', image = '') {
-            const idx = nextCompatibilityIndex++;
-            const container = document.getElementById('create-brand-compatibilities-list');
-            const row = document.createElement('div');
-            row.className = 'p-4 bg-blue-50/40 border border-blue-200 rounded-xl space-y-2.5';
-            row.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-blue-900">Compatibility Technology #${idx + 1}</span>
-                    <button type="button" onclick="this.closest('.p-4').remove()"
-                            class="px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50 rounded border border-red-200 cursor-pointer">Remove</button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div class="sm:col-span-2">
-                        <input type="text" name="compatibilities[${idx}][title]" value="${escapeAttr(title)}" placeholder="Technology Title (e.g. HP Indigo)"
-                               class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm" />
-                    </div>
-                    <div class="sm:col-span-2">
-                        <textarea name="compatibilities[${idx}][description]" rows="2" placeholder="Compatibility description..."
-                                  class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-sm resize-none">${escapeAttr(description)}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-gray-600 mb-1">Upload Card Image</label>
-                        <input type="file" name="compatibilities[${idx}][image_file]" accept="image/*"
-                               class="w-full text-xs text-gray-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:bg-blue-50 file:text-blue-700 border border-gray-300 rounded p-1 bg-white" />
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-gray-600 mb-1">Or Direct Image Path</label>
-                        <input type="text" name="compatibilities[${idx}][image]" value="${escapeAttr(image)}" placeholder="images/products/technologies/hp-indigo.png"
-                               class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded text-xs font-mono" />
-                    </div>
-                </div>
-            `;
-            container.appendChild(row);
-        }
-
-        function addPresetCompatibilityRow() {
-            const selector = document.getElementById('create-compatibility-preset-selector');
-            const key = selector.value;
-            if (!key || !brandPresetCompatibilities[key]) return;
-            const preset = brandPresetCompatibilities[key];
-            addBrandCompatibilityRow(preset.title || '', preset.description || '', preset.image || '');
             selector.value = '';
         }
 

@@ -47,6 +47,8 @@ class PrivacyAndTransparencyPageTest extends TestCase
         $home = $this->get('/');
         $home->assertStatus(200);
         $home->assertSee(route('privacy-transparency'), false);
+        $home->assertSee('Privacy Policy');
+        $home->assertSee('Terms of Use');
         $home->assertDontSee('/privacy-policy', false);
         $home->assertDontSee('/terms-of-use', false);
 
