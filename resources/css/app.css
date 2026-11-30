@@ -854,8 +854,8 @@
 
 /* ========== Careers Hero Typewriter ("Make your ___") ========== */
 .tw {
-  --tw-duration: 650ms;
-  --tw-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --typewriter-duration: 650ms;
+  --typewriter-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
   margin: 0;
   display: flex;

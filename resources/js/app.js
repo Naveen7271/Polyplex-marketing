@@ -1624,6 +1624,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const HOLD = 900;
     const PAUSE_BETWEEN = 120;
 
+    function parseDurationMs(raw, fallback) {
+        const val = (raw || '').trim().toLowerCase();
+        if (!val) { return fallback; }
+        const num = parseFloat(val);
+        if (Number.isNaN(num) || num <= 0) { return fallback; }
+        if (val.endsWith('ms')) { return num; }
+        if (val.endsWith('s')) { return num * 1000; }
+        return num;
+    }
+
     document.querySelectorAll('.tw').forEach((el) => {
         const box = el.querySelector('.tw__box');
         const word = el.querySelector('.tw__word');
@@ -1634,8 +1644,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const loop = el.getAttribute('data-loop') === 'true';
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const styles = getComputedStyle(el);
-        const duration = parseFloat(styles.getPropertyValue('--tw-duration')) || 650;
-        const easing = styles.getPropertyValue('--tw-ease').trim() || 'cubic-bezier(0.65, 0, 0.35, 1)';
+        const duration = parseDurationMs(styles.getPropertyValue('--typewriter-duration'), 650);
+        const easing = styles.getPropertyValue('--typewriter-ease').trim() || 'cubic-bezier(0.65, 0, 0.35, 1)';
         let index = 0;
         let started = false;
 
@@ -1696,7 +1706,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (started) { return; }
             started = true;
             if (reduce || words.length <= 1) { return; }
-            run();
+
+            const fontsReady = document.fonts && document.fonts.ready
+                ? Promise.race([document.fonts.ready, wait(1500)])
+                : Promise.resolve();
+
+            fontsReady.then(run);
         }
 
         if ('IntersectionObserver' in window) {
