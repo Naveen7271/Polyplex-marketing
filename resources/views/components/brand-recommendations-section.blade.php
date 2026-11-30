@@ -5,12 +5,8 @@ set against Polyplex's signature atmospheric dark gradient background with brand
 and an "Explore all brands" outline CTA button.
 
 Customization:
-<x-brand-recommendations-section 
-    :title="$title" 
-    :brands="$recommendedBrands" 
-    :explore-url="$exploreUrl" 
-    :explore-text="$exploreText" 
-/>
+<x-brand-recommendations-section :title="$title" :brands="$recommendedBrands" :explore-url="$exploreUrl"
+    :explore-text="$exploreText" />
 --}}
 @props([
     'title' => 'You Might Also Like',
@@ -50,11 +46,9 @@ Customization:
     $items = $brands ?? $defaultBrands;
 @endphp
 
-<section id="brand-recommendations" class="relative w-full py-16 sm:py-20 lg:py-24 overflow-hidden select-none"
-    style="background: radial-gradient(ellipse 70% 80% at 75% 25%, rgba(14, 65, 116, 0.6) 0%, rgba(4, 7, 16, 0) 65%),
+<section id="brand-recommendations" class="relative w-full py-16 sm:py-20 lg:py-24 overflow-hidden select-none" style="background: radial-gradient(ellipse 70% 80% at 75% 25%, rgba(14, 65, 116, 0.6) 0%, rgba(4, 7, 16, 0) 65%),
                radial-gradient(ellipse 65% 75% at 85% 75%, rgba(185, 28, 28, 0.55) 0%, rgba(4, 7, 16, 0) 65%),
-               #040710;"
-    aria-labelledby="brand-recommendations-heading">
+               #040710;" aria-labelledby="brand-recommendations-heading">
 
     {{-- Atmospheric Ambient Glow Orbs --}}
     <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"
@@ -73,7 +67,8 @@ Customization:
         </div>
 
         {{-- Centered 3 Brand Cards Grid --}}
-        <div class="max-w-4xl lg:max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 justify-center">
+        <div
+            class="max-w-4xl lg:max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 justify-center">
             @foreach ($items as $brand)
                 <a href="{{ $brand['url'] ?? '#' . $brand['id'] }}" id="recommendation-brand-card-{{ $brand['id'] }}"
                     class="group relative bg-white rounded-[6px] p-6 sm:p-7 min-h-[200px] flex flex-col items-center justify-center text-center shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-slate-900 cursor-pointer">
@@ -92,7 +87,8 @@ Customization:
                     </div>
 
                     {{-- Brand Subtitle --}}
-                    <p class="mt-3 font-sans text-xs sm:text-[13px] text-slate-800 font-normal tracking-tight text-center leading-snug">
+                    <p
+                        class="mt-3 font-sans text-xs sm:text-[13px] text-slate-800 font-normal tracking-tight text-center leading-snug">
                         {{ $brand['subtitle'] }}
                     </p>
                 </a>

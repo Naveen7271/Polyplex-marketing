@@ -159,8 +159,8 @@ Contact Page Hero & Support Enquiry Section
                     </div>
                 </div>
 
-                {{-- Row 2: City*, Country*, Nature of Enquiry* --}}
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-6">
+                {{-- Row 2: City*, State*, Country*, Nature of Enquiry* --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 lg:gap-x-8 gap-y-6">
                     <div>
                         <label for="contact-city" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
                             City*
@@ -180,20 +180,43 @@ Contact Page Hero & Support Enquiry Section
                     </div>
 
                     <div>
+                        <label for="contact-state" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                            State*
+                        </label>
+                        <input
+                            type="text"
+                            name="state"
+                            id="contact-state"
+                            value="{{ old('state') }}"
+                            placeholder="State Name"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                        />
+                        @error('state')
+                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
                         <label for="contact-country" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
                             Country*
                         </label>
-                        <select
-                            name="country"
-                            id="contact-country"
-                            required
-                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-700 text-[13.5px] pb-2 pt-1 pl-0 pr-6 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
-                        >
-                            <option value="" disabled {{ old('country') ? '' : 'selected' }}>Your Country</option>
-                            @foreach (['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Germany', 'Australia', 'Thailand', 'Indonesia', 'Other'] as $country)
-                                <option value="{{ $country }}" {{ old('country') === $country ? 'selected' : '' }}>{{ $country }}</option>
-                            @endforeach
-                        </select>
+                        <div class="relative">
+                            <select
+                                name="country"
+                                id="contact-country"
+                                required
+                                class="w-full appearance-none bg-transparent border-0 border-b border-slate-300 {{ old('country') ? 'text-slate-900' : 'text-slate-400' }} text-[13.5px] pb-2 pt-1 pl-0 pr-7 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
+                            >
+                                <option value="" disabled {{ old('country') ? '' : 'selected' }}>Your Country</option>
+                                @foreach (['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Germany', 'Australia', 'Thailand', 'Indonesia', 'Other'] as $country)
+                                    <option value="{{ $country }}" class="text-slate-900" {{ old('country') === $country ? 'selected' : '' }}>{{ $country }}</option>
+                                @endforeach
+                            </select>
+                            <svg class="w-4 h-4 text-slate-500 pointer-events-none absolute right-1 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
                         @error('country')
                             <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                         @enderror
@@ -203,25 +226,30 @@ Contact Page Hero & Support Enquiry Section
                         <label for="contact-nature" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
                             Nature of Enquiry*
                         </label>
-                        <select
-                            name="nature_of_enquiry"
-                            id="contact-nature"
-                            required
-                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-700 text-[13.5px] pb-2 pt-1 pl-0 pr-6 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
-                        >
-                            <option value="" disabled {{ old('nature_of_enquiry') ? '' : 'selected' }}>Select</option>
-                            @foreach (['Product Information', 'Sample Request', 'Technical Support', 'Application Guidance', 'Distributor / Business Enquiry', 'Other'] as $nature)
-                                <option value="{{ $nature }}" {{ old('nature_of_enquiry') === $nature ? 'selected' : '' }}>{{ $nature }}</option>
-                            @endforeach
-                        </select>
+                        <div class="relative">
+                            <select
+                                name="nature_of_enquiry"
+                                id="contact-nature"
+                                required
+                                class="w-full appearance-none bg-transparent border-0 border-b border-slate-300 {{ old('nature_of_enquiry') ? 'text-slate-900' : 'text-slate-400' }} text-[13.5px] pb-2 pt-1 pl-0 pr-7 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
+                            >
+                                <option value="" disabled {{ old('nature_of_enquiry') ? '' : 'selected' }}>Select</option>
+                                @foreach (['Product Information', 'Sample Request', 'Technical Support', 'Application Guidance', 'Distributor / Business Enquiry', 'Other'] as $nature)
+                                    <option value="{{ $nature }}" class="text-slate-900" {{ old('nature_of_enquiry') === $nature ? 'selected' : '' }}>{{ $nature }}</option>
+                                @endforeach
+                            </select>
+                            <svg class="w-4 h-4 text-slate-500 pointer-events-none absolute right-1 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
                         @error('nature_of_enquiry')
                             <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
 
-                {{-- Row 3: Product Category, Printing Technology, Application / Requirement* --}}
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-6">
+                {{-- Row 3: Product Category, Printing Technology --}}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-6">
                     <div>
                         <label for="contact-product-category" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
                             Product Category
@@ -255,27 +283,28 @@ Contact Page Hero & Support Enquiry Section
                             <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
-
-                    <div>
-                        <label for="contact-application-requirement" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
-                            Application / Requirement*
-                        </label>
-                        <input
-                            type="text"
-                            name="application_requirement"
-                            id="contact-application-requirement"
-                            value="{{ old('application_requirement') }}"
-                            placeholder="Type your message here"
-                            required
-                            class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
-                        />
-                        @error('application_requirement')
-                            <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
                 </div>
 
-                {{-- Row 4: Additional Message Guidance --}}
+                {{-- Row 4: Application / Requirement* --}}
+                <div>
+                    <label for="contact-application-requirement" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
+                        Application / Requirement*
+                    </label>
+                    <input
+                        type="text"
+                        name="application_requirement"
+                        id="contact-application-requirement"
+                        value="{{ old('application_requirement') }}"
+                        placeholder="Type your message here"
+                        required
+                        class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
+                    />
+                    @error('application_requirement')
+                        <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Row 5: Additional Message Guidance --}}
                 <div>
                     <label for="contact-message" class="block text-slate-900 text-[13px] font-medium font-sans mb-2">
                         Need help selecting a product? Include the printer model, print technology, required size or format, and intended application to help us guide you.
@@ -292,7 +321,7 @@ Contact Page Hero & Support Enquiry Section
                     @enderror
                 </div>
 
-                {{-- Row 5: Privacy Policy Consent Checkbox --}}
+                {{-- Row 6: Privacy Policy Consent Checkbox --}}
                 <div>
                     <label for="contact-privacy" class="inline-flex items-start sm:items-center gap-3 cursor-pointer">
                         <input
@@ -302,11 +331,11 @@ Contact Page Hero & Support Enquiry Section
                             value="1"
                             {{ old('privacy_agreed') ? 'checked' : '' }}
                             required
-                            class="mt-0.5 sm:mt-0 w-4 h-4 rounded-[2px] border-slate-400 text-[#0E4174] focus:ring-[#0E4174] bg-white cursor-pointer shrink-0"
+                            class="mt-0.5 sm:mt-0 w-5 h-5 rounded-[4px] border border-slate-500 text-[#0E4174] focus:ring-[#0E4174] bg-white cursor-pointer shrink-0"
                         />
-                        <span class="font-sans text-[12.5px] sm:text-[13px] text-slate-800 leading-relaxed">
+                        <span class="font-sans text-[12.5px] sm:text-[13px] font-medium text-slate-800 leading-relaxed">
                             I agree to the processing of my enquiry details for the purpose of responding to my request, in accordance with the
-                            <a href="{{ route('privacy-transparency') }}" class="font-semibold text-slate-900 hover:text-[#0E4174] underline-offset-2 hover:underline">Privacy &amp; Transparency</a>.
+                            <a href="{{ route('privacy-transparency') }}" class="font-semibold text-slate-900 hover:text-[#0E4174] underline-offset-2 hover:underline">Privacy Policy</a>.
                         </span>
                     </label>
                     @error('privacy_agreed')
@@ -314,12 +343,12 @@ Contact Page Hero & Support Enquiry Section
                     @enderror
                 </div>
 
-                {{-- Row 6: Submit Button --}}
+                {{-- Row 7: Submit Button --}}
                 <div class="pt-1">
                     <button
                         type="submit"
                         id="contact-submit-btn"
-                        class="inline-flex items-center justify-center bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white font-medium text-[13px] sm:text-sm px-12 sm:px-14 py-2.5 transition-all duration-200 shadow-xs cursor-pointer rounded-[4px] focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
+                        class="inline-flex items-center justify-center bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white font-medium text-[13px] sm:text-sm px-14 sm:px-16 py-2.5 transition-all duration-200 shadow-xs cursor-pointer rounded-[4px] focus:outline-none focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
                         Submit
                     </button>
                 </div>

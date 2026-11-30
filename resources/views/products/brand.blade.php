@@ -44,63 +44,6 @@
                 ],
             ],
             'statement' => 'NovaJet includes durable film media designed to provide tear resistance and support demanding photographic and general commercial printing applications.',
-            'compatibilityOverline' => 'COMPATIBILITY',
-            'compatibilityHeadline' => 'NovaJet supports multiple digital printing technologies, providing flexibility across different production environments.',
-            'compatibility' => [
-                [
-                    'id' => 'hp-indigo',
-                    'title' => 'HP Indigo',
-                    'description' => 'Compatible with HP Indigo digital printing technology for applications requiring digital production printing.',
-                    'image' => 'images/products/technologies/hp-indigo.png',
-                    'fallbackImage' => 'images/products/technologies/hp-indigo.png',
-                    'alt' => 'HP Indigo digital printing technology compatibility',
-                ],
-                [
-                    'id' => 'dry-toner',
-                    'title' => 'Dry Toner',
-                    'description' => 'Suitable for compatible dry toner printing systems used in digital production environments.',
-                    'image' => 'images/products/technologies/dry-toner.png',
-                    'fallbackImage' => 'images/products/technologies/dry-toner.png',
-                    'alt' => 'Dry toner digital printing technology compatibility',
-                ],
-                [
-                    'id' => 'inkjet-dye-pigment',
-                    'title' => 'Inkjet (Dye & Pigment)',
-                    'description' => 'Compatible with inkjet printing systems using both dye and pigment inks, supporting different printing requirements.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'alt' => 'Inkjet dye and pigment ink printing compatibility',
-                ],
-            ],
-            'recommendationsTitle' => 'You Might Also Like',
-            'recommendedBrands' => [
-                [
-                    'id' => 'novacad',
-                    'name' => 'NovaCad',
-                    'subtitle' => 'Reprographic Media',
-                    'logo' => 'images/brands/logos/novacad.png',
-                    'alt' => 'NovaCad - Reprographic Media',
-                    'url' => route('products.show', 'novacad'),
-                ],
-                [
-                    'id' => 'novadom',
-                    'name' => 'NovaDom',
-                    'subtitle' => 'Desktop Offset Plate',
-                    'logo' => 'images/brands/logos/novadom.png',
-                    'alt' => 'NovaDom - Desktop Offset Plate',
-                    'url' => route('products.show', 'novadom'),
-                ],
-                [
-                    'id' => 'novajet',
-                    'name' => 'NovaJet',
-                    'subtitle' => 'Digital Wide Format Media',
-                    'logo' => 'images/brands/logos/novajet-wide.png',
-                    'alt' => 'NovaJet - Digital Wide Format Media',
-                    'url' => route('products.show', 'novajet'),
-                ],
-            ],
-            'exploreBrandsUrl' => route('products'),
-            'exploreBrandsText' => 'Explore all brands',
         ],
 
         'novadom' => [
@@ -152,63 +95,6 @@
                 ],
             ],
             'statement' => 'NovaDom offers imageable plate solutions designed for selected offset-printing applications, supporting laser- and inkjet-based imaging workflows.',
-            'compatibilityOverline' => 'COMPATIBILITY',
-            'compatibilityHeadline' => 'NovaDom supports different imaging technologies for selected offset-printing applications.',
-            'compatibility' => [
-                [
-                    'id' => 'laser-imaging',
-                    'title' => 'Laser Imaging',
-                    'description' => 'Suitable for compatible laser-based imaging systems used in offset plate preparation.',
-                    'image' => 'images/products/technologies/dry-toner.png',
-                    'fallbackImage' => 'images/products/technologies/dry-toner.png',
-                    'alt' => 'Laser-based imaging systems used in offset plate preparation',
-                ],
-                [
-                    'id' => 'inkjet-imaging',
-                    'title' => 'Inkjet Imaging',
-                    'description' => 'Designed for compatible inkjet-based imaging workflows for selected offset-printing applications.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/technologies/hp-indigo.png',
-                    'alt' => 'Inkjet-based imaging workflows for selected offset-printing applications',
-                ],
-                [
-                    'id' => 'offset-printing',
-                    'title' => 'Offset Printing',
-                    'description' => 'Developed for use in selected offset-printing processes requiring compatible imageable plate solutions.',
-                    'image' => 'images/products/technologies/Offset.png',
-                    'fallbackImage' => 'images/products/technologies/Offset.png',
-                    'alt' => 'Selected offset-printing processes requiring compatible imageable plate solutions',
-                ],
-            ],
-            'recommendationsTitle' => 'You Might Also Like',
-            'recommendedBrands' => [
-                [
-                    'id' => 'novacad',
-                    'name' => 'NovaCad',
-                    'subtitle' => 'Reprographic Media',
-                    'logo' => 'images/brands/logos/novacad.png',
-                    'alt' => 'NovaCad - Reprographic Media',
-                    'url' => route('products.show', 'novacad'),
-                ],
-                [
-                    'id' => 'novadom',
-                    'name' => 'NovaDom',
-                    'subtitle' => 'Desktop Offset Plate',
-                    'logo' => 'images/brands/logos/novadom.png',
-                    'alt' => 'NovaDom - Desktop Offset Plate',
-                    'url' => route('products.show', 'novadom'),
-                ],
-                [
-                    'id' => 'novajet',
-                    'name' => 'NovaJet',
-                    'subtitle' => 'Digital Wide Format Media',
-                    'logo' => 'images/brands/logos/novajet-wide.png',
-                    'alt' => 'NovaJet - Digital Wide Format Media',
-                    'url' => route('products.show', 'novajet'),
-                ],
-            ],
-            'exploreBrandsUrl' => route('products'),
-            'exploreBrandsText' => 'Explore all brands',
         ],
 
         'novacad' => [
@@ -260,137 +146,6 @@
                 ],
             ],
             'statement' => 'Film and paper media designed for precise image reproduction across technical imaging, CAD, GIS, proofing and screen printing applications.',
-            'compatibilityOverline' => 'COMPATIBILITY',
-            'compatibilityHeadline' => 'NovaCAD is developed for specialised printing and imaging workflows across different technical applications.',
-            'compatibility' => [
-                [
-                    'id' => 'cad-printing',
-                    'title' => 'CAD Printing',
-                    'description' => 'Suitable for computer-aided design printing workflows involving technical drawings, engineering plans and architectural layouts.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/banner-reprographic.jpg',
-                    'alt' => 'CAD printing workflows involving technical drawings, engineering plans and architectural layouts',
-                ],
-                [
-                    'id' => 'gis-printing',
-                    'title' => 'GIS Printing',
-                    'description' => 'Designed for printing geographical information, maps and spatial representations.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/reprographic-media.jpg',
-                    'alt' => 'GIS printing for geographical information, maps and spatial representations',
-                ],
-                [
-                    'id' => 'proofing',
-                    'title' => 'Proofing',
-                    'description' => 'Suitable for proofing workflows requiring accurate visual reproduction and output evaluation.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/gallery/carousel-2.jpg',
-                    'alt' => 'Proofing workflows requiring accurate visual reproduction and output evaluation',
-                ],
-                [
-                    'id' => 'screen-printing',
-                    'title' => 'Screen Printing',
-                    'description' => 'Designed for compatible screen printing applications requiring specialised film and paper media.',
-                    'image' => 'images/products/technologies/Screen.png',
-                    'fallbackImage' => 'images/products/technologies/Screen.png',
-                    'alt' => 'Compatible screen printing applications requiring specialised film and paper media',
-                ],
-            ],
-            'recommendationsTitle' => 'You Might Also Like',
-            'recommendedBrands' => [
-                [
-                    'id' => 'novacad',
-                    'name' => 'NovaCad',
-                    'subtitle' => 'Reprographic Media',
-                    'logo' => 'images/brands/logos/novacad.png',
-                    'alt' => 'NovaCad - Reprographic Media',
-                    'url' => route('products.show', 'novacad'),
-                ],
-                [
-                    'id' => 'novadom',
-                    'name' => 'NovaDom',
-                    'subtitle' => 'Desktop Offset Plate',
-                    'logo' => 'images/brands/logos/novadom.png',
-                    'alt' => 'NovaDom - Desktop Offset Plate',
-                    'url' => route('products.show', 'novadom'),
-                ],
-                [
-                    'id' => 'novajet',
-                    'name' => 'NovaJet',
-                    'subtitle' => 'Digital Wide Format Media',
-                    'logo' => 'images/brands/logos/novajet-wide.png',
-                    'alt' => 'NovaJet - Digital Wide Format Media',
-                    'url' => route('products.show', 'novajet'),
-                ],
-            ],
-            'exploreBrandsUrl' => route('products'),
-            'exploreBrandsText' => 'Explore all brands',
-            'statement' => 'Film and paper media designed for precise image reproduction across technical imaging, CAD, GIS, proofing and screen printing applications.',
-            'compatibilityOverline' => 'COMPATIBILITY',
-            'compatibilityHeadline' => 'NovaCAD is developed for specialised printing and imaging workflows across different technical applications.',
-            'compatibility' => [
-                [
-                    'id' => 'cad-printing',
-                    'title' => 'CAD Printing',
-                    'description' => 'Suitable for computer-aided design printing workflows involving technical drawings, engineering plans and architectural layouts.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/banner-reprographic.jpg',
-                    'alt' => 'CAD printing workflows involving technical drawings, engineering plans and architectural layouts',
-                ],
-                [
-                    'id' => 'gis-printing',
-                    'title' => 'GIS Printing',
-                    'description' => 'Designed for printing geographical information, maps and spatial representations.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/reprographic-media.jpg',
-                    'alt' => 'GIS printing for geographical information, maps and spatial representations',
-                ],
-                [
-                    'id' => 'proofing',
-                    'title' => 'Proofing',
-                    'description' => 'Suitable for proofing workflows requiring accurate visual reproduction and output evaluation.',
-                    'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                    'fallbackImage' => 'images/products/gallery/carousel-2.jpg',
-                    'alt' => 'Proofing workflows requiring accurate visual reproduction and output evaluation',
-                ],
-                [
-                    'id' => 'screen-printing',
-                    'title' => 'Screen Printing',
-                    'description' => 'Designed for compatible screen printing applications requiring specialised film and paper media.',
-                    'image' => 'images/products/technologies/Screen.png',
-                    'fallbackImage' => 'images/products/technologies/Screen.png',
-                    'alt' => 'Compatible screen printing applications requiring specialised film and paper media',
-                ],
-            ],
-            'recommendationsTitle' => 'You Might Also Like',
-            'recommendedBrands' => [
-                [
-                    'id' => 'novacad',
-                    'name' => 'NovaCad',
-                    'subtitle' => 'Reprographic Media',
-                    'logo' => 'images/brands/logos/novacad.png',
-                    'alt' => 'NovaCad - Reprographic Media',
-                    'url' => route('products.show', 'novacad'),
-                ],
-                [
-                    'id' => 'novadom',
-                    'name' => 'NovaDom',
-                    'subtitle' => 'Desktop Offset Plate',
-                    'logo' => 'images/brands/logos/novadom.png',
-                    'alt' => 'NovaDom - Desktop Offset Plate',
-                    'url' => route('products.show', 'novadom'),
-                ],
-                [
-                    'id' => 'novajet',
-                    'name' => 'NovaJet',
-                    'subtitle' => 'Digital Wide Format Media',
-                    'logo' => 'images/brands/logos/novajet-wide.png',
-                    'alt' => 'NovaJet - Digital Wide Format Media',
-                    'url' => route('products.show', 'novajet'),
-                ],
-            ],
-            'exploreBrandsUrl' => route('products'),
-            'exploreBrandsText' => 'Explore all brands',
         ],
 
         'novalife' => [
@@ -686,10 +441,10 @@
             })->toArray()
             : ($hardcodedBrand['features'] ?? []),
         'statement' => (!empty($dbBrand?->statement)) ? $dbBrand->statement : ($hardcodedBrand['statement'] ?? null),
-        'compatibilityOverline' => $hardcodedBrand['compatibilityOverline'] ?? 'COMPATIBILITY',
+        'compatibilityOverline' => 'COMPATIBILITY',
         'compatibilityHeadline' => (!empty($dbBrand?->compatibility_headline))
             ? $dbBrand->compatibility_headline
-            : ($hardcodedBrand['compatibilityHeadline'] ?? null),
+            : null,
         'compatibility' => ($dbBrand && $dbBrand->compatibilities->isNotEmpty())
             ? $dbBrand->compatibilities->map(function ($c) {
                 return [
@@ -700,11 +455,7 @@
                     'alt' => $c->alt ?? $c->title,
                 ];
             })->toArray()
-            : ($hardcodedBrand['compatibility'] ?? null),
-        'recommendationsTitle' => $hardcodedBrand['recommendationsTitle'] ?? 'You Might Also Like',
-        'recommendedBrands' => $hardcodedBrand['recommendedBrands'] ?? null,
-        'exploreBrandsUrl' => $hardcodedBrand['exploreBrandsUrl'] ?? route('products'),
-        'exploreBrandsText' => $hardcodedBrand['exploreBrandsText'] ?? 'Explore all brands',
+            : [],
         'productCatalog' => $productCatalog,
     ];
 @endphp
@@ -735,19 +486,11 @@
             :brand-name="$brand['title']" />
     @endif
 
-    {{-- Section 4: Compatibility Section (When configured, as in NovaJet & NovaDom) --}}
+    {{-- Section 4: Dynamic Compatibility Section (Rendered only from database brand_compatibilities) --}}
     @if (!empty($brand['compatibility']))
         <x-product-compatibility-section :overline="$brand['compatibilityOverline'] ?? 'COMPATIBILITY'"
             :headline="$brand['compatibilityHeadline'] ?? null"
             :technologies="$brand['compatibility']" />
-    @endif
-
-    {{-- Section 5: Recommendations ("You Might Also Like") --}}
-    @if (!empty($brand['recommendedBrands']))
-        <x-brand-recommendations-section :title="$brand['recommendationsTitle'] ?? 'You Might Also Like'"
-            :brands="$brand['recommendedBrands']"
-            :explore-url="$brand['exploreBrandsUrl'] ?? route('products')"
-            :explore-text="$brand['exploreBrandsText'] ?? 'Explore all brands'" />
     @endif
 
     {{-- Call to Action --}}

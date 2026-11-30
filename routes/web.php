@@ -212,6 +212,7 @@ Route::post('/contact', function (Request $request) {
         'email' => 'required|email|max:255',
         'phone' => 'required|string|max:50',
         'city' => 'required|string|max:120',
+        'state' => 'required|string|max:120',
         'country' => 'required|string|max:120',
         'nature_of_enquiry' => 'required|string|max:120',
         'product_category' => 'nullable|string|max:255',

@@ -66,12 +66,14 @@ class ContactPageTest extends TestCase
         // Row 2 fields
         $response->assertSee('City*');
         $response->assertSee('name="city"', false);
+        $response->assertSee('State*');
+        $response->assertSee('name="state"', false);
         $response->assertSee('Country*');
         $response->assertSee('name="country"', false);
         $response->assertSee('Nature of Enquiry*');
         $response->assertSee('name="nature_of_enquiry"', false);
 
-        // Row 3 fields
+        // Row 3 & Row 4 fields
         $response->assertSee('Product Category');
         $response->assertSee('name="product_category"', false);
         $response->assertSee('Printing Technology');
@@ -83,7 +85,7 @@ class ContactPageTest extends TestCase
         $response->assertSee('Need help selecting a product? Include the printer model, print technology, required size or format, and intended application to help us guide you.');
         $response->assertSee('name="message"', false);
         $response->assertSee('name="privacy_agreed"', false);
-        $response->assertSee('Privacy &amp; Transparency', false);
+        $response->assertSee('Privacy Policy', false);
         $response->assertSee('id="contact-submit-btn"', false);
         $response->assertSee('Submit');
     }
@@ -99,6 +101,7 @@ class ContactPageTest extends TestCase
             'email' => 'john@example.com',
             'phone' => '+91 98765 43210',
             'city' => 'Mumbai',
+            'state' => 'Maharashtra',
             'country' => 'India',
             'nature_of_enquiry' => 'Sample Request',
             'product_category' => 'Non-Tear Media',
@@ -122,6 +125,7 @@ class ContactPageTest extends TestCase
             'email' => 'not-an-email',
             'phone' => '',
             'city' => '',
+            'state' => '',
             'country' => '',
             'nature_of_enquiry' => '',
             'application_requirement' => '',
@@ -132,6 +136,7 @@ class ContactPageTest extends TestCase
             'email',
             'phone',
             'city',
+            'state',
             'country',
             'nature_of_enquiry',
             'application_requirement',

@@ -1025,57 +1025,26 @@ class ProductPageTest extends TestCase
     }
 
     /**
-     * Test that the NovaJet page renders the Compatibility section with 3 cards.
+     * Test that the NovaJet page does not render a static Compatibility section without DB entries.
      */
-    public function test_novajet_page_renders_compatibility_section(): void
+    public function test_novajet_page_does_not_render_static_compatibility_section(): void
     {
         $response = $this->get('/products/novajet');
 
         $response->assertStatus(200);
-
-        // Section overline and headline
-        $response->assertSee('COMPATIBILITY', false);
-        $response->assertSee('NovaJet supports multiple digital printing technologies, providing flexibility across different production environments.', false);
-        $response->assertSee('id="product-compatibility"', false);
-
-        // Card 1: HP Indigo
-        $response->assertSee('HP Indigo', false);
-        $response->assertSee('Compatible with HP Indigo digital printing technology for applications requiring digital production printing.', false);
-
-        // Card 2: Dry Toner
-        $response->assertSee('Dry Toner', false);
-        $response->assertSee('Suitable for compatible dry toner printing systems used in digital production environments.', false);
-
-        // Card 3: Inkjet (Dye & Pigment)
-        $response->assertSee('Inkjet (Dye &amp; Pigment)', false);
-        $response->assertSee('Compatible with inkjet printing systems using both dye and pigment inks, supporting different printing requirements.', false);
+        $response->assertDontSee('id="product-compatibility"', false);
     }
 
     /**
-     * Test that the NovaJet page renders the You Might Also Like recommendations section.
+     * Test that the NovaJet page does not render the brand recommendations section.
      */
-    public function test_novajet_page_renders_recommendations_section(): void
+    public function test_novajet_page_does_not_render_recommendations_section(): void
     {
         $response = $this->get('/products/novajet');
 
         $response->assertStatus(200);
-
-        // Section title and id
-        $response->assertSee('You Might Also Like', false);
-        $response->assertSee('id="brand-recommendations"', false);
-
-        // Brand cards
-        $response->assertSee('NovaCad', false);
-        $response->assertSee('Reprographic Media', false);
-
-        $response->assertSee('NovaDom', false);
-        $response->assertSee('Desktop Offset Plate', false);
-
-        $response->assertSee('NovaJet', false);
-        $response->assertSee('Digital Wide Format Media', false);
-
-        // CTA button
-        $response->assertSee('Explore all brands', false);
+        $response->assertDontSee('id="brand-recommendations"', false);
+        $response->assertDontSee('You Might Also Like', false);
     }
 
     /**

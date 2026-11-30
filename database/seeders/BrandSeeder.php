@@ -286,31 +286,7 @@ class BrandSeeder extends Seeder
                 'badge_description' => 'A range of durable non-tear media designed for photo and general commercial applications where resistance to tearing and long-lasting usability are important.',
                 'paragraphs' => "Developed for demanding digital printing applications, NovaJet offers media solutions that combine durability with printing versatility, making them suitable for applications requiring reliable and resilient printed materials.\n\nThe range supports multiple digital printing technologies, including HP Indigo, dry toner and inkjet printing with both dye and pigment inks, providing flexibility across different production environments.",
                 'statement' => 'NovaJet includes durable film media designed to provide tear resistance and support demanding photographic and general commercial printing applications.',
-                'compatibility_headline' => 'NovaJet supports multiple digital printing technologies, providing flexibility across different production environments.',
                 'brochure_url' => '#download-brochure',
-                'compatibilities' => [
-                    [
-                        'title' => 'HP Indigo',
-                        'description' => 'Compatible with HP Indigo digital printing technology for applications requiring digital production printing.',
-                        'image' => 'images/products/technologies/hp-indigo.png',
-                        'alt' => 'HP Indigo digital printing technology compatibility',
-                        'sort_order' => 1,
-                    ],
-                    [
-                        'title' => 'Dry Toner',
-                        'description' => 'Suitable for compatible dry toner printing systems used in digital production environments.',
-                        'image' => 'images/products/technologies/dry-toner.png',
-                        'alt' => 'Dry toner digital printing technology compatibility',
-                        'sort_order' => 2,
-                    ],
-                    [
-                        'title' => 'Inkjet (Dye & Pigment)',
-                        'description' => 'Compatible with inkjet printing systems using both dye and pigment inks, supporting different printing requirements.',
-                        'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                        'alt' => 'Inkjet dye and pigment ink printing compatibility',
-                        'sort_order' => 3,
-                    ],
-                ],
                 'features' => [
                     [
                         'title' => 'Durability and Tear Resistance',
@@ -425,38 +401,7 @@ class BrandSeeder extends Seeder
                 'badge_description' => 'A specialised range of films and papers developed for CAD, GIS, proofing, screen printing and technical imaging application where precision, clarity and consistent print reproduction are important.',
                 'paragraphs' => "The range is designed to support technical and graphic workflows that require accurate image reproduction, fine details and reliable media performance. Its specialised film and paper options cater to different production requirements, from engineering drawings and geographical information systems to proofing and screen printing applications.\n\nNovaCad provides media solutions for professional printing environments, supporting diverse technical imaging and graphic reproduction requirements.",
                 'statement' => 'NovaCad supports diverse technical imaging, architectural, and graphic reproduction requirements.',
-                'compatibility_headline' => 'NovaCAD is developed for specialised printing and imaging workflows across different technical applications.',
                 'brochure_url' => '#download-brochure',
-                'compatibilities' => [
-                    [
-                        'title' => 'CAD Printing',
-                        'description' => 'Suitable for computer-aided design printing workflows involving technical drawings, engineering plans and architectural layouts.',
-                        'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                        'alt' => 'CAD printing workflows involving technical drawings, engineering plans and architectural layouts',
-                        'sort_order' => 1,
-                    ],
-                    [
-                        'title' => 'GIS Printing',
-                        'description' => 'Designed for printing geographical information, maps and spatial representations.',
-                        'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                        'alt' => 'GIS printing for geographical information, maps and spatial representations',
-                        'sort_order' => 2,
-                    ],
-                    [
-                        'title' => 'Proofing',
-                        'description' => 'Suitable for proofing workflows requiring accurate visual reproduction and output evaluation.',
-                        'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                        'alt' => 'Proofing workflows requiring accurate visual reproduction and output evaluation',
-                        'sort_order' => 3,
-                    ],
-                    [
-                        'title' => 'Screen Printing',
-                        'description' => 'Suitable for selected screen printing positive and stencil creation processes.',
-                        'image' => 'images/products/technologies/Screen.png',
-                        'alt' => 'Screen printing positive and stencil creation processes',
-                        'sort_order' => 4,
-                    ],
-                ],
                 'features' => [
                     [
                         'title' => 'Precision for Technical Imaging',
@@ -491,31 +436,7 @@ class BrandSeeder extends Seeder
                 'badge_description' => 'A range of laser and inkjet imageable plate solutions developed for selected offset-printing applications where imaging precision, print consistency and production efficiency are important.',
                 'paragraphs' => "Designed to support different imaging requirements, NovaDom offers plate solutions that can be imaged using laser and inkjet technologies, providing flexibility across selected offset-printing workflows.\n\nThe range caters to specialised printing requirements where reliable plate imaging and consistent reproduction are essential to the overall print production process.",
                 'statement' => 'NovaDom offers imageable plate solutions designed for selected offset-printing applications, supporting laser- and inkjet-based imaging workflows.',
-                'compatibility_headline' => 'NovaDom supports different imaging technologies for selected offset-printing applications.',
                 'brochure_url' => '#download-brochure',
-                'compatibilities' => [
-                    [
-                        'title' => 'Laser Imaging',
-                        'description' => 'Suitable for compatible laser-based imaging systems used in offset plate preparation.',
-                        'image' => 'images/products/technologies/dry-toner.png',
-                        'alt' => 'Laser-based imaging systems used in offset plate preparation',
-                        'sort_order' => 1,
-                    ],
-                    [
-                        'title' => 'Inkjet Imaging',
-                        'description' => 'Designed for compatible inkjet-based imaging workflows for selected offset-printing applications.',
-                        'image' => 'images/products/technologies/inkjet-dye-pigment.png',
-                        'alt' => 'Inkjet-based imaging workflows for selected offset-printing applications',
-                        'sort_order' => 2,
-                    ],
-                    [
-                        'title' => 'Offset Printing',
-                        'description' => 'Developed for use in selected offset-printing processes requiring compatible imageable plate solutions.',
-                        'image' => 'images/products/technologies/Offset.png',
-                        'alt' => 'Selected offset-printing processes requiring compatible imageable plate solutions',
-                        'sort_order' => 3,
-                    ],
-                ],
                 'features' => [
                     [
                         'title' => 'Laser-Imageable Plate Solutions',
@@ -646,11 +567,10 @@ class BrandSeeder extends Seeder
             $features = $data['features'] ?? [];
             unset($data['features']);
 
-            $compatibilities = $data['compatibilities'] ?? [];
-            unset($data['compatibilities']);
-
             $productCatalog = $data['product_catalog'] ?? [];
             unset($data['product_catalog']);
+
+            $data['compatibility_headline'] = null;
 
             $brand = Brand::updateOrCreate(['slug' => $data['slug']], $data);
             $brands[$key] = $brand;
@@ -661,14 +581,11 @@ class BrandSeeder extends Seeder
                 $brand->features()->create($f);
             }
 
-            // Re-seed compatibilities
+            // Clear any previously seeded compatibilities
             $brand->compatibilities()->delete();
-            foreach ($compatibilities as $c) {
-                $brand->compatibilities()->create($c);
-            }
 
             // Re-seed brand product catalog categories & SKUs
-            if (! empty($productCatalog)) {
+            if (!empty($productCatalog)) {
                 $brand->brandProducts()->delete();
                 $brand->productCategories()->delete();
 
@@ -699,7 +616,7 @@ class BrandSeeder extends Seeder
 
         foreach ($productBrandsMap as $productSlug => $brandKeys) {
             $product = Product::where('slug', $productSlug)->first();
-            if (! $product) {
+            if (!$product) {
                 continue;
             }
 
