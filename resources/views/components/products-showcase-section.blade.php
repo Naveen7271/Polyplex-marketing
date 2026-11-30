@@ -35,11 +35,11 @@
 @endphp
 
 {{-- Products Showcase Section --}}
-<section id="products" class="relative w-full py-[69px] sm:py-20 lg:py-[69px] overflow-hidden">
-    {{-- Background Image --}}
-    <div class="absolute inset-0 z-0 pointer-events-none">
+<section id="products" class="relative w-full py-[69px] sm:py-20 lg:py-[69px] bg-[#0c0e14] overflow-hidden">
+    {{-- Background Image (cropped to hide outer black frame and fill edge-to-edge) --}}
+    <div class="absolute -top-[24%] bottom-0 -left-[10%] -right-[10%] z-0 pointer-events-none">
         <img src="{{ asset('images/products-showcase-bg.png') }}" alt="Products background"
-            class="w-full h-full object-cover">
+            class="w-full h-full object-cover object-bottom">
     </div>
 
     {{-- Content Container --}}

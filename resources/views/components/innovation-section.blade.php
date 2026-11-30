@@ -5,7 +5,7 @@
             'counter' => '1 / 4',
             'title' => 'Material Science Expertise',
             'description' => 'Our approach draws on expertise in material and substrate engineering, coating and surface science, and material development.',
-            'default_img' => 'images/innovation-slide-1.png',
+            'default_img' => 'images/innovation-slide-1.jpeg',
             'alt' => 'Material science expertise - optical carriage nozzle assembly',
         ],
         [
@@ -13,7 +13,7 @@
             'counter' => '2 / 4',
             'title' => 'Print-Process Compatibility',
             'description' => 'We consider print-process requirements to develop media that works effectively with different printing technologies.',
-            'default_img' => 'images/innovation-slide-2.jpg',
+            'default_img' => 'images/innovation-slide-2.jpeg',
             'alt' => 'Print-process compatibility - technical workshop session',
         ],
         [
@@ -21,7 +21,7 @@
             'counter' => '3 / 4',
             'title' => 'Application-Led Development',
             'description' => 'Our development approach connects technical expertise with specific application requirements to create physical application-ready solutions.',
-            'default_img' => 'images/innovation-slide-3.jpg',
+            'default_img' => 'images/innovation-slide-3.jpeg',
             'alt' => 'Application-driven innovation - wide format digital press',
         ],
         [
@@ -29,7 +29,7 @@
             'counter' => '4 / 4',
             'title' => 'Research and Development',
             'description' => 'Our R&D capablities bring together material sciences, coating expertise, print-process knowledge and customer insight to support continuous innovation in product performance and application-specific solutions.',
-            'default_img' => 'images/innovation-slide-4.jpg',
+            'default_img' => 'images/innovation-slide-4.jpeg',
             'alt' => 'Performance validation - hydrophobic contact angle testing',
         ],
     ];
