@@ -29,7 +29,6 @@ jobs:
 
             echo "🧹 Clearing stale framework caches..."
             rm -f bootstrap/cache/routes-*.php bootstrap/cache/config.php bootstrap/cache/events.php
-            php artisan optimize:clear
 
             echo "📥 Pulling latest changes from git..."
             git pull origin main
@@ -37,12 +36,13 @@ jobs:
             echo "📦 Installing Composer dependencies..."
             composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
+            echo "🗄️ Clearing caches & running database migrations..."
+            php artisan optimize:clear
+            php artisan migrate --force
+
             echo "⚡ Installing NPM packages and building Vite assets..."
             npm ci || npm install
             npm run build
-
-            echo "🗄️ Running database migrations..."
-            php artisan migrate --force
 
             echo "🧹 Caching config, events, routes, and views..."
             php artisan config:cache

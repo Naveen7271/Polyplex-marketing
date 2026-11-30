@@ -4,16 +4,17 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->text('badge_heading')->nullable()->after('short_description');
-        });
+        if (!Schema::hasColumn('products', 'badge_heading')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->text('badge_heading')->nullable()->after('short_description');
+            });
+        }
     }
 
     /**
@@ -21,8 +22,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropColumn('badge_heading');
-        });
+        if (Schema::hasColumn('products', 'badge_heading')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->dropColumn('badge_heading');
+            });
+        }
     }
 };
