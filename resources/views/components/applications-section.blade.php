@@ -4,7 +4,7 @@
             'id' => 'commercial-print',
             'title' => 'Commercial Print',
             'description' => 'Media solutions designed for brochures, catalogues, leaflets, publications and other commercial printing requirements, supporting different print technologies and application needs.',
-            'default_img' => 'images/app-commercial-print.png',
+            'default_img' => 'images/app-commercial-print.jpg',
             'alt' => 'Commercial Print magazine and catalogue publication mockups',
         ],
         [
@@ -15,24 +15,10 @@
             'alt' => 'Photo and Digital Imaging high-fidelity instant prints',
         ],
         [
-            'id' => 'labels-packaging',
-            'title' => 'Labels & Specialty Packaging',
-            'description' => 'Self-adhesive substrates and specialty tear-resistant media engineered for product labeling, luxury retail packaging, and durable brand assets.',
-            'default_img' => 'images/app-labels-packaging.jpg',
-            'alt' => 'Labels and packaging printed gourmet jars and boxes',
-        ],
-        [
-            'id' => 'industrial-tags',
-            'title' => 'Industrial & Heavy-Duty Tags',
-            'description' => 'Weatherproof, chemical-resistant synthetic paper solutions engineered for luggage tags, asset tracking, outdoor signage, and harsh industrial environments.',
-            'default_img' => 'images/app-industrial-tags.jpg',
-            'alt' => 'Industrial and heavy-duty tags for luggage and equipment',
-        ],
-        [
             'id' => 'menus-and-communication-materials',
             'title' => 'Menus and Communication Materials',
             'description' => 'Print media solutions for menus and other customer-facing communication materials, supporting clear reproduction and professional presentation across relevant applications.',
-            'default_img' => 'images/app-menus-and-communication-materials.jpg',
+            'default_img' => 'images/app-menus-and-communication-materials1.jpg',
             'alt' => 'Menus and communication materials print media solutions',
         ],
         [
@@ -53,7 +39,7 @@
             'id' => 'identification-and-information',
             'title' => 'Identification and Information',
             'description' => 'Solutions for applications where clear, readable and reliable printed information is essential, including identification materials, information displays and related communication requirements.',
-            'default_img' => 'images/app-identification-and-information.jpg',
+            'default_img' => 'images/app-identification-and-information.png',
             'alt' => 'Identification and information display print solutions',
         ],
         [
@@ -88,7 +74,7 @@
             'id' => 'retail-and-point-of-sale',
             'title' => 'Retail and Point-of-Sale',
             'description' => 'Solutions designed for retail environments, supporting promotional communication, product information, pricing, displays and other customer-facing print applications.',
-            'default_img' => 'images/app-retail-and-point-of-sale.jpg',
+            'default_img' => 'images/app-retail-and-point-of-sale.png',
             'alt' => 'Retail and point-of-sale print media solutions',
         ],
         [
@@ -98,6 +84,7 @@
             'default_img' => 'images/app-indoor-and-outdoor-graphics.jpg',
             'alt' => 'Indoor and outdoor wide-format graphic media solutions',
         ],
+
         [
             'id' => 'signage-and-displays',
             'title' => 'Signage and Displays',
@@ -158,7 +145,7 @@
             </button>
 
             {{-- Slider Viewport --}}
-            <div id="apps-slider-container" class="overflow-hidden w-full mx-auto px-0 sm:px-4">
+            <div id="apps-slider-container" class="overflow-hidden w-full mx-auto px-0 sm:px-0">
                 <div id="apps-slider-track"
                     class="flex transition-transform duration-500 ease-out will-change-transform">
                     @foreach ($applications as $idx => $app)
@@ -175,7 +162,7 @@
                         @endphp
 
                         {{-- Individual Application Item (1 per view on mobile/tablet, 2 per view on desktop) --}}
-                        <div class="apps-slide-item w-full lg:w-1/2 shrink-0 px-1 sm:px-5 lg:px-6" data-index="{{ $idx }}">
+                        <div class="apps-slide-item w-full lg:w-1/2 shrink-0 px-1 sm:px-5 lg:px-0" data-index="{{ $idx }}">
                             <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 lg:gap-7 group">
 
                                 {{-- Thumbnail Image --}}
