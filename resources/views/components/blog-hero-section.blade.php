@@ -16,9 +16,6 @@ Button
     'introSubtitle' => 'Product knowledge, applications and industry perspectives.',
     'introDescription' => 'Explore practical insights on print media, materials, applications and printing workflows. Our articles are designed to help customers understand choices, discover possibilities and select products more confidently.',
     'blogBadge' => 'FEATURED BLOG',
-    'blogTitle' => 'Choosing the Right Non-Tear Media for Photobooks.',
-    'blogExcerpt' => 'Colourful paper makes packaging, labels, brochures and printed materials visually appealing. From vibrant red a...',
-    'blogSlug' => 'coloured-paper-recyclability',
     'blogBgImage' => 'images/blog/blog-hero-bg.jpg',
     'newsBadge' => 'FEATURED NEWS',
     'newsTitle' => 'Tamil Nadu Print & Pack 2026',
@@ -27,6 +24,18 @@ Button
     'newsSlug' => 'tamil-nadu-print-and-pack-2026',
     'newsBgImage' => 'images/blog/news-hero-bg.jpg',
 ])
+
+@php
+    $featuredBlog = \App\Support\BlogData::featured();
+    $blogTitle = $featuredBlog['title'] ?? null;
+    $blogExcerpt = $featuredBlog
+        ? ($featuredBlog['excerpt'] ?: \Illuminate\Support\Str::limit(implode(' ', $featuredBlog['intro'] ?? []), 150))
+        : null;
+    $blogSlug = $featuredBlog['slug'] ?? null;
+    if ($featuredBlog && ! empty($featuredBlog['image'])) {
+        $blogBgImage = $featuredBlog['image'];
+    }
+@endphp
 
 <section id="blog-hero-section" class="w-full bg-[#FBFBFB] pt-6 sm:pt-8 md:pt-10 select-none"
     aria-label="Blog and News Portal">
@@ -80,9 +89,9 @@ Button
                     <div
                         class="relative w-full overflow-hidden min-h-[380px] sm:min-h-[430px] lg:min-h-[460px] flex items-center justify-center p-5 sm:p-8 lg:p-12 shadow-sm border border-slate-200/70 bg-slate-100">
 
-                        {{-- Background Image: Flat-lay Open Art Book & Desk Setup --}}
+                        {{-- Background Image --}}
                         <div class="absolute inset-0 z-0">
-                            <img src="{{ asset($blogBgImage) }}" alt="Featured Blog - {{ $blogTitle }}"
+                            <img src="{{ asset($blogBgImage) }}" alt="{{ $blogTitle ? 'Featured Blog - ' . $blogTitle : 'Polyplex DigiPrint Insights' }}"
                                 class="w-full h-full object-cover object-center pointer-events-none" loading="eager"
                                 fetchpriority="high" />
                         </div>
@@ -99,25 +108,38 @@ Button
                                 <span class="block w-8 sm:w-9 h-[1.5px] bg-[#D6001C] mt-2" aria-hidden="true"></span>
                             </div>
 
-                            {{-- Main Headline --}}
-                            <h2
-                                class="font-heading font-[600] text-[22px] sm:text-[26px] lg:text-[28px] text-[#0E4174] leading-[1.24] tracking-tight">
-                                {{ $blogTitle }}
-                            </h2>
+                            @if ($featuredBlog && $blogTitle && $blogSlug)
+                                {{-- Main Headline --}}
+                                <h2
+                                    class="font-heading font-[600] text-[22px] sm:text-[26px] lg:text-[28px] text-[#0E4174] leading-[1.24] tracking-tight">
+                                    {{ $blogTitle }}
+                                </h2>
 
-                            {{-- Excerpt --}}
-                            <p
-                                class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-600 font-normal leading-relaxed mt-3.5 sm:mt-4 mb-6">
-                                {{ $blogExcerpt }}
-                            </p>
+                                {{-- Excerpt --}}
+                                @if ($blogExcerpt)
+                                    <p
+                                        class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-600 font-normal leading-relaxed mt-3.5 sm:mt-4 mb-6">
+                                        {{ $blogExcerpt }}
+                                    </p>
+                                @endif
 
-                            {{-- CTA Button: "Read More" --}}
-                            <div>
-                                <a href="{{ route('blog.show', $blogSlug) }}" id="btn-read-more-blog"
-                                    class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
-                                    Read More
-                                </a>
-                            </div>
+                                {{-- CTA Button: "Read More" --}}
+                                <div class="mt-6">
+                                    <a href="{{ route('blog.show', $blogSlug) }}" id="btn-read-more-blog"
+                                        class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
+                                        Read More
+                                    </a>
+                                </div>
+                            @else
+                                <h2
+                                    class="font-heading font-[600] text-[22px] sm:text-[26px] lg:text-[28px] text-[#0E4174] leading-[1.24] tracking-tight">
+                                    Insights Coming Soon
+                                </h2>
+                                <p
+                                    class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-600 font-normal leading-relaxed mt-3.5 sm:mt-4">
+                                    No blog articles have been published yet. New insights will appear here once posted.
+                                </p>
+                            @endif
                         </article>
 
                     </div>

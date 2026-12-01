@@ -4,7 +4,7 @@
             'id' => 1,
             'title' => 'Understanding Applications',
             'description' => 'We understand the requirements of different print applications and use this knowledge to develop solutions suited to specific customer needs.',
-            'image' => asset('images/about-sets-us-apart-1.jpg'),
+            'image' => asset('images/about-sets-us-apart-1.png'),
             'alt' => 'Understanding Applications - Print application requirements',
         ],
         [

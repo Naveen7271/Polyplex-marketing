@@ -367,12 +367,13 @@ class SearchController extends Controller
     {
         foreach (BlogData::all() as $post) {
             $tags = is_array($post['tags'] ?? null) ? implode(' ', $post['tags']) : '';
+            $intro = is_array($post['intro'] ?? null) ? implode(' ', $post['intro']) : '';
             $items[] = [
                 'title' => (string) ($post['title'] ?? ''),
                 'subtitle' => Str::limit((string) ($post['excerpt'] ?? ''), 110),
                 'type' => 'Insight',
                 'url' => route('blog.show', (string) ($post['slug'] ?? '')),
-                'keywords' => ($post['title'] ?? '').' '.($post['excerpt'] ?? '').' '.$tags,
+                'keywords' => ($post['title'] ?? '').' '.($post['excerpt'] ?? '').' '.$tags.' '.$intro,
                 'priority' => 20,
             ];
         }

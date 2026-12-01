@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\Blog;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class BlogPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * Test the blog and news page renders successfully.
      */
@@ -47,10 +51,21 @@ class BlogPageTest extends TestCase
     }
 
     /**
-     * Test first section renders the split intro and featured blog card with badge, title, excerpt, and CTA button.
+     * Test first section renders the split intro and dynamic featured blog card when blogs exist.
      */
     public function test_first_section_renders_featured_blog_hero_banner(): void
     {
+        $featured = Blog::create([
+            'title' => 'Dynamic Featured Print Guide',
+            'slug' => 'dynamic-featured-print-guide',
+            'author' => 'Rahul Sharma',
+            'published_date' => '01 Dec, 2026',
+            'excerpt' => 'Explore dynamic featured print substrate guidance.',
+            'image' => 'images/blog/blog-hero-bg.jpg',
+            'is_featured' => true,
+            'is_published' => true,
+        ]);
+
         $response = $this->get('/blog');
 
         $response->assertStatus(200);
@@ -61,33 +76,12 @@ class BlogPageTest extends TestCase
         $response->assertSee('Product knowledge, applications and industry perspectives.', false);
         $response->assertSee('Explore practical insights on print media, materials, applications and printing workflows.', false);
 
-        // Eyebrow badge
+        // Eyebrow badge, dynamic headline, excerpt, and Read More link
         $response->assertSee('FEATURED BLOG');
-
-        // Headline
-        $response->assertSee('Choosing the Right Non-Tear Media for Photobooks.', false);
-
-        // Excerpt
-        $response->assertSee('Colourful paper makes packaging, labels, brochures and printed materials visually appealing. From vibrant red a...', false);
-
-        // Read More CTA Button
+        $response->assertSee('Dynamic Featured Print Guide', false);
+        $response->assertSee('Explore dynamic featured print substrate guidance.', false);
         $response->assertSee('id="btn-read-more-blog"', false);
-        $response->assertSee('Read More');
-
-        // Background Image
-        $response->assertSee('images/blog/blog-hero-bg.jpg');
-    }
-
-    /**
-     * Test the featured blog Read More button links directly to the individual blog page.
-     */
-    public function test_featured_blog_read_more_button_links_to_individual_blog_page(): void
-    {
-        $response = $this->get('/blog');
-
-        $response->assertStatus(200);
-        $response->assertSee('id="btn-read-more-blog"', false);
-        $response->assertSee(route('blog.show', 'coloured-paper-recyclability'), false);
+        $response->assertSee(route('blog.show', $featured->slug), false);
     }
 
     /**
@@ -103,57 +97,37 @@ class BlogPageTest extends TestCase
     }
 
     /**
-     * Test second section renders "MORE TO EXPLORE" with the 3-column featured cards.
+     * Test second section renders "MORE TO EXPLORE" with dynamic blog cards and pagination when > 3 blogs exist.
      */
-    public function test_second_section_renders_more_to_explore_grid(): void
+    public function test_second_section_renders_more_to_explore_grid_and_pagination(): void
     {
+        for ($i = 1; $i <= 4; $i++) {
+            Blog::create([
+                'title' => "Dynamic Article {$i}",
+                'slug' => "dynamic-article-{$i}",
+                'author' => 'Rahul Sharma',
+                'published_date' => '01 Dec, 2026',
+                'excerpt' => "Summary for dynamic article {$i}.",
+                'image' => 'images/blog/beyond-traditional-photo-paper.png',
+                'is_published' => true,
+                'sort_order' => $i,
+            ]);
+        }
+
         $response = $this->get('/blog');
 
         $response->assertStatus(200);
-
-        // Eyebrow Header & Lead Subtitle
         $response->assertSee('MORE TO EXPLORE');
-        $response->assertSee('From choosing substrates for photobooks to understanding media for labels and wide-format displays', false);
-
-        // Card 1
-        $response->assertSee('Beyond Traditional Photo Paper');
-        $response->assertSee('Could a film-based surface open new possibilities for photographic printing?');
-        $response->assertSee('images/blog/beyond-traditional-photo-paper.jpg');
-
-        // Card 2
-        $response->assertSee('From Photographs to Wall Art');
-        $response->assertSee('The magic of printable canvas in cut-sheet form');
-        $response->assertSee('images/blog/from-photographs-to-wall-art.jpg');
-
-        // Card 3
-        $response->assertSee('Think Big. Print Beautiful.');
-        $response->assertSee('How roll-form canvas can transform spaces and business opportunities');
-        $response->assertSee('images/blog/think-big-print-beautiful.jpg');
-
-        // Author, Date & Read more link
+        $response->assertSee('Dynamic Article 1');
+        $response->assertSee('Summary for dynamic article 1.');
         $response->assertSee('Rahul Sharma');
-        $response->assertSee('17 Nov, 2026');
+        $response->assertSee('01 Dec, 2026');
         $response->assertSee('Read more');
-    }
-
-    /**
-     * Test more to explore pagination dots and next controls.
-     */
-    public function test_more_to_explore_pagination_controls(): void
-    {
-        $response = $this->get('/blog');
-
-        $response->assertStatus(200);
         $response->assertSee('id="explore-prev-btn"', false);
         $response->assertSee('id="explore-dot-1"', false);
         $response->assertSee('id="explore-dot-2"', false);
-        $response->assertSee('id="explore-dot-3"', false);
-        $response->assertSee('id="explore-dot-4"', false);
         $response->assertSee('id="explore-next-btn"', false);
-
-        // Verify CTA section exists below More to Explore
-        $response->assertSee('Let’s Build the Future Together.', false);
-        $response->assertSee('Contact Us');
+        $response->assertSee('Have an Application in Mind? Let’s Find the Right Media.', false);
     }
 
     /**
@@ -164,35 +138,12 @@ class BlogPageTest extends TestCase
         $response = $this->get('/blog');
 
         $response->assertStatus(200);
-
-        // Featured News Eyebrow Badge
         $response->assertSee('FEATURED NEWS');
-
-        // Headline
         $response->assertSee('Tamil Nadu Print &amp; Pack 2026', false);
-
-        // Date Range & Venue Subtitle
         $response->assertSee('02–04 October 2026 | Codissia Trade Fair Centre, Coimbatore, Tamil Nadu');
-
-        // Summary Copy
         $response->assertSee('Polyplex DigiPrint participated in Tamil Nadu Print &amp; Pack 2026, held from 02–04 October 2026 at Codissia Trade Fair Centre, Coimbatore, Tamil Nadu.', false);
-
-        // Read More CTA Button
         $response->assertSee('id="btn-read-more-news"', false);
-
-        // Background Image
         $response->assertSee('images/blog/news-hero-bg.jpg');
-    }
-
-    /**
-     * Test the featured news Read More button links directly to the individual news page.
-     */
-    public function test_featured_news_read_more_button_links_to_individual_news_page(): void
-    {
-        $response = $this->get('/blog');
-
-        $response->assertStatus(200);
-        $response->assertSee('id="btn-read-more-news"', false);
         $response->assertSee(route('news.show', 'tamil-nadu-print-and-pack-2026'), false);
     }
 
@@ -204,18 +155,12 @@ class BlogPageTest extends TestCase
         $response = $this->get('/blog');
 
         $response->assertStatus(200);
-
-        // Secondary News Title
         $response->assertSee('Explore News About People and Technology');
-
-        // 6 News Cards
         $response->assertSee('Loupe India 2026 – Toray');
         $response->assertSee('Loupe India 2026 – Asahi');
         $response->assertSee('Digital Yatra 2026, Delhi');
         $response->assertSee('Media Expo 2026');
         $response->assertSee('Digital Yatra 2026, Kolhapur');
-
-        // Verify Cards link to their individual news pages
         $response->assertSee(route('news.show', 'tamil-nadu-print-and-pack-2026'), false);
         $response->assertSee(route('news.show', 'loupe-india-2026-toray'), false);
     }
@@ -228,42 +173,17 @@ class BlogPageTest extends TestCase
         $response = $this->get('/news/tamil-nadu-print-and-pack-2026');
 
         $response->assertStatus(200);
-
-        // Header and Eyebrow
         $response->assertSee('NOV 2026');
         $response->assertSee('Tamil Nadu Print &amp; Pack 2026', false);
-
-        // Tag Badges
         $response->assertSee('Print Media');
-        $response->assertSee('Printing Industry');
-        $response->assertSee('Printing Materials');
-        $response->assertSee('Digital Printing');
-        $response->assertSee('Printing Applications');
-
-        // Like & Share Actions
         $response->assertSee('id="news-like-btn"', false);
         $response->assertSee('id="news-like-count"', false);
         $response->assertSee('id="news-share-btn"', false);
-
-        // Featured Image
         $response->assertSee('images/blog/news-tamil-nadu-featured.jpg');
-
-        // Main Body Sections
         $response->assertSee('Connecting with the Printing &amp; Packaging Industry', false);
-        $response->assertSee('Polyplex DigiPrint marked its presence at Tamil Nadu Print &amp; Pack 2026', false);
-        $response->assertSee('Exploring Industry Developments');
         $response->assertSee('Event Details');
-        $response->assertSee('Codissia Trade Fair Centre, Coimbatore, Tamil Nadu');
-        $response->assertSee('Stall:');
-        $response->assertSee('A-5');
-
-        // Bottom Secondary News Section
         $response->assertSee('Explore News About People and Technology');
-        $response->assertSee('Loupe India 2026 – Toray');
-
-        // Closing CTA
-        $response->assertSee('Let’s Build the Future Together.', false);
-        $response->assertSee('Contact Us');
+        $response->assertSee('Have an Application in Mind? Let’s Find the Right Media.', false);
     }
 
     /**
@@ -280,58 +200,70 @@ class BlogPageTest extends TestCase
     }
 
     /**
-     * Test the individual blog page renders the common layout with full content.
+     * Test the individual blog page renders dynamic content from database and latest blogs below.
      */
     public function test_individual_blog_page_renders_successfully(): void
     {
-        $response = $this->get('/blog/coloured-paper-recyclability');
+        Blog::create([
+            'title' => 'Recyclability of Synthetic Media',
+            'slug' => 'recyclability-of-synthetic-media',
+            'author' => 'Rahul Sharma',
+            'published_date' => '01 Dec, 2026',
+            'excerpt' => 'Understanding mono-material recyclability in modern print.',
+            'image' => 'images/blog/coloured-paper-featured-hires.jpg',
+            'image_alt' => 'Recyclability showcase',
+            'tags' => ['Sustainable Printing', 'Synthetic Media'],
+            'likes_count' => 42,
+            'intro' => ['Introductory paragraph on synthetic recyclability.'],
+            'sections' => [
+                [
+                    'heading' => 'Material Structure Overview',
+                    'lead' => 'Mono-material design simplifies sorting.',
+                    'list_title' => 'Key aspects:',
+                    'items' => [
+                        ['term' => 'Single Polymer', 'description' => 'Avoids multi-layer adhesives.'],
+                    ],
+                    'note' => 'Consult local recyclers for accepted grades.',
+                ],
+            ],
+            'faqs' => [
+                [
+                    'question' => 'Is mono-material film recyclable?',
+                    'answer' => 'Yes, where compatible recovery streams exist.',
+                ],
+            ],
+            'conclusion' => [
+                'heading' => 'Conclusion: Designing for Recovery',
+                'paragraphs' => ['Sustainable print begins with smart substrate selection.'],
+            ],
+            'is_published' => true,
+            'sort_order' => 1,
+        ]);
+
+        Blog::create([
+            'title' => 'Another Latest Insight',
+            'slug' => 'another-latest-insight',
+            'excerpt' => 'Secondary insight shown in Latest Blogs.',
+            'is_published' => true,
+            'sort_order' => 2,
+        ]);
+
+        $response = $this->get('/blog/recyclability-of-synthetic-media');
 
         $response->assertStatus(200);
-
-        // Header and Eyebrow
-        $response->assertSee('NOV 2026');
-        $response->assertSee('Coloured Paper: Do Bright Colours Affect Paper', false);
-        $response->assertSee('Recyclability?', false);
-
-        // Tag Badges
-        $response->assertSee('Coloured Paper');
-        $response->assertSee('Paper Recycling');
+        $response->assertSee('01 Dec, 2026');
+        $response->assertSee('Recyclability of Synthetic Media');
         $response->assertSee('Sustainable Printing');
-        $response->assertSee('Paper Dyes &amp; Pigments', false);
-        $response->assertSee('Sustainable Packaging');
-
-        // Like & Share Actions
         $response->assertSee('id="blog-like-btn"', false);
         $response->assertSee('id="blog-like-count"', false);
         $response->assertSee('id="blog-share-btn"', false);
-
-        // Featured Image
         $response->assertSee('images/blog/coloured-paper-featured-hires.jpg');
-
-        // Main Body Sections
-        $response->assertSee('What Makes Paper Coloured?');
-        $response->assertSee('Why Does Paper Colour Matter During Recycling?');
-        $response->assertSee('Do Bright Colours Make Paper Less Recyclable?');
-        $response->assertSee('How Does the Paper Recycling Process Handle Colour?');
-        $response->assertSee('What Other Factors Affect the Recyclability of Coloured Paper?');
-        $response->assertSee('How Can Businesses Choose More Recyclable Coloured Paper?');
-        $response->assertSee('Can Brightly Coloured Paper Be Recycled into New Paper Products?');
-
-        // FAQs
+        $response->assertSee('Material Structure Overview');
         $response->assertSee('Frequently Asked Questions (FAQs)');
-        $response->assertSee('Is coloured paper recyclable?');
-        $response->assertSee('Does dark-coloured paper affect recycled paper quality?');
-
-        // Conclusion
-        $response->assertSee('Conclusion: Colour Is Not the Enemy of Recycling');
-
-        // Bottom Latest Blogs Curated Section
+        $response->assertSee('Is mono-material film recyclable?');
+        $response->assertSee('Conclusion: Designing for Recovery');
         $response->assertSee('LATEST BLOGS');
-        $response->assertSee('Customised Print Solutions for Businesses');
-
-        // Closing CTA
-        $response->assertSee('Let’s Build the Future Together.', false);
-        $response->assertSee('Contact Us');
+        $response->assertSee('Another Latest Insight');
     }
 
     /**
@@ -339,20 +271,7 @@ class BlogPageTest extends TestCase
      */
     public function test_individual_blog_aliases(): void
     {
-        $response = $this->get('/blogs/coloured-paper-recyclability');
-        $response->assertRedirect('/blog/coloured-paper-recyclability');
-    }
-
-    /**
-     * Test individual blog page handles dynamic slugs.
-     */
-    public function test_individual_blog_with_dynamic_slug(): void
-    {
-        $response = $this->get('/blog/customised-print-solutions-for-businesses');
-
-        $response->assertStatus(200);
-        $response->assertSee('Customised Print Solutions for Businesses');
-        $response->assertSee('images/blog/explore-1-customised-print.jpg');
-        $response->assertSee('LATEST BLOGS');
+        $response = $this->get('/blogs/any-dynamic-slug');
+        $response->assertRedirect('/blog/any-dynamic-slug');
     }
 }

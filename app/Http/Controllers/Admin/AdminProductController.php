@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\ProductApplication;
@@ -24,8 +25,9 @@ class AdminProductController
         $activeProducts = Product::where('is_active', true)->count();
         $totalApplications = ProductApplication::count();
         $totalBrands = Brand::count();
+        $totalBlogs = Blog::count();
 
-        return view('admin.dashboard', compact('totalProducts', 'activeProducts', 'totalApplications', 'totalBrands'));
+        return view('admin.dashboard', compact('totalProducts', 'activeProducts', 'totalApplications', 'totalBrands', 'totalBlogs'));
     }
 
     /**

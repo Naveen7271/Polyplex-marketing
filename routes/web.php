@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminBrandCompatibilityController;
 use App\Http\Controllers\Admin\AdminBrandController;
 use App\Http\Controllers\Admin\AdminBrandFeatureController;
@@ -40,6 +41,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Brands CRUD
         Route::resource('brands', AdminBrandController::class)->except(['show']);
+
+        // Blogs CRUD
+        Route::resource('blogs', AdminBlogController::class)->except(['show']);
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);
@@ -195,8 +199,12 @@ Route::get('/news/{slug}', function (string $slug) {
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogData::find($slug);
 
+    if (! $post) {
+        abort(404);
+    }
+
     return view('blog.show', [
-        'slug' => $slug,
+        'slug' => $post['slug'] ?? $slug,
         'post' => $post,
     ]);
 })->name('blog.show');

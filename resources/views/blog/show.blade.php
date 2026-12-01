@@ -1,5 +1,6 @@
 @php
-    $post = $post ?? \App\Support\BlogData::find($slug ?? 'coloured-paper-recyclability');
+    $post = $post ?? \App\Support\BlogData::find($slug ?? '');
+    abort_if(! $post, 404);
 @endphp
 
 <x-layouts.app :title="$post['title'] . ' | Polyplex DigiPrint'">
@@ -63,15 +64,17 @@
             </div>
 
             {{-- 4. Featured Hero Image --}}
-            <div class="w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-md border border-slate-200/80 mb-10 sm:mb-12 bg-slate-100">
-                <img 
-                    src="{{ asset($post['image']) }}" 
-                    alt="{{ $post['image_alt'] }}" 
-                    class="w-full h-auto object-cover max-h-[500px]"
-                    loading="eager"
-                    fetchpriority="high"
-                />
-            </div>
+            @if (!empty($post['image']))
+                <div class="w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-md border border-slate-200/80 mb-10 sm:mb-12 bg-slate-100">
+                    <img 
+                        src="{{ asset($post['image']) }}" 
+                        alt="{{ $post['image_alt'] }}" 
+                        class="w-full h-auto object-cover max-h-[500px]"
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            @endif
 
             {{-- 5. Intro Lead Paragraphs --}}
             @if (!empty($post['intro']))
@@ -87,36 +90,44 @@
                 <div class="space-y-10 sm:space-y-12">
                     @foreach ($post['sections'] as $sec)
                         <section class="border-t border-slate-100 pt-8 sm:pt-10">
-                            {{-- Section Heading --}}
+                        {{-- Section Heading --}}
+                        @if (!empty($sec['heading']))
                             <h2 class="font-heading font-[700] text-[20px] sm:text-2xl text-[#0E4174] tracking-tight leading-snug mb-4">
                                 {{ $sec['heading'] }}
                             </h2>
+                        @endif
 
-                            {{-- Section Lead --}}
-                            @if (!empty($sec['lead']))
-                                <p class="font-sans text-[15px] sm:text-[16px] text-slate-800 leading-relaxed mb-4">
-                                    {{ $sec['lead'] }}
-                                </p>
-                            @endif
+                        {{-- Section Lead --}}
+                        @if (!empty($sec['lead']))
+                            @foreach (preg_split('/\r?\n\r?\n/', trim((string) $sec['lead'])) ?: [] as $leadPara)
+                                @if (trim($leadPara) !== '')
+                                    <p class="font-sans text-[15px] sm:text-[16px] text-slate-800 leading-relaxed mb-4">
+                                        {{ trim($leadPara) }}
+                                    </p>
+                                @endif
+                            @endforeach
+                        @endif
 
-                            {{-- Optional List Sub-Title --}}
-                            @if (!empty($sec['list_title']))
-                                <p class="font-sans text-[15px] sm:text-[16px] text-slate-800 font-medium leading-relaxed mb-3">
-                                    {{ $sec['list_title'] }}
-                                </p>
-                            @endif
+                        {{-- Optional List Sub-Title --}}
+                        @if (!empty($sec['list_title']))
+                            <p class="font-sans text-[15px] sm:text-[16px] text-slate-800 font-medium leading-relaxed mb-3">
+                                {{ $sec['list_title'] }}
+                            </p>
+                        @endif
 
-                            {{-- Bulleted Items --}}
-                            @if (!empty($sec['items']))
-                                <ul class="space-y-3.5 pl-5 list-disc text-slate-800 font-sans text-[15px] sm:text-[16px] leading-relaxed mb-5 marker:text-slate-400">
-                                    @foreach ($sec['items'] as $item)
-                                        <li>
+                        {{-- Bulleted Items --}}
+                        @if (!empty($sec['items']))
+                            <ul class="space-y-3.5 pl-5 list-disc text-slate-800 font-sans text-[15px] sm:text-[16px] leading-relaxed mb-5 marker:text-slate-400">
+                                @foreach ($sec['items'] as $item)
+                                    <li>
+                                        @if (!empty($item['term']))
                                             <strong class="font-semibold text-slate-900">{{ $item['term'] }}:</strong>
-                                            <span>{{ $item['description'] }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
+                                        @endif
+                                        <span>{{ $item['description'] ?? '' }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
 
                             {{-- Section Concluding Note --}}
                             @if (!empty($sec['note']))
@@ -153,17 +164,19 @@
             @endif
 
             {{-- 8. Conclusion Section --}}
-            @if (!empty($post['conclusion']))
+            @if (!empty($post['conclusion']) && (!empty($post['conclusion']['heading']) || !empty($post['conclusion']['paragraphs'])))
                 <section class="border-t border-slate-200 mt-12 sm:mt-14 pt-10 sm:pt-12" aria-labelledby="conclusion-section-title">
                     <h2 id="conclusion-section-title" class="font-heading font-[700] text-[22px] sm:text-2xl text-[#0E4174] tracking-tight leading-snug mb-5">
-                        {{ $post['conclusion']['heading'] }}
+                        {{ $post['conclusion']['heading'] ?? 'Conclusion' }}
                     </h2>
 
-                    <div class="space-y-4 font-sans text-[15px] sm:text-[16px] text-slate-800 leading-[1.75]">
-                        @foreach ($post['conclusion']['paragraphs'] as $para)
-                            <p>{{ $para }}</p>
-                        @endforeach
-                    </div>
+                    @if (!empty($post['conclusion']['paragraphs']))
+                        <div class="space-y-4 font-sans text-[15px] sm:text-[16px] text-slate-800 leading-[1.75]">
+                            @foreach ($post['conclusion']['paragraphs'] as $para)
+                                <p>{{ $para }}</p>
+                            @endforeach
+                        </div>
+                    @endif
                 </section>
             @endif
 
@@ -171,7 +184,7 @@
     </article>
 
     {{-- 9. Latest Blogs Curated Section (Image 5: LATEST BLOGS 2x2 Grid with Pagination) --}}
-    <x-blog-explore-section title="LATEST BLOGS" />
+    <x-blog-explore-section title="LATEST BLOGS" :exclude-slug="$post['slug'] ?? null" />
 
     {{-- 10. Call to Action Banner --}}
     <x-cta-section />
