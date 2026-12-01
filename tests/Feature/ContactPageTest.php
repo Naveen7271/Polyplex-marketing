@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ContactPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * Test that the contact page is accessible and returns HTTP 200.
      */
@@ -113,6 +116,23 @@ class ContactPageTest extends TestCase
 
         $response->assertSessionHas('success');
         $response->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('contact_enquiries', [
+            'name' => 'John Doe',
+            'company' => 'Acme Print Ltd',
+            'email' => 'john@example.com',
+            'phone' => '+91 98765 43210',
+            'city' => 'Mumbai',
+            'state' => 'Maharashtra',
+            'country' => 'India',
+            'nature_of_enquiry' => 'Sample Request',
+            'product_category' => 'Non-Tear Media',
+            'printing_technology' => 'Dry Toner Laser',
+            'application_requirement' => 'Photobooks',
+            'message' => 'Looking for NovaLife synthetic paper samples.',
+            'privacy_agreed' => 1,
+            'is_read' => 0,
+        ]);
     }
 
     /**

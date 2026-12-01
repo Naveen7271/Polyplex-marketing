@@ -69,6 +69,31 @@
                 Blogs
             </a>
 
+            @php
+                $unreadEnquiriesBadge = 0;
+                try {
+                    if (\Illuminate\Support\Facades\Schema::hasTable('contact_enquiries')) {
+                        $unreadEnquiriesBadge = \App\Models\ContactEnquiry::where('is_read', false)->count();
+                    }
+                } catch (\Throwable) {
+                    $unreadEnquiriesBadge = 0;
+                }
+            @endphp
+            <a href="{{ route('admin.enquiries.index') }}"
+               class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.enquiries.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Enquiries
+                </span>
+                @if($unreadEnquiriesBadge > 0)
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400 text-slate-900">
+                        {{ $unreadEnquiriesBadge }}
+                    </span>
+                @endif
+            </a>
+
             <div class="pt-4 mt-4 border-t border-blue-800">
                 <a href="{{ url('/') }}" target="_blank"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors">

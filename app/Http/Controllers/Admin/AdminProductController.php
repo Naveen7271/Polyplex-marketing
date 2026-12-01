@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Blog;
 use App\Models\Brand;
+use App\Models\ContactEnquiry;
 use App\Models\Product;
 use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
@@ -26,8 +27,18 @@ class AdminProductController
         $totalApplications = ProductApplication::count();
         $totalBrands = Brand::count();
         $totalBlogs = Blog::count();
+        $totalEnquiries = ContactEnquiry::count();
+        $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
 
-        return view('admin.dashboard', compact('totalProducts', 'activeProducts', 'totalApplications', 'totalBrands', 'totalBlogs'));
+        return view('admin.dashboard', compact(
+            'totalProducts',
+            'activeProducts',
+            'totalApplications',
+            'totalBrands',
+            'totalBlogs',
+            'totalEnquiries',
+            'unreadEnquiries'
+        ));
     }
 
     /**

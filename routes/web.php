@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminBrandController;
 use App\Http\Controllers\Admin\AdminBrandFeatureController;
 use App\Http\Controllers\Admin\AdminBrandProductCategoryController;
 use App\Http\Controllers\Admin\AdminBrandProductController;
+use App\Http\Controllers\Admin\AdminContactEnquiryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminProductTechnologyController;
 use App\Http\Controllers\SearchController;
 use App\Models\Brand;
+use App\Models\ContactEnquiry;
 use App\Models\Product;
 use App\Support\BlogData;
 use App\Support\NewsData;
@@ -44,6 +46,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Blogs CRUD
         Route::resource('blogs', AdminBlogController::class)->except(['show']);
+
+        // Contact Enquiries
+        Route::prefix('enquiries')->name('enquiries.')->group(function () {
+            Route::get('/', [AdminContactEnquiryController::class, 'index'])->name('index');
+            Route::get('{enquiry}', [AdminContactEnquiryController::class, 'show'])->name('show');
+            Route::patch('{enquiry}/toggle-read', [AdminContactEnquiryController::class, 'toggleRead'])->name('toggle-read');
+            Route::delete('{enquiry}', [AdminContactEnquiryController::class, 'destroy'])->name('destroy');
+        });
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);
@@ -214,7 +224,7 @@ Route::get('/blogs/{slug}', function (string $slug) {
 });
 
 Route::post('/contact', function (Request $request) {
-    $request->validate([
+    $validated = $request->validate([
         'name' => 'required|string|max:255',
         'company' => 'nullable|string|max:255',
         'email' => 'required|email|max:255',
@@ -228,6 +238,22 @@ Route::post('/contact', function (Request $request) {
         'application_requirement' => 'required|string|max:500',
         'message' => 'nullable|string|max:5000',
         'privacy_agreed' => 'accepted',
+    ]);
+
+    ContactEnquiry::create([
+        'name' => $validated['name'],
+        'company' => $validated['company'] ?? null,
+        'email' => $validated['email'],
+        'phone' => $validated['phone'],
+        'city' => $validated['city'],
+        'state' => $validated['state'],
+        'country' => $validated['country'],
+        'nature_of_enquiry' => $validated['nature_of_enquiry'],
+        'product_category' => $validated['product_category'] ?? null,
+        'printing_technology' => $validated['printing_technology'] ?? null,
+        'application_requirement' => $validated['application_requirement'],
+        'message' => $validated['message'] ?? null,
+        'privacy_agreed' => true,
     ]);
 
     return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
