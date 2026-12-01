@@ -87,8 +87,16 @@
 @endphp
 
 {{-- News & Technology Section --}}
-<section id="news" class="relative w-full py-12 sm:py-16 lg:py-[60px] bg-[#F3F3F3] select-none">
+<section id="news" class="relative w-full py-12 sm:py-16 lg:py-[60px] bg-[#F3F3F3] select-none" aria-labelledby="news-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {{-- Section Heading --}}
+        <div class="text-center max-w-4xl mx-auto mb-8 sm:mb-10 lg:mb-12">
+            <h2 id="news-heading"
+                class="font-heading font-[700] text-[32px] sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight leading-tight">
+                Insights and News
+            </h2>
+        </div>
 
         {{-- Paginated 3x1 Grids of News Cards (3 per page) --}}
         @foreach ($newsPages as $pageIndex => $pageItems)
