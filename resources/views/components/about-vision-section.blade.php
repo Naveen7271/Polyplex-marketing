@@ -31,7 +31,7 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
                     {{-- Main Statement + Chevron Row --}}
                     <div class="mt-[35px] pl-9 sm:pl-12 md:pl-14 flex items-start justify-between gap-6 sm:gap-10">
                         <p
-                            class="font-heading font-[600] text-[#000000] text-[20px] sm:text-[20px] md:text-[19px] lg:text-[20px] leading-snug sm:leading-relaxed max-w-3xl ">
+                            class="font-heading font-[600] text-[#000000] text-[20px] sm:text-[20px] md:text-[19px] lg:text-[20px] leading-snug sm:leading-relaxed max-w-3xl group-hover:text-[#003570] transition-colors">
                             To be a preferred partner for innovative and application-focused print media solutions.
                         </p>
 
@@ -194,8 +194,9 @@ underlines, statements, and smooth expandable accordion drawers (one at a time).
 
                     {{-- Main Statement + Chevron Row --}}
                     <div class="mt-[35px] pl-9 sm:pl-12 md:pl-14 flex items-start justify-between gap-6 sm:gap-10">
+
                         <p
-                            class="font-heading font-semibold text-slate-900 text-base sm:text-[20px] md:text-[19px] lg:text-[20px] leading-snug sm:leading-relaxed max-w-3xl group-hover:text-[#003570] transition-colors">
+                            class="font-sans font-semibold text-slate-900 text-[20px] sm:text-[20px] leading-relaxed max-w-3xl">
                             Our values are integral to how we build trust, embrace responsibility and create lasting
                             value for our customers and stakeholders.
                         </p>

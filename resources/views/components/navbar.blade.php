@@ -418,7 +418,7 @@
             <a href="{{ route('blog') }}"
                 class="block px-3 py-2 rounded-md {{ request()->routeIs('blog*') || request()->routeIs('news*') || request()->is('blog*') || request()->is('news*') ? 'text-[#0E4174] font-medium bg-slate-50' : 'text-slate-800 hover:bg-slate-50 hover:text-blue-600' }}"
                 {!! request()->routeIs('blog*') || request()->routeIs('news*') || request()->is('blog*') || request()->is('news*') ? 'aria-current="page"' : '' !!}>
-                Blog &amp; News
+                Insights &amp; News
             </a>
             <a href="{{ route('careers') }}"
                 class="block px-3 py-2 rounded-md {{ request()->routeIs('careers*') || request()->is('careers*') ? 'text-[#0E4174] font-medium bg-slate-50' : 'text-slate-800 hover:bg-slate-50 hover:text-blue-600' }}"

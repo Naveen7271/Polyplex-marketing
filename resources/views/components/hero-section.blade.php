@@ -34,8 +34,9 @@
                 {{-- Left: Overlapping Circle Badge --}}
                 <div
                     class="lg:col-span-5 flex justify-center lg:justify-start -mt-32 sm:-mt-40 lg:-mt-[212px] relative z-20">
-                    <div
-                        class="relative w-[363px] h-[363px] md:w-[424px] md:h-[424px] max-w-full shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-8 sm:p-10 md:p-12 text-center border border-slate-100">
+                    <div class="relative w-full max-w-[363px] aspect-square md:w-[424px] md:max-w-none md:h-[424px]
+                        shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-8 sm:p-10 md:p-12
+                        text-center border border-slate-100">
 
                         {{-- Red Side Borders / Arcs --}}
                         <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 424 424"
@@ -51,7 +52,7 @@
 
                         {{-- Circle Narrative Content --}}
                         <p
-                            class="relative z-10 font-sans text-[15px] sm:text-[14px] md:text-[17.5px] leading-relaxed sm:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[285px]">
+                            class="relative z-10 font-sans text-[18px] sm:text-[18px] md:text-[18px] lg:text-[20px] leading-relaxed sm:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[285px]">
                             Materials expertise meets print application know-how.
                         </p>
                     </div>

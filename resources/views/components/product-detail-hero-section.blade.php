@@ -46,7 +46,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
         {{-- Centered Product Title --}}
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <h1
-                class="font-heading font-[600] text-[55px] sm:text-4xl md:text-5xl lg:text-[55px] text-white tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                class="font-heading font-[600] text-[32px] sm:text-[32px] md:text-5xl lg:text-[55px] text-white tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 {{ $productTitle }}
             </h1>
         </div>
@@ -187,7 +187,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                     {{-- Download Brochure Button (only visible when a brochure is added) --}}
                     @php
                         $trimmedBrochureUrl = trim((string) ($brochureUrl ?? ''));
-                        $hasBrochure = $trimmedBrochureUrl !== '' && ! str_starts_with($trimmedBrochureUrl, '#');
+                        $hasBrochure = $trimmedBrochureUrl !== '' && !str_starts_with($trimmedBrochureUrl, '#');
                         $resolvedBrochureUrl = $hasBrochure
                             ? ((str_starts_with($trimmedBrochureUrl, 'http://') || str_starts_with($trimmedBrochureUrl, 'https://'))
                                 ? $trimmedBrochureUrl
@@ -196,8 +196,7 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                     @endphp
                     @if ($hasBrochure)
                         <div class="pt-2 sm:pt-3">
-                            <a href="{{ $resolvedBrochureUrl }}"
-                                target="_blank" rel="noopener"
+                            <a href="{{ $resolvedBrochureUrl }}" target="_blank" rel="noopener"
                                 class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 bg-[#0A325E] hover:bg-[#072445] text-white text-sm font-semibold rounded-sm transition-all duration-200 shadow-sm hover:shadow-md group focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
                                 <span>{{ $brochureText }}</span>
                                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"

@@ -77,7 +77,7 @@ Usage:
 
                             {{-- Collapsed Row Header --}}
                             <div data-catalog-collapsed
-                                class="py-5 sm:py-6 px-3 sm:px-6 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer"
+                                class="border border-transparent rounded-[4px] py-5 sm:py-6 px-5 sm:px-8 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer"
                                 role="button"
                                 tabindex="0"
                                 aria-expanded="false"
@@ -119,7 +119,7 @@ Usage:
                             {{-- Expanded Spec Card --}}
                             <div id="catalog-expanded-{{ $itemId }}"
                                 data-catalog-expanded
-                                class="hidden my-2 border border-slate-200 rounded-[4px] shadow-sm overflow-hidden bg-white">
+                                class="hidden border border-slate-200 rounded-[4px] shadow-sm overflow-hidden bg-white">
 
                                 {{-- Expanded Navy Header --}}
                                 <div data-catalog-collapse-trigger
@@ -135,13 +135,13 @@ Usage:
                                         @if (!empty($item['order_code']) || !empty($tags))
                                             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
                                                 @if (!empty($item['order_code']))
-                                                    <span class="inline-flex items-center px-3 py-1 rounded-[4px] bg-white text-[12px] sm:text-[12.5px] font-medium text-[#1E1E1E]">
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-[4px] border border-transparent bg-white text-[12px] sm:text-[12.5px] font-medium text-[#1E1E1E]">
                                                         Order code: {{ $item['order_code'] }}
                                                     </span>
                                                 @endif
 
                                                 @foreach ($tags as $tag)
-                                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-white text-[12px] sm:text-[12.5px] font-medium text-[#1E1E1E]">
+                                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] border border-transparent bg-white text-[12px] sm:text-[12.5px] font-medium text-[#1E1E1E]">
                                                         <svg class="w-3.5 h-3.5 text-slate-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25c-2.9 3.6-5.75 7.05-5.75 10.25a5.75 5.75 0 0 0 11.5 0c0-3.2-2.85-6.65-5.75-10.25Z" />
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.25a2.5 2.5 0 0 0 2.5 2.5" />
