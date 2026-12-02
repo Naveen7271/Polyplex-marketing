@@ -136,7 +136,7 @@
 
             {{-- Prev Arrow Button --}}
             <button id="apps-prev-btn" type="button"
-                class="absolute left-2 sm:left-4 lg:left-5 top-[125px] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0b2b4e] rounded-full shadow-lg flex items-center justify-center transition-all z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none cursor-pointer border border-slate-100"
+                class="absolute left-2 sm:left-4 lg:left-5 top-[310px] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0b2b4e] rounded-full shadow-lg flex items-center justify-center transition-all z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none cursor-pointer border border-slate-100"
                 aria-label="Previous Applications" disabled>
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
