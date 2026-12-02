@@ -73,6 +73,8 @@ class ProductApplicationCategory extends Model
                     ['title' => 'Photo Books', 'image' => 'images/products/applications/Photobooks.png'],
                     ['title' => 'Memory Books', 'image' => 'images/products/applications/MemoryBooks.jpg'],
                     ['title' => 'Wedding Albums', 'image' => 'images/products/applications/WeddingAlbums.jpg'],
+                    ['title' => 'Wedding Albums', 'image' => 'images/products/applications/WeddingAlbums.jpg'],
+
                 ],
             ],
             'medical-diagnostic-imaging' => [

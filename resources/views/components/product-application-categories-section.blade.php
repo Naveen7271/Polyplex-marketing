@@ -160,6 +160,10 @@ or passed via the :categories prop.
                 $items = $category['items'] ?? [];
                 $pages = count($items) > 3 ? array_chunk($items, 3) : [$items];
                 $dotCount = $hasCarousel ? max(3, count($pages)) : 0;
+                $hasMoreThanThreeItems = count($items) > 3;
+                $hasCarousel = $hasMoreThanThreeItems && (bool) ($category['hasCarousel'] ?? true);
+                $pages = $hasCarousel ? array_chunk($items, 3) : [$items];
+                $dotCount = $hasCarousel ? count($pages) : 0;
             @endphp
 
             <div class="app-category-carousel" data-category-id="{{ $category['id'] }}" data-has-carousel="{{ $hasCarousel ? 'true' : 'false' }}">

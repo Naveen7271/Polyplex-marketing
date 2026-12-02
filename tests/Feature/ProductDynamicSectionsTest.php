@@ -558,4 +558,56 @@ class ProductDynamicSectionsTest extends TestCase
             'id' => $customTech->id,
         ]);
     }
+
+    public function test_application_category_carousel_controls_render_only_when_more_than_three_items_exist(): void
+    {
+        $threeItemView = $this->blade(
+            '<x-product-application-categories-section :categories="$categories" />',
+            [
+                'categories' => [
+                    [
+                        'id' => 'three-items',
+                        'title' => 'Three Items Category',
+                        'hasCarousel' => true,
+                        'items' => [
+                            ['slug' => 'item-1', 'title' => 'Item 1'],
+                            ['slug' => 'item-2', 'title' => 'Item 2'],
+                            ['slug' => 'item-3', 'title' => 'Item 3'],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $threeItemView->assertSee('data-has-carousel="false"', false);
+        $threeItemView->assertDontSee('app-cat-prev', false);
+        $threeItemView->assertDontSee('app-cat-next', false);
+        $threeItemView->assertDontSee('app-cat-dot', false);
+
+        $fourItemView = $this->blade(
+            '<x-product-application-categories-section :categories="$categories" />',
+            [
+                'categories' => [
+                    [
+                        'id' => 'four-items',
+                        'title' => 'Four Items Category',
+                        'hasCarousel' => true,
+                        'items' => [
+                            ['slug' => 'item-1', 'title' => 'Item 1'],
+                            ['slug' => 'item-2', 'title' => 'Item 2'],
+                            ['slug' => 'item-3', 'title' => 'Item 3'],
+                            ['slug' => 'item-4', 'title' => 'Item 4'],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $fourItemView->assertSee('data-has-carousel="true"', false);
+        $fourItemView->assertSee('app-cat-prev', false);
+        $fourItemView->assertSee('app-cat-next', false);
+        $fourItemView->assertSee('data-index="0"', false);
+        $fourItemView->assertSee('data-index="1"', false);
+        $fourItemView->assertDontSee('data-index="2"', false);
+    }
 }
