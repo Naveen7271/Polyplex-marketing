@@ -10,6 +10,7 @@ use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
 use App\Models\ProductTechnology;
 use App\Models\SiteSetting;
+use App\Models\SupportPage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +31,7 @@ class AdminProductController
         $totalBlogs = Blog::count();
         $totalEnquiries = ContactEnquiry::count();
         $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
+        $totalSupportPages = SupportPage::count();
         $announcement = SiteSetting::announcement();
 
         return view('admin.dashboard', compact(
@@ -40,6 +42,7 @@ class AdminProductController
             'totalBlogs',
             'totalEnquiries',
             'unreadEnquiries',
+            'totalSupportPages',
             'announcement'
         ));
     }

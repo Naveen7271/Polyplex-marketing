@@ -17,11 +17,13 @@ use App\Http\Controllers\Admin\AdminProductBenefitController;
 use App\Http\Controllers\Admin\AdminProductBrandController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminProductTechnologyController;
+use App\Http\Controllers\Admin\AdminSupportPageController;
 use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\SearchController;
 use App\Models\Brand;
 use App\Models\ContactEnquiry;
 use App\Models\Product;
+use App\Models\SupportPage;
 use App\Support\BlogData;
 use App\Support\NewsData;
 use Illuminate\Http\Request;
@@ -69,6 +71,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Testimonials CRUD & Section Headings
         Route::put('testimonials/headers', [AdminTestimonialController::class, 'updateHeaders'])->name('testimonials.headers.update');
         Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
+
+        // Business Support Pages CRUD
+        Route::resource('support-pages', AdminSupportPageController::class)->except(['show']);
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);
@@ -285,6 +290,25 @@ Route::get('/privacy-transparency', function () {
 Route::get('/privacy-and-terms-of-use', function () {
     return redirect()->route('privacy-transparency');
 });
+
+Route::get('/support/{slug}', function (string $slug) {
+    $supportPage = null;
+
+    try {
+        if (Schema::hasTable('support_pages')) {
+            $supportPage = SupportPage::query()
+                ->where('slug', $slug)
+                ->where('is_published', true)
+                ->first();
+        }
+    } catch (Throwable) {
+        $supportPage = null;
+    }
+
+    abort_if(! $supportPage, 404);
+
+    return view('support-pages.show', compact('supportPage'));
+})->where('slug', '[A-Za-z0-9\-_]+')->name('support-pages.show');
 
 Route::get('/products/{slug}', function (string $slug) {
     $brandSlugs = [

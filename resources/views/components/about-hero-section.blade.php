@@ -14,13 +14,17 @@ or pass custom paths via props:
     'headline' => 'Two Legacies. One Purpose: Better Possibilities in Print.',
 ])
 
+@php
+    $formattedHeadline = str_replace('Two Legacies. ', 'Two Legacies.<br class="md:hidden"> ', e($headline));
+@endphp
+
 {{-- About Us Hero Section with Smooth Split-Image Hover Expand Effect --}}
 <section id="about-hero-section"
-    class="about-hero-container relative w-full h-[580px] sm:h-[520px] md:h-[499px] lg:h-[499px] bg-slate-950 overflow-hidden select-none flex flex-col md:flex-row"
+    class="about-hero-container relative w-full h-[320px] sm:h-[400px] md:h-[499px] lg:h-[499px] bg-slate-950 overflow-hidden select-none flex flex-row"
     aria-label="About Polyplex DigiPrint">
-    {{-- Top Panel on Mobile / Left Panel on Desktop (Manufacturing Legacy) --}}
+    {{-- Left Panel (Manufacturing Legacy) --}}
     <div id="about-hero-panel-left"
-        class="about-hero-panel about-hero-panel-left group relative h-1/2 md:h-full w-full md:w-1/2 flex-1 overflow-hidden md:cursor-pointer"
+        class="about-hero-panel about-hero-panel-left group relative h-full w-1/2 flex-1 overflow-hidden md:cursor-pointer"
         tabindex="0" role="region" aria-label="Manufacturing and Production Legacy">
         {{-- Background Image 1 (User can update $imageLeft or replace public/images/about-hero-1.png) --}}
         <img src="{{ asset($imageLeft) }}" alt="{{ $altLeft }}"
@@ -28,17 +32,17 @@ or pass custom paths via props:
             loading="eager" />
 
         {{-- Tint Overlay --}}
-        <div class="absolute inset-0 bg-[#010B15B0]"></div>
+        <div class="absolute inset-0 bg-[#010B15]/55 md:bg-[#010B15B0]"></div>
     </div>
 
-    {{-- Center Dividing Seam (Horizontal on mobile, vertical on desktop) --}}
+    {{-- Center Vertical Dividing Seam --}}
     <div id="about-hero-divider"
-        class="about-hero-divider absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] w-full bg-white/20 md:top-0 md:bottom-0 md:left-1/2 md:right-auto md:-translate-x-1/2 md:translate-y-0 md:w-[1.5px] md:h-full z-15 pointer-events-none transition-opacity duration-500 shadow-[0_0_8px_rgba(255,255,255,0.2)]"
+        class="about-hero-divider absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] md:w-[1.5px] h-full bg-white/10 md:bg-white/20 z-15 pointer-events-none transition-opacity duration-500 shadow-[0_0_8px_rgba(255,255,255,0.2)]"
         aria-hidden="true"></div>
 
-    {{-- Bottom Panel on Mobile / Right Panel on Desktop (Corporate and Global Reach) --}}
+    {{-- Right Panel (Corporate and Global Reach) --}}
     <div id="about-hero-panel-right"
-        class="about-hero-panel about-hero-panel-right group relative h-1/2 md:h-full w-full md:w-1/2 flex-1 overflow-hidden md:cursor-pointer"
+        class="about-hero-panel about-hero-panel-right group relative h-full w-1/2 flex-1 overflow-hidden md:cursor-pointer"
         tabindex="0" role="region" aria-label="Corporate and Global Reach">
         {{-- Background Image 2 (User can update $imageRight or replace public/images/about-hero-2.png) --}}
         <img src="{{ asset($imageRight) }}" alt="{{ $altRight }}"
@@ -46,16 +50,16 @@ or pass custom paths via props:
             loading="eager" />
 
         {{-- Tint Overlay --}}
-        <div class="absolute inset-0 bg-[#010B15B0]"></div>
+        <div class="absolute inset-0 bg-[#010B15]/55 md:bg-[#010B15B0]"></div>
     </div>
 
     {{-- Floating Text Content Overlay (pointer-events-none ensures hover passes through to background images) --}}
     <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
         <div class="w-full max-w-full px-6 py-8 sm:px-8 md:px-[108px] md:py-[174px]">
-            <div class="max-w-full text-center">
+            <div class="w-fit max-w-[300px] sm:max-w-[440px] md:w-full md:max-w-[1255px] mx-auto text-left md:text-center">
                 <h1
-                    class="font-heading max-w-[1255px] mx-auto sm:max-w-none md:max-w-[1255px] font-[600] text-[26px] min-[360px]:text-[28px] min-[400px]:text-[32px] sm:text-3xl md:text-[36px] lg:text-[40px] xl:text-[40px] text-[#F3F3F3] text-center tracking-tight leading-[1.28] sm:leading-[1.28] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
-                    {{ $headline }}
+                    class="font-heading font-[700] md:font-[600] text-[26px] min-[390px]:text-[28px] sm:text-3xl md:text-[36px] lg:text-[40px] xl:text-[40px] text-[#F3F3F3] tracking-tight leading-[1.24] sm:leading-[1.28] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+                    {!! $formattedHeadline !!}
                 </h1>
             </div>
         </div>
