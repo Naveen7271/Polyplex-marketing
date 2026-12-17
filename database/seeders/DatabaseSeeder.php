@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             ProductDynamicSectionsSeeder::class,
             BrandSeeder::class,
             BlogSeeder::class,
+            TestimonialSeeder::class,
         ]);
     }
 }

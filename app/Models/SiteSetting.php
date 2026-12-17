@@ -34,6 +34,16 @@ class SiteSetting extends Model
 
     public const CONTACT_MAPS_URL_KEY = 'contact_maps_url';
 
+    public const TESTIMONIALS_HOME_EYEBROW_KEY = 'testimonials_home_eyebrow';
+
+    public const TESTIMONIALS_HOME_HEADING_KEY = 'testimonials_home_heading';
+
+    public const TESTIMONIALS_PAGE_EYEBROW_KEY = 'testimonials_page_eyebrow';
+
+    public const TESTIMONIALS_PAGE_HEADING_KEY = 'testimonials_page_heading';
+
+    public const TESTIMONIALS_MANAGED_KEY = 'testimonials_managed';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -241,5 +251,55 @@ class SiteSetting extends Model
             static fn (string $line): string => trim($line),
             $lines
         ), static fn (string $line): bool => $line !== ''));
+    }
+
+    /**
+     * Get the testimonials section and page headings with defaults.
+     *
+     * @return array{
+     *     home_eyebrow: string,
+     *     home_heading: string,
+     *     page_eyebrow: string,
+     *     page_heading: string,
+     * }
+     */
+    public static function testimonialsMeta(): array
+    {
+        $defaults = [
+            'home_eyebrow' => 'TESTIMONIALS',
+            'home_heading' => 'Real Applications. Customer Experiences.',
+            'page_eyebrow' => 'TESTIMONIALS',
+            'page_heading' => 'Trusted by Customers. Proven in Applications.',
+        ];
+
+        try {
+            if (! Schema::hasTable('site_settings')) {
+                return $defaults;
+            }
+
+            $keys = [
+                self::TESTIMONIALS_HOME_EYEBROW_KEY,
+                self::TESTIMONIALS_HOME_HEADING_KEY,
+                self::TESTIMONIALS_PAGE_EYEBROW_KEY,
+                self::TESTIMONIALS_PAGE_HEADING_KEY,
+            ];
+
+            $settings = static::query()->whereIn('key', $keys)->pluck('value', 'key');
+
+            $resolveString = static function (?string $stored, string $fallback): string {
+                $trimmed = trim((string) ($stored ?? ''));
+
+                return $trimmed !== '' ? $trimmed : $fallback;
+            };
+
+            return [
+                'home_eyebrow' => $resolveString($settings->get(self::TESTIMONIALS_HOME_EYEBROW_KEY), $defaults['home_eyebrow']),
+                'home_heading' => $resolveString($settings->get(self::TESTIMONIALS_HOME_HEADING_KEY), $defaults['home_heading']),
+                'page_eyebrow' => $resolveString($settings->get(self::TESTIMONIALS_PAGE_EYEBROW_KEY), $defaults['page_eyebrow']),
+                'page_heading' => $resolveString($settings->get(self::TESTIMONIALS_PAGE_HEADING_KEY), $defaults['page_heading']),
+            ];
+        } catch (Throwable) {
+            return $defaults;
+        }
     }
 }

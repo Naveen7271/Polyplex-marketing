@@ -143,11 +143,11 @@
                         aria-expanded="true"
                     >
                         {{-- Icon Container --}}
-                        <div class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div class="shrink-0 w-[65px] h-[65px] rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
                             <img
                                 src="{{ asset($cap['icon_image']) }}"
                                 alt="{{ $cap['title'] }} icon"
-                                class="w-9 h-9 sm:w-11 sm:h-11 object-contain"
+                                class="w-[65px] h-[65px] object-contain"
                                 loading="lazy"
                             />
                         </div>
@@ -165,7 +165,7 @@
 
                     {{-- Images Container: Aligned with heading/description left edge; side-by-side on mobile too --}}
                     <div 
-                        class="capability-images bg-white pt-2 pb-6 sm:pb-8 sm:pl-16"
+                        class="capability-images bg-white pt-2 pb-6 sm:pb-8 sm:pl-[85px]"
                         data-index="{{ $cap['index'] }}"
                     >
                         <div class="grid grid-cols-2 gap-3 sm:gap-6">

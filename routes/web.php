@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\AdminProductBenefitController;
 use App\Http\Controllers\Admin\AdminProductBrandController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminProductTechnologyController;
+use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\SearchController;
 use App\Models\Brand;
 use App\Models\ContactEnquiry;
@@ -64,6 +65,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Contact Page Information Settings
         Route::get('contact-info', [AdminContactInfoController::class, 'edit'])->name('contact-info.edit');
         Route::put('contact-info', [AdminContactInfoController::class, 'update'])->name('contact-info.update');
+
+        // Testimonials CRUD & Section Headings
+        Route::put('testimonials/headers', [AdminTestimonialController::class, 'updateHeaders'])->name('testimonials.headers.update');
+        Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);

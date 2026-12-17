@@ -2,13 +2,13 @@
 <section class="relative w-full select-none">
 
     {{-- Top Banner Area with Dark Background / Swatch Imagery --}}
-    <div class="relative min-h-[499px] sm:min-h-[420px] lg:min-h-[499px] pt-[126px] sm:pt-20 pb-36 sm:pb-44 lg:pb-48 bg-cover bg-center overflow-hidden"
+    <div class="relative h-[320px] sm:h-auto min-h-[320px] sm:min-h-[420px] lg:min-h-[499px] pt-[84px] sm:pt-20 pb-0 sm:pb-44 lg:pb-48 bg-cover bg-center overflow-hidden"
         style="background-image: linear-gradient(to right, rgba(11, 25, 44, 0.90) 0%, rgba(11, 25, 44, 0.5) 50%, rgba(11, 25, 44, 0.8) 100%), url('{{ asset('images/hero-bg.jpg') }}');">
         {{-- Banner Content Container --}}
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-[10px] pt-[40px] z-10">
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-[10px] pt-0 sm:pt-[40px] z-10">
             <div class="max-w-3xl">
                 <h1
-                    class="font-heading font-[600] text-3xl sm:text-4xl md:text-5xl lg:text-[40px] text-white tracking-tight leading-[1.15]">
+                    class="font-heading font-[600] text-[26px] min-[390px]:text-[28px] sm:text-4xl md:text-5xl lg:text-[40px] text-white tracking-tight leading-[1.18] sm:leading-[1.15]">
                     Built on two legacies.<br>
                     Designed for the future.
                 </h1>
@@ -27,15 +27,15 @@
     </div>
 
     {{-- Bottom White Section with Overlapping Circle Badge & Narrative --}}
-    <div class="relative bg-[#F3F3F3] pt-6 pb-[76px] lg:pb-[76px] border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+    <div class="relative bg-[#F3F3F3] pt-6 pb-12 sm:pb-[76px] lg:pb-[76px] border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-14 items-center">
 
                 {{-- Left: Overlapping Circle Badge --}}
                 <div
-                    class="lg:col-span-5 flex justify-center lg:justify-start -mt-32 sm:-mt-40 lg:-mt-[212px] relative z-20">
-                    <div class="relative w-full max-w-[363px] aspect-square md:w-[424px] md:max-w-none md:h-[424px]
-                        shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-8 sm:p-10 md:p-12
+                    class="lg:col-span-5 flex justify-start -mt-[122px] sm:-mt-40 lg:-mt-[212px] pl-1.5 sm:pl-0 relative z-20">
+                    <div class="relative w-[224px] h-[224px] sm:w-[340px] sm:h-[340px] md:w-[424px] md:h-[424px]
+                        shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-6 sm:p-10 md:p-12
                         text-center border border-slate-100">
 
                         {{-- Red Side Borders / Arcs --}}
@@ -52,29 +52,29 @@
 
                         {{-- Circle Narrative Content --}}
                         <p
-                            class="relative z-10 font-sans text-[18px] sm:text-[18px] md:text-[18px] lg:text-[20px] leading-relaxed sm:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[285px]">
+                            class="relative z-10 font-sans text-[12.5px] sm:text-[18px] md:text-[18px] lg:text-[20px] leading-[1.4] sm:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[155px] sm:max-w-[285px]">
                             Materials expertise meets print application know-how.
                         </p>
                     </div>
                 </div>
 
                 {{-- Right: Narrative Text & CTA Button --}}
-                <div class="lg:col-span-7 space-y-6 pt-2 lg:pt-0">
-                    <p class="text-slate-800 text-sm sm:text-base lg:text-[16px] leading-relaxed font-[500]">
+                <div class="lg:col-span-7 space-y-6 pt-0 sm:pt-2 lg:pt-0">
+                    <p class="text-slate-800 text-[14.5px] sm:text-base lg:text-[16px] leading-relaxed font-[500]">
                         Polyplex DigiPrint is a strategic joint venture between Polyplex and TechNova, bringing together
                         complementary strengths in materials, coated substrates and printing applications. We focus on
                         media solutions that help print businesses create high-quality work across a wide range of
                         applications.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+                    <div class="flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-4">
                         <a href="{{ route('products') }}"
-                            class="inline-flex items-center justify-center px-[20px] py-[10px] rounded-sm bg-[#003570] hover:bg-[#071d36] text-white font-[500] text-[16px] transition-colors shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0b2b4e] focus:ring-offset-2">
+                            class="inline-flex items-center justify-center px-11 sm:px-[20px] py-[10px] rounded-sm bg-[#003570] hover:bg-[#071d36] text-white font-[500] text-[15px] sm:text-[16px] transition-colors shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0b2b4e] focus:ring-offset-2">
                             Explore Products
                         </a>
 
                         <button type="button" id="hero-find-media-btn" data-open-search
-                            class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-[10px] rounded-full bg-white border border-[#D4D4D4] hover:border-[#003570] hover:bg-slate-50 text-[#003570] font-[500] text-[15px] sm:text-[16px] transition-colors shadow-2xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0b2b4e] focus:ring-offset-2"
+                            class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-[10px] rounded-full bg-white border border-[#D4D4D4] hover:border-[#003570] hover:bg-slate-50 text-[#003570] font-[500] text-[14.5px] sm:text-[16px] transition-colors shadow-2xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0b2b4e] focus:ring-offset-2"
                             aria-label="Find Media by Applications">
                             <svg class="w-5 h-5 shrink-0 text-[#003570]" xmlns="http://www.w3.org/2000/svg" fill="none"
                                 viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
