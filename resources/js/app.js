@@ -434,17 +434,29 @@ document.addEventListener('DOMContentLoaded', () => {
             return navbar ? navbar.offsetHeight : 80;
         };
 
+        const isMobileViewport = () => window.innerWidth < 768;
+
         // Calculate and set exact sticky top offsets for each card based on measured header heights
         const updateStickyOffsets = () => {
             const navbarHeight = getNavbarHeight();
+            const isMobile = isMobileViewport();
             let accumulatedTop = navbarHeight;
+            let maxMobileHeight = 0;
+
+            if (isMobile) {
+                capabilityCards.forEach((card) => {
+                    card.style.minHeight = '';
+                    maxMobileHeight = Math.max(maxMobileHeight, card.offsetHeight);
+                });
+            }
 
             capabilityCards.forEach((card, idx) => {
                 const header = card.querySelector('.capability-header');
-                card.style.top = `${accumulatedTop}px`;
+                card.style.top = `${isMobile ? navbarHeight : accumulatedTop}px`;
                 card.style.zIndex = `${10 + idx}`;
+                card.style.minHeight = isMobile && maxMobileHeight > 0 ? `${maxMobileHeight}px` : '';
 
-                if (header) {
+                if (!isMobile && header) {
                     accumulatedTop += header.offsetHeight;
                 }
             });
@@ -457,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             header.addEventListener('click', () => {
                 const navbarHeight = getNavbarHeight();
+                const isMobile = isMobileViewport();
                 const sectionRect = capabilitiesSection.getBoundingClientRect();
                 const sectionAbsoluteTop = window.scrollY + sectionRect.top;
                 const sectionStartScroll = sectionAbsoluteTop - navbarHeight;
@@ -469,13 +482,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                // To stick card[idx], user must scroll past all previous cards' image heights
+                // On mobile each card sticks at the top (replacing the previous card); on desktop headers stack sequentially
                 let neededScroll = 0;
                 for (let k = 0; k < idx; k++) {
                     const prevCard = capabilityCards[k];
-                    const prevImages = prevCard.querySelector('.capability-images');
-                    if (prevImages) {
-                        neededScroll += prevImages.offsetHeight;
+                    if (isMobile) {
+                        neededScroll += prevCard.offsetHeight;
+                    } else {
+                        const prevImages = prevCard.querySelector('.capability-images');
+                        if (prevImages) {
+                            neededScroll += prevImages.offsetHeight;
+                        }
                     }
                 }
 
@@ -816,6 +833,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Initial setup
         setTimeout(() => updateAppsSlider(0), 50);
+    }
+
+    // --- Mobile Products Showcase Slider ---
+    const showcaseViewport = document.getElementById('products-showcase-viewport');
+    const showcaseTrack = document.getElementById('products-showcase-track');
+    const showcaseSlides = document.querySelectorAll('.products-showcase-slide');
+    const showcasePrevBtn = document.getElementById('products-showcase-prev-btn');
+    const showcaseNextBtn = document.getElementById('products-showcase-next-btn');
+
+    if (showcaseViewport && showcaseTrack && showcaseSlides.length > 0) {
+        let currentShowcaseIndex = 0;
+        const totalShowcaseSlides = showcaseSlides.length;
+
+        const updateShowcaseSlider = (newIndex) => {
+            if (window.innerWidth >= 640) {
+                showcaseTrack.style.transform = '';
+                return;
+            }
+
+            currentShowcaseIndex = ((newIndex % totalShowcaseSlides) + totalShowcaseSlides) % totalShowcaseSlides;
+            showcaseTrack.style.transform = `translateX(-${currentShowcaseIndex * 100}%)`;
+        };
+
+        if (showcasePrevBtn) {
+            showcasePrevBtn.addEventListener('click', () => updateShowcaseSlider(currentShowcaseIndex - 1));
+        }
+
+        if (showcaseNextBtn) {
+            showcaseNextBtn.addEventListener('click', () => updateShowcaseSlider(currentShowcaseIndex + 1));
+        }
+
+        let showcaseTouchStartX = 0;
+        showcaseViewport.addEventListener('touchstart', (e) => {
+            showcaseTouchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        showcaseViewport.addEventListener('touchend', (e) => {
+            if (window.innerWidth >= 640) {
+                return;
+            }
+            const diff = showcaseTouchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                updateShowcaseSlider(diff > 0 ? currentShowcaseIndex + 1 : currentShowcaseIndex - 1);
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => updateShowcaseSlider(currentShowcaseIndex), { passive: true });
+        updateShowcaseSlider(0);
     }
 
     // --- News Pagination ---
