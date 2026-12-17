@@ -4,14 +4,22 @@ Contact Page Hero & Support Enquiry Section
 2. "How Can We Help ?" Form Section on #F3F3F3 background with multi-row underline inputs, selects, consent checkbox, and Submit button.
 --}}
 @props([
-    'eyebrow' => 'POLYPLEX DIGIPRINT SUPPORT',
-    'headline' => "Let's Find the Right Media for Your Next Project.",
-    'description' => 'Tell us what you want to print. We will help you take the next step. Whether you are exploring a product, seeking a sample or looking for technical information, the Polyplex DigiPrint team would be pleased to hear from you. Share your printing process, application and location so we can direct your enquiry appropriately.',
-    'formTitle' => 'How Can We Help ?',
+    'eyebrow' => null,
+    'headline' => null,
+    'description' => null,
+    'formTitle' => null,
     'action' => null,
 ])
 
-<section id="contact-hero" class="relative w-full select-none" aria-label="{{ $headline }}">
+@php
+    $contactInfo = \App\Models\SiteSetting::contactInfo();
+    $resolvedEyebrow = $eyebrow ?? $contactInfo['hero_eyebrow'];
+    $resolvedHeadline = $headline ?? $contactInfo['hero_headline'];
+    $resolvedDescription = $description ?? $contactInfo['hero_description'];
+    $resolvedFormTitle = $formTitle ?? $contactInfo['form_title'];
+@endphp
+
+<section id="contact-hero" class="relative w-full select-none" aria-label="{{ $resolvedHeadline }}">
 
     {{-- 1. Top Dark Atmospheric Hero Banner --}}
     <div class="relative w-full py-12 sm:py-16 md:py-20 overflow-hidden"
@@ -34,16 +42,16 @@ Contact Page Hero & Support Enquiry Section
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="block text-slate-300 text-xs sm:text-[13px] font-medium tracking-[0.2em] uppercase font-sans">
-                {{ $eyebrow }}
+                {{ $resolvedEyebrow }}
             </span>
 
             <h1 class="mt-3 sm:mt-4 font-heading text-white font-bold text-2xl sm:text-3xl lg:text-[36px] tracking-tight leading-[1.2] max-w-4xl">
-                {{ $headline }}
+                {{ $resolvedHeadline }}
             </h1>
 
-            @if (!empty($description))
+            @if (!empty($resolvedDescription))
                 <p class="mt-4 sm:mt-5 text-slate-200/90 font-sans text-[13.5px] sm:text-[15px] leading-[1.65] max-w-4xl font-light">
-                    {{ $description }}
+                    {{ $resolvedDescription }}
                 </p>
             @endif
         </div>
@@ -54,7 +62,7 @@ Contact Page Hero & Support Enquiry Section
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <h2 class="font-heading font-[600] text-[22px] sm:text-[26px] text-slate-900 tracking-tight mb-8 sm:mb-10">
-                {{ $formTitle }}
+                {{ $resolvedFormTitle }}
             </h2>
 
             {{-- Flash Success Message --}}

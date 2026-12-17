@@ -143,6 +143,24 @@
                 </svg>
                 View Enquiries
             </a>
+            <a href="{{ route('admin.announcement.edit') }}"
+               class="inline-flex items-center gap-2 px-4 py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-800 text-sm font-medium rounded-lg transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                </svg>
+                Announcement Bar
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold {{ ($announcement['enabled'] ?? false) && ($announcement['text'] ?? '') !== '' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600' }}">
+                    {{ ($announcement['enabled'] ?? false) && ($announcement['text'] ?? '') !== '' ? 'On' : 'Off' }}
+                </span>
+            </a>
+            <a href="{{ route('admin.contact-info.edit') }}"
+               class="inline-flex items-center gap-2 px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 text-sm font-medium rounded-lg transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Edit Contact Info
+            </a>
             <a href="{{ url('/') }}" target="_blank"
                class="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

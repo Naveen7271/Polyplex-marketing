@@ -4,17 +4,28 @@ Displays "Our Offices" with 4 contact info cards (Corporate Office Address, Regi
 with navy icon badges, followed by the Corporate Office Location map view.
 --}}
 @props([
-    'sectionTitle' => 'Our Offices',
-    'googleMapsEmbedUrl' => 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sTechNova+Printrite+Products+(P)+Limited,+PLOT+NO.-+88,+C2,+MIDC+Rd,+Taloja,+Panvel,+Maharashtra+410208!6i15',
-    'googleMapsUrl' => 'https://maps.app.goo.gl/WgwMPJy9MLgZNgET7?g_st=aw',
+    'sectionTitle' => null,
+    'googleMapsEmbedUrl' => null,
+    'googleMapsUrl' => null,
 ])
+
+@php
+    $contactInfo = \App\Models\SiteSetting::contactInfo();
+    $resolvedSectionTitle = $sectionTitle ?? $contactInfo['section_title'];
+    $corporateAddress = $contactInfo['corporate_address'];
+    $registeredAddress = $contactInfo['registered_address'];
+    $phones = $contactInfo['phones'];
+    $email = $contactInfo['email'];
+    $resolvedMapsEmbedUrl = $googleMapsEmbedUrl ?? $contactInfo['google_maps_embed_url'];
+    $resolvedMapsUrl = $googleMapsUrl ?? $contactInfo['google_maps_url'];
+@endphp
 
 <section id="contact-details-section" class="relative w-full bg-white py-12 sm:py-16 lg:py-[60px] select-none">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section Heading --}}
         <h2 class="font-heading font-[600] text-[22px] sm:text-[26px] text-slate-900 tracking-tight mb-8 sm:mb-10">
-            {{ $sectionTitle }}
+            {{ $resolvedSectionTitle }}
         </h2>
 
         {{-- Top Grid: 4 Office & Contact Information Cards --}}
@@ -38,9 +49,7 @@ with navy icon badges, followed by the Corporate Office Location map view.
                 </h3>
 
                 <address class="not-italic font-sans text-slate-800 text-[13px] leading-relaxed">
-                    Plot No. C2, M.I.D.C. Taloja,<br>
-                    District Raigad, Maharashtra<br>
-                    410208, India
+                    {!! nl2br(e($corporateAddress)) !!}
                 </address>
             </div>
 
@@ -60,9 +69,7 @@ with navy icon badges, followed by the Corporate Office Location map view.
                 </h3>
 
                 <address class="not-italic font-sans text-slate-800 text-[13px] leading-relaxed">
-                    F-5, 1st Floor, Laxmi Woollen Mills Estate,<br>
-                    Dr. E. Moses Road, Shakti Mill Lane, Mahalaxmi,<br>
-                    Mumbai, Maharashtra 400011, India
+                    {!! nl2br(e($registeredAddress)) !!}
                 </address>
             </div>
 
@@ -82,16 +89,16 @@ with navy icon badges, followed by the Corporate Office Location map view.
                 </h3>
 
                 <div class="space-y-1 font-sans text-slate-900 font-medium text-[13px] leading-relaxed">
-                    <div>
-                        <a href="tel:+918879792658" class="hover:text-[#0E4174] transition-colors">
-                            +91-8879792658
-                        </a>
-                    </div>
-                    <div>
-                        <a href="tel:+918879792659" class="hover:text-[#0E4174] transition-colors">
-                            +91-8879792659
-                        </a>
-                    </div>
+                    @foreach ($phones as $phone)
+                        @php
+                            $telHref = preg_replace('/[^0-9+]/', '', $phone);
+                        @endphp
+                        <div>
+                            <a href="tel:{{ $telHref }}" class="hover:text-[#0E4174] transition-colors">
+                                {{ $phone }}
+                            </a>
+                        </div>
+                    @endforeach
                 </div>
             </div>
 
@@ -110,9 +117,9 @@ with navy icon badges, followed by the Corporate Office Location map view.
                     Email
                 </h3>
 
-                <a href="mailto:corp@technovaprintrite.com"
+                <a href="mailto:{{ $email }}"
                     class="font-sans text-slate-800 hover:text-[#0E4174] text-[13px] leading-relaxed transition-colors break-all">
-                    corp@technovaprintrite.com
+                    {{ $email }}
                 </a>
             </div>
 
@@ -127,16 +134,16 @@ with navy icon badges, followed by the Corporate Office Location map view.
 
             <div
                 class="relative w-full rounded-[4px] sm:rounded-[6px] overflow-hidden border border-slate-200/90 shadow-xs bg-slate-100">
-                <iframe src="{{ $googleMapsEmbedUrl }}"
-                    title="Corporate Office Location - TechNova Printrite Products (P) Limited, Plot No. C2, M.I.D.C. Taloja, Maharashtra"
+                <iframe src="{{ $resolvedMapsEmbedUrl }}"
+                    title="Corporate Office Location - Polyplex DigiPrint"
                     class="w-full h-[260px] sm:h-[340px] md:h-[420px] border-0 block"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     allowfullscreen></iframe>
 
-                @if (!empty($googleMapsUrl))
+                @if (!empty($resolvedMapsUrl))
                     <div class="sr-only">
-                        <a href="{{ $googleMapsUrl }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                        <a href="{{ $resolvedMapsUrl }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
                     </div>
                 @endif
             </div>

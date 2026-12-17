@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
 use App\Models\ProductTechnology;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -29,6 +30,7 @@ class AdminProductController
         $totalBlogs = Blog::count();
         $totalEnquiries = ContactEnquiry::count();
         $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
+        $announcement = SiteSetting::announcement();
 
         return view('admin.dashboard', compact(
             'totalProducts',
@@ -37,7 +39,8 @@ class AdminProductController
             'totalBrands',
             'totalBlogs',
             'totalEnquiries',
-            'unreadEnquiries'
+            'unreadEnquiries',
+            'announcement'
         ));
     }
 

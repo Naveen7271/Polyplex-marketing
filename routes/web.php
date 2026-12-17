@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAnnouncementController;
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBlogController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\AdminBrandFeatureController;
 use App\Http\Controllers\Admin\AdminBrandProductCategoryController;
 use App\Http\Controllers\Admin\AdminBrandProductController;
 use App\Http\Controllers\Admin\AdminContactEnquiryController;
+use App\Http\Controllers\Admin\AdminContactInfoController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
@@ -54,6 +56,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::patch('{enquiry}/toggle-read', [AdminContactEnquiryController::class, 'toggleRead'])->name('toggle-read');
             Route::delete('{enquiry}', [AdminContactEnquiryController::class, 'destroy'])->name('destroy');
         });
+
+        // Announcement Bar Settings
+        Route::get('announcement', [AdminAnnouncementController::class, 'edit'])->name('announcement.edit');
+        Route::put('announcement', [AdminAnnouncementController::class, 'update'])->name('announcement.update');
+
+        // Contact Page Information Settings
+        Route::get('contact-info', [AdminContactInfoController::class, 'edit'])->name('contact-info.edit');
+        Route::put('contact-info', [AdminContactInfoController::class, 'update'])->name('contact-info.update');
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);

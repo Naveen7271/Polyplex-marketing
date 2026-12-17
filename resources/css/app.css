@@ -900,3 +900,48 @@
     transition: none;
   }
 }
+
+/* ========== Announcement Bar Marquee ========== */
+.announcement-marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.announcement-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 100%;
+  white-space: nowrap;
+  will-change: transform;
+  animation: announcement-marquee-rtl 22s linear infinite;
+}
+
+.announcement-marquee:hover .announcement-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes announcement-marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee {
+    white-space: normal;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .announcement-marquee__track {
+    display: flex;
+    padding-left: 0;
+    white-space: normal;
+    animation: none;
+  }
+}
