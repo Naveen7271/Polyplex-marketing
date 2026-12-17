@@ -1,14 +1,16 @@
 {{-- Timeline / Legacy Section --}}
 <section id="about-timeline-section" class="w-full bg-[#F3F3F3]">
     {{-- Section Header --}}
-    <div class="px-4 py-[40px] text-center sm:py-14">
+    <div class="px-2 py-[40px] text-center sm:py-14">
         <h2 class="font-heading text-[32px] font-[700] text-[#0E4174] sm:text-4xl">
-            A Legacy Takes Time to Build
-        </h2>
-        <p class="mt-[16px] mx-auto max-w-[898px] font-heading text-[20px] font-[500] text-[#000000] sm:text-lg">
-            Our story is built on the journeys of Polyplex and TechNova and the formation of Polyplex DigiPrint. Explore
-            the milestones that shaped the partnership and its product portfolio.
-        </p>
+            <h2 class="font-heading text-[24px] font-[700] text-[#0E4174] sm:text-4xl">
+                A Legacy Takes Time to Build
+            </h2>
+            <p class="mt-[16px] mx-auto max-w-[898px] font-heading text-[20px] font-[500] text-[#000000] sm:text-lg">
+            <p class="mt-[16px] mx-auto max-w-[898px] font-heading text-[14px] font-[500] text-[#000000] sm:text-lg">
+                Our story is built on the journeys of Polyplex and TechNova and the formation of Polyplex DigiPrint.
+                Explore the milestones that shaped the partnership and its product portfolio.
+            </p>
     </div>
 
     {{-- Timeline Graphic Banner --}}
