@@ -18,17 +18,17 @@ class ProductPageTest extends TestCase
         // Verify page title
         $response->assertSee('Our Products | Polyplex DigiPrint', false);
 
-        // Verify the exact headline and overline from the user's design reference
-        $response->assertSee('PRODUCTS', false);
-        $response->assertSee('Our Products are Engineered', false);
-        $response->assertSee('for Exceptional Results', false);
+        // Verify the headline, overlapping circle copy, and portfolio overview
+        $response->assertSee('Print Media for Every Possibility', false);
+        $response->assertSee('Explore solutions by application, material and printing process.', false);
+        $response->assertSee('The Polyplex DigiPrint portfolio covers photographic, commercial, label, signage, reprographic and prepress applications.', false);
 
         // Verify hero section id and attributes
         $response->assertSee('id="product-hero-section"', false);
         $response->assertSee('product-hero-container', false);
 
         // Verify background image is loaded
-        $response->assertSee('product-hero-bg.jpg', false);
+        $response->assertSee('product-hero-bg.png', false);
     }
 
     /**

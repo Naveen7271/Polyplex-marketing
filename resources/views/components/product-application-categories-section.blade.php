@@ -168,17 +168,17 @@ or passed via the :categories prop.
 
             <div class="app-category-carousel" data-category-id="{{ $category['id'] }}" data-has-carousel="{{ $hasCarousel ? 'true' : 'false' }}">
                 {{-- Category Heading aligned with cards --}}
-                <div class="{{ $hasCarousel ? 'px-2 sm:px-5' : 'px-0 sm:px-5' }} mb-4 sm:mb-5">
-                    <h3 class="font-heading font-[700] text-[32px] sm:text-[32px] text-left lg:text-[24px] text-[#0E4174] tracking-tight">
+                <div class="px-0 sm:px-5 mb-4 sm:mb-5">
+                    <h3 class="font-heading font-[700] text-[18px] sm:text-[32px] text-left lg:text-[24px] text-[#0E4174] tracking-tight">
                         {{ $category['title'] }}
                     </h3>
                 </div>
 
-                {{-- Carousel / Grid Row with Flanking Arrows --}}
-                <div class="relative {{ $hasCarousel ? 'px-7 sm:px-10' : 'px-0 sm:px-10' }}">
+                {{-- Carousel / Grid Row with Flanking Arrows (Desktop/Tablet); Stacked Cards on Mobile --}}
+                <div class="relative {{ $hasCarousel ? 'px-0 sm:px-10' : 'px-0 sm:px-10' }}">
                     @if ($hasCarousel)
                         <button type="button"
-                            class="app-cat-prev absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-600 hover:text-[#0E4174] transition-colors cursor-pointer focus:outline-hidden"
+                            class="app-cat-prev hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center text-slate-600 hover:text-[#0E4174] transition-colors cursor-pointer focus:outline-hidden"
                             aria-label="Previous {{ $category['title'] }}">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -187,34 +187,36 @@ or passed via the :categories prop.
                         </button>
                     @endif
 
-                    @foreach ($pages as $pageIdx => $pageItems)
-                        <div class="app-cat-page {{ $pageIdx > 0 ? 'hidden ' : '' }}grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                            @foreach ($pageItems as $item)
-                                @php
-                                    $imgSrc = $resolveItemImage($item);
-                                @endphp
-                                <div class="app-cat-card bg-white rounded-[4px] border border-slate-200/90 p-2.5 sm:p-3 flex flex-col transition-shadow hover:shadow-md">
-                                    <div class="w-full h-[285px] aspect-[16/10] bg-slate-100 overflow-hidden rounded-[2px]">
-                                        @if ($imgSrc)
-                                            <img src="{{ $imgSrc }}" alt="{{ $item['alt'] ?? $item['title'] }}"
-                                                class="w-full h-full object-cover object-center" loading="lazy" />
-                                        @else
-                                            <div class="w-full h-full bg-slate-100 flex items-center justify-center text-[11px] font-sans uppercase tracking-wider text-slate-400">
-                                                {{ $item['title'] }}
-                                            </div>
-                                        @endif
+                    <div class="space-y-4 sm:space-y-0">
+                        @foreach ($pages as $pageIdx => $pageItems)
+                            <div class="app-cat-page {{ $pageIdx > 0 ? 'sm:hidden ' : '' }}grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                                @foreach ($pageItems as $item)
+                                    @php
+                                        $imgSrc = $resolveItemImage($item);
+                                    @endphp
+                                    <div class="app-cat-card h-[228px] sm:h-auto bg-white rounded-[10px] sm:rounded-[4px] border border-slate-200/90 p-2.5 sm:p-3 flex flex-col transition-shadow hover:shadow-md">
+                                        <div class="w-full h-[160px] sm:h-[285px] sm:aspect-[16/10] shrink-0 bg-slate-100 overflow-hidden rounded-[4px] sm:rounded-[2px]">
+                                            @if ($imgSrc)
+                                                <img src="{{ $imgSrc }}" alt="{{ $item['alt'] ?? $item['title'] }}"
+                                                    class="w-full h-full object-cover object-center" loading="lazy" />
+                                            @else
+                                                <div class="w-full h-full bg-slate-100 flex items-center justify-center text-[11px] font-sans uppercase tracking-wider text-slate-400">
+                                                    {{ $item['title'] }}
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <p class="mt-3 sm:mt-4 px-1 sm:px-2 pb-0.5 font-sans font-[600] text-[15px] sm:text-[24px] lg:text-[20px] text-[#1E1E1E] leading-snug">
+                                            {{ $item['title'] }}
+                                        </p>
                                     </div>
-                                    <p class="mt-2.5 sm:mt-4 px-0.5 sm:px-2 pb-0.5 font-sans font-[600]  sm:text-[24px] lg:text-[20px] text-[#1E1E1E] leading-snug">
-                                        {{ $item['title'] }}
-                                    </p>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endforeach
+                                @endforeach
+                            </div>
+                        @endforeach
+                    </div>
 
                     @if ($hasCarousel)
                         <button type="button"
-                            class="app-cat-next absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-600 hover:text-[#0E4174] transition-colors cursor-pointer focus:outline-hidden"
+                            class="app-cat-next hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center text-slate-600 hover:text-[#0E4174] transition-colors cursor-pointer focus:outline-hidden"
                             aria-label="Next {{ $category['title'] }}">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -224,9 +226,9 @@ or passed via the :categories prop.
                     @endif
                 </div>
 
-                {{-- Pagination Dots --}}
+                {{-- Pagination Dots (Desktop/Tablet only) --}}
                 @if ($hasCarousel && $dotCount > 0)
-                    <div class="flex items-center justify-center gap-2 mt-4" aria-label="{{ $category['title'] }} pagination">
+                    <div class="hidden sm:flex items-center justify-center gap-2 mt-4" aria-label="{{ $category['title'] }} pagination">
                         @for ($d = 0; $d < $dotCount; $d++)
                             <button type="button"
                                 class="app-cat-dot w-1.5 h-1.5 rounded-full transition-colors cursor-pointer focus:outline-hidden {{ $d === 0 ? 'bg-slate-900' : 'bg-slate-300 hover:bg-slate-400' }}"

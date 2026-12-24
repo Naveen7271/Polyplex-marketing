@@ -27,13 +27,16 @@
 {{-- Manufacturing Excellence Section --}}
 <section id="about-manufacturing-section" class="relative w-full bg-[#F3F3F3]">
     {{-- Top Background Banner with Heading --}}
-    <div class="relative w-full pb-[200px] pt-[66px] sm:pb-36 sm:pt-20 lg:pb-[221px] lg:pt-[66px]">
-        {{-- Background Image with Dark Overlay --}}
+    <div class="relative w-full h-[326px] pt-[66px] sm:h-auto sm:pb-36 sm:pt-20 lg:pb-[221px] lg:pt-[66px]">
+        {{-- Background Video with Dark Overlay --}}
         <div class="absolute inset-0 overflow-hidden">
-            <img src="{{ asset('images/about-manufacturing-bg.png') }}"
-                alt="Manufacturing Excellence - Polyplex Production Facility"
-                class="h-full w-full object-cover object-center" />
-            <div class="absolute inset-0 bg-black/40"></div>
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+                class="h-full w-full object-cover object-center pointer-events-none">
+                <source src="{{ asset('images/about-manufacturing-bg.mp4') }}" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 pointer-events-none"
+                style="background: linear-gradient(180deg, #000000 -10.31%, rgba(0, 0, 0, 0.1) 100%);"
+                aria-hidden="true"></div>
         </div>
 
         {{-- Section Title --}}

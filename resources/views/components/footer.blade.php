@@ -52,8 +52,8 @@
                         <li><a href="{{ route('privacy-transparency') }}"
                                 class="hover:text-white transition-colors whitespace-nowrap">Privacy Policy &amp; Terms
                                 of Use</a></li>
-                        <li><a href="{{ route('testimonials') }}"
-                                class="hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="{{ route('blog', ['tab' => 'gallery']) }}"
+                                class="hover:text-white transition-colors">Gallery</a></li>
                     </ul>
                 </div>
 

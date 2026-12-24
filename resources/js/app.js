@@ -1207,16 +1207,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Blog & News Page: Category Filter Tabs & Article Modal ---
     const blogTabBlogs = document.getElementById('blog-tab-blogs');
     const blogTabNews = document.getElementById('blog-tab-news');
+    const blogTabGallery = document.getElementById('blog-tab-gallery');
     const blogTabNewsletter = document.getElementById('blog-tab-newsletter');
+    const blogTabsWrapper = document.getElementById('blog-tabs-wrapper');
     const blogPanelBlogs = document.getElementById('blog-panel-blogs');
     const blogPanelNews = document.getElementById('blog-panel-news');
     const blogExploreContainer = document.getElementById('blog-explore-container');
     const newsExploreContainer = document.getElementById('news-explore-container');
+    const galleryExploreContainer = document.getElementById('gallery-explore-container');
 
     const updateBlogTabs = (activeTab) => {
         const tabs = [
             { el: blogTabBlogs, id: 'blogs', panel: blogPanelBlogs },
             { el: blogTabNews, id: 'news', panel: blogPanelNews },
+            { el: blogTabGallery, id: 'gallery', panel: null },
             { el: blogTabNewsletter, id: 'newsletter', panel: null },
         ];
 
@@ -1242,18 +1246,34 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        if (blogTabsWrapper) {
+            blogTabsWrapper.classList.toggle('pb-6', activeTab === 'gallery');
+            blogTabsWrapper.classList.toggle('sm:pb-8', activeTab === 'gallery');
+            blogTabsWrapper.classList.toggle('mb-6', activeTab !== 'gallery');
+            blogTabsWrapper.classList.toggle('sm:mb-8', activeTab !== 'gallery');
+        }
+
         // Switch secondary section grids based on active category
         if (activeTab === 'blogs') {
             if (blogExploreContainer) blogExploreContainer.classList.remove('hidden');
             if (newsExploreContainer) newsExploreContainer.classList.add('hidden');
+            if (galleryExploreContainer) galleryExploreContainer.classList.add('hidden');
             if (window.history && window.history.replaceState) {
                 window.history.replaceState(null, '', '?tab=blogs');
             }
         } else if (activeTab === 'news') {
             if (newsExploreContainer) newsExploreContainer.classList.remove('hidden');
             if (blogExploreContainer) blogExploreContainer.classList.add('hidden');
+            if (galleryExploreContainer) galleryExploreContainer.classList.add('hidden');
             if (window.history && window.history.replaceState) {
                 window.history.replaceState(null, '', '?tab=news');
+            }
+        } else if (activeTab === 'gallery') {
+            if (galleryExploreContainer) galleryExploreContainer.classList.remove('hidden');
+            if (blogExploreContainer) blogExploreContainer.classList.add('hidden');
+            if (newsExploreContainer) newsExploreContainer.classList.add('hidden');
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '?tab=gallery');
             }
         }
     };
@@ -1266,6 +1286,12 @@ document.addEventListener('DOMContentLoaded', () => {
         blogTabNews.addEventListener('click', () => {
             updateBlogTabs('news');
         });
+
+        if (blogTabGallery) {
+            blogTabGallery.addEventListener('click', () => {
+                updateBlogTabs('gallery');
+            });
+        }
 
         if (blogTabNewsletter) {
             blogTabNewsletter.addEventListener('click', () => {
@@ -1282,11 +1308,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Check URL query parameters or hash on page load (e.g. ?tab=news or #news)
+        // Check URL query parameters or hash on page load (e.g. ?tab=news or ?tab=gallery)
         const urlParams = new URLSearchParams(window.location.search);
         const tabParam = urlParams.get('tab') || (window.location.hash ? window.location.hash.replace('#', '') : null);
         if (tabParam === 'news' || tabParam === 'news-events') {
             updateBlogTabs('news');
+        } else if (tabParam === 'gallery') {
+            updateBlogTabs('gallery');
         } else if (tabParam === 'newsletter') {
             updateBlogTabs('newsletter');
         }
@@ -1412,7 +1440,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (pages.length > 1) {
                 pages.forEach((pg, idx) => {
-                    pg.classList.toggle('hidden', idx !== activeIndex);
+                    pg.classList.toggle('sm:hidden', idx !== activeIndex);
                 });
             } else if (pages[0] && step !== 0) {
                 const grid = pages[0];

@@ -26,6 +26,13 @@ Button
 ])
 
 @php
+    $requestedTab = strtolower((string) request()->query('tab', $activeTab));
+    $resolvedTab = match ($requestedTab) {
+        'news', 'news-events' => 'news',
+        'gallery' => 'gallery',
+        default => 'blogs',
+    };
+
     $featuredBlog = \App\Support\BlogData::featured();
     $blogTitle = $featuredBlog['title'] ?? null;
     $blogExcerpt = $featuredBlog
@@ -42,27 +49,36 @@ Button
 
     {{-- 1. Category Filter Navigation Tabs --}}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-2.5 sm:gap-3.5 mb-6 sm:mb-8" role="tablist"
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3.5 {{ $resolvedTab === 'gallery' ? 'pb-6 sm:pb-8' : 'mb-6 sm:mb-8' }}"
+            id="blog-tabs-wrapper"
+            role="tablist"
             aria-label="Blog and News categories">
             {{-- Insights Tab --}}
-            <button type="button" id="blog-tab-blogs" role="tab" aria-selected="true" aria-controls="blog-panel-blogs"
+            <button type="button" id="blog-tab-blogs" role="tab" aria-selected="{{ $resolvedTab === 'blogs' ? 'true' : 'false' }}" aria-controls="blog-panel-blogs"
                 data-tab="blogs"
-                class="blog-category-tab px-5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#0E4174] text-white shadow-xs ">
+                class="blog-category-tab px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-[11px] sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer {{ $resolvedTab === 'blogs' ? 'bg-[#0E4174] text-white shadow-xs' : 'bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174]' }}">
                 INSIGHTS
             </button>
 
             {{-- News & Events Tab --}}
-            <button type="button" id="blog-tab-news" role="tab" aria-selected="false" aria-controls="blog-panel-news"
+            <button type="button" id="blog-tab-news" role="tab" aria-selected="{{ $resolvedTab === 'news' ? 'true' : 'false' }}" aria-controls="blog-panel-news"
                 data-tab="news"
-                class="blog-category-tab px-5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-xs sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174]">
+                class="blog-category-tab px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-[11px] sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer {{ $resolvedTab === 'news' ? 'bg-[#0E4174] text-white shadow-xs' : 'bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174]' }}">
                 NEWS &amp; EVENTS
+            </button>
+
+            {{-- Gallery Tab --}}
+            <button type="button" id="blog-tab-gallery" role="tab" aria-selected="{{ $resolvedTab === 'gallery' ? 'true' : 'false' }}" aria-controls="gallery-explore-container"
+                data-tab="gallery"
+                class="blog-category-tab px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-[4px] text-[11px] sm:text-[13px] font-[600] tracking-wider uppercase transition-all duration-200 cursor-pointer {{ $resolvedTab === 'gallery' ? 'bg-[#0E4174] text-white shadow-xs' : 'bg-[#DFDFE7] hover:bg-[#d0dbe6] text-[#0E4174]' }}">
+                GALLERY
             </button>
         </div>
     </div>
 
     {{-- 2. Tab Panel 1: Insights (Split Intro + Featured Blog Hero Card) --}}
     <div id="blog-panel-blogs" role="tabpanel" aria-labelledby="blog-tab-blogs"
-        class="block transition-opacity duration-300 border-b border-slate-200/80 pb-10 sm:pb-12">
+        class="{{ $resolvedTab === 'blogs' ? 'block ' : 'hidden ' }}transition-opacity duration-300 border-b border-slate-200/80 pb-10 sm:pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
 
@@ -151,7 +167,7 @@ Button
 
     {{-- 3. Tab Panel 2: News & Events (Full-Width Exhibition Hero Banner + Left Overlaid White Card) --}}
     <div id="blog-panel-news" role="tabpanel" aria-labelledby="blog-tab-news"
-        class="hidden transition-opacity duration-300">
+        class="{{ $resolvedTab === 'news' ? 'block ' : 'hidden ' }}transition-opacity duration-300">
         <div
             class="relative w-full overflow-hidden min-h-[430px] sm:min-h-[470px] lg:min-h-[500px] flex items-center bg-slate-900">
 

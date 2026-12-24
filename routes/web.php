@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\AdminBrandProductCategoryController;
 use App\Http\Controllers\Admin\AdminBrandProductController;
 use App\Http\Controllers\Admin\AdminContactEnquiryController;
 use App\Http\Controllers\Admin\AdminContactInfoController;
+use App\Http\Controllers\Admin\AdminGalleryVideoController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
@@ -74,6 +75,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Business Support Pages CRUD
         Route::resource('support-pages', AdminSupportPageController::class)->except(['show']);
+
+        // Video Gallery CRUD (YouTube videos shown on /blog Gallery tab)
+        Route::resource('gallery', AdminGalleryVideoController::class)
+            ->except(['show'])
+            ->parameters(['gallery' => 'galleryVideo']);
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);

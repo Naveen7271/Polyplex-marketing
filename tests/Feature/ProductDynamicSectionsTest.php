@@ -610,4 +610,23 @@ class ProductDynamicSectionsTest extends TestCase
         $fourItemView->assertSee('data-index="1"', false);
         $fourItemView->assertDontSee('data-index="2"', false);
     }
+
+    public function test_product_without_benefits_does_not_render_static_benefits_section(): void
+    {
+        $product = Product::create([
+            'name' => 'Custom Coated Film',
+            'slug' => 'custom-coated-film',
+            'category' => 'Custom Coated Film',
+            'benefits_overline' => 'KEY BENEFITS',
+            'is_active' => true,
+        ]);
+
+        $page = $this->get(route('products.show', $product->slug));
+
+        $page->assertStatus(200);
+        $page->assertDontSee('id="product-benefits"', false);
+        $page->assertDontSee('Where the Material Makes a Difference');
+        $page->assertDontSee('Photobooks and albums benefit from pages designed for repeated handling.');
+        $page->assertDontSee('Resistance to tearing compared with conventional paper');
+    }
 }

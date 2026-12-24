@@ -524,22 +524,12 @@
                 ];
             })->toArray();
         }
-        if (!empty($dbProduct->benefits_overline)) {
-            $product['benefitsOverline'] = $dbProduct->benefits_overline;
-        }
-        if (!empty($dbProduct->benefits_title)) {
-            $product['benefitsTitle'] = $dbProduct->benefits_title;
-        }
-        if (!empty($dbProduct->benefits_description)) {
-            $product['benefitsDescription'] = $dbProduct->benefits_description;
-        }
-        if ($dbProduct->relationLoaded('benefits')) {
-            if ($dbProduct->benefits->isNotEmpty()) {
-                $product['benefits'] = $dbProduct->benefits->pluck('content')->toArray();
-            } elseif ($dbProduct->benefits_title !== null || $dbProduct->benefits_description !== null) {
-                $product['benefits'] = [];
-            }
-        }
+        $product['benefitsOverline'] = !empty($dbProduct->benefits_overline) ? $dbProduct->benefits_overline : null;
+        $product['benefitsTitle'] = !empty($dbProduct->benefits_title) ? $dbProduct->benefits_title : null;
+        $product['benefitsDescription'] = !empty($dbProduct->benefits_description) ? $dbProduct->benefits_description : null;
+        $product['benefits'] = $dbProduct->relationLoaded('benefits')
+            ? $dbProduct->benefits->pluck('content')->toArray()
+            : [];
         if ($dbProduct->relationLoaded('technologies') && $dbProduct->technologies->isNotEmpty()) {
             $product['technologies'] = $dbProduct->technologies->map(function ($tech) {
                 return [
@@ -582,8 +572,10 @@
         :brands="$product['brands'] ?? null" />
 
     {{-- Third Section of Individual Product Page: Key Benefits ("Where the Material Makes a Difference") --}}
-    <x-product-benefits-section :title="$product['benefitsTitle'] ?? 'Where the Material Makes a Difference'"
-        :description="$product['benefitsDescription'] ?? null" :overline="$product['benefitsOverline'] ?? 'KEY BENEFITS'" :benefits="$product['benefits'] ?? null" />
+    @if (!empty($product['benefitsTitle']) || !empty($product['benefitsDescription']) || !empty($product['benefits']))
+        <x-product-benefits-section :title="$product['benefitsTitle'] ?? null"
+            :description="$product['benefitsDescription'] ?? null" :overline="$product['benefitsOverline'] ?? null" :benefits="$product['benefits'] ?? []" />
+    @endif
 
     {{-- Fourth Section of Individual Product Page: Compatible Technologies --}}
     @if (!empty($product['technologies']))

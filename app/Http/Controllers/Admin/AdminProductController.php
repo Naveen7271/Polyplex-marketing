@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\ContactEnquiry;
+use App\Models\GalleryVideo;
 use App\Models\Product;
 use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
@@ -32,6 +33,7 @@ class AdminProductController
         $totalEnquiries = ContactEnquiry::count();
         $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
         $totalSupportPages = SupportPage::count();
+        $totalGalleryVideos = GalleryVideo::count();
         $announcement = SiteSetting::announcement();
 
         return view('admin.dashboard', compact(
@@ -43,6 +45,7 @@ class AdminProductController
             'totalEnquiries',
             'unreadEnquiries',
             'totalSupportPages',
+            'totalGalleryVideos',
             'announcement'
         ));
     }

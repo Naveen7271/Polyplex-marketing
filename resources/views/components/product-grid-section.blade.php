@@ -8,7 +8,7 @@ You can replace these images at any time with high-resolution assets or pass cus
 <x-product-grid-section :products="$customProducts" />
 --}}
 @props([
-    'title' => 'Discover Our Products',
+    'title' => 'Explore our products',
     'products' => null,
 ])
 
@@ -101,10 +101,10 @@ You can replace these images at any time with high-resolution assets or pass cus
         $items = $dbProducts->map(function ($p) {
             $words = explode(' ', $p->name);
             $mid = ceil(count($words) / 2);
-            $line1 = implode(' ', array_slice($words, 0, (int)$mid));
-            $line2 = implode(' ', array_slice($words, (int)$mid));
+            $line1 = implode(' ', array_slice($words, 0, (int) $mid));
+            $line2 = implode(' ', array_slice($words, (int) $mid));
             $fallbackImage = 'images/products/' . $p->slug . '.jpg';
-            $image = ! empty($p->banner_image)
+            $image = !empty($p->banner_image)
                 ? $p->banner_image
                 : (file_exists(public_path($fallbackImage)) ? $fallbackImage : null);
             return [

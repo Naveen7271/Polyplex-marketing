@@ -10,7 +10,7 @@ Pass custom title, description, or bannerImage props:
 @props([
     'title' => 'Applications That Make an Impact',
     'description' => 'Engineered to meet varied printing requirements, our media supports diverse applications across commercial, industrial, retail and specialised environments with consistent performance and reliability.',
-    'bannerImage' => '/images/applicationthat.png',
+    'bannerImage' => '/images/applicationthat.jpg',
     'bannerAlt' => 'Applications That Make an Impact',
 ])
 
@@ -66,13 +66,11 @@ Pass custom title, description, or bannerImage props:
         {{-- Mobile Image (Bottom Half Framed on Boy & House) --}}
         <div class="md:hidden absolute inset-x-0 bottom-0 h-[62%] overflow-hidden pointer-events-none">
             <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}"
-                class="w-full h-full object-cover object-[42%_60%] scale-[1.55] origin-[40%_65%]"
-                loading="lazy" />
+                class="w-full h-full object-cover object-[42%_60%] scale-[1.55] origin-[40%_65%]" loading="lazy" />
         </div>
 
         {{-- Desktop Image (Right Side Anchored, Cropped Past Right Edge Margin) --}}
-        <div
-            class="hidden md:block absolute inset-y-0 right-0 md:w-[60%] lg:w-[56%] overflow-hidden pointer-events-none">
+        <div class="hidden md:block absolute inset-y-0 right-0 md:w-[60%] lg:w-[56%] overflow-hidden pointer-events-none">
             <img src="{{ $resolvedBannerUrl }}" alt="{{ $bannerAlt }}" class="h-full max-w-none object-cover object-center"
                 style="width: 116%;" loading="lazy" />
         </div>
@@ -91,12 +89,12 @@ Pass custom title, description, or bannerImage props:
     <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-8 md:py-16">
         <div class="max-w-xl">
             <h2 id="product-impact-heading"
-                class="font-heading font-[700] text-[32px] sm:text-[32px] lg:text-[24px] text-white tracking-tight leading-snug">
+                class="font-heading font-[700] text-[24px] sm:text-[32px] lg:text-[32px] text-white tracking-tight leading-snug">
                 {{ $title }}
             </h2>
 
             @if (!empty($description))
-                <p class="mt-3 sm:mt-4 font-sans font-[500] text-[14px] sm:text-[16px] text-white/90 leading-relaxed">
+                <p class="mt-3 sm:mt-5 font-sans font-[500] text-[14px] sm:text-[16px] text-white/90 leading-relaxed">
                     {{ $description }}
                 </p>
             @endif
