@@ -391,4 +391,58 @@ class BrandProductCatalogTest extends TestCase
         $this->assertStringNotContainsString('href="#digital-labels"', $sectionHtml);
         $this->assertStringNotContainsString('href="#inkjet-photo-media"', $sectionHtml);
     }
+
+    public function test_novalife_compatibility_notes_use_proper_three_level_indentation_only_for_novalife(): void
+    {
+        $notes = [
+            'A. Electrophotography – (ElectroInk and Dry Toner)',
+            'Ink: Dry Toner',
+            'B. Other Printing Technologies',
+            'Hybrid Printing (Offset + Digital)',
+            '• Standard Offset Printing',
+            '• Flexo Printing',
+            'Brands: Konica Minolta | Xerox | Canon imagePRESS | Ricoh | Fujifilm Revoria',
+            'Printing Recommendations',
+            '• For the best results, use UV inks with an alcohol dampening system.',
+        ];
+
+        $categories = [
+            [
+                'id' => 'novalife-cat',
+                'name' => 'Matte Non-Tear Media',
+                'items' => [
+                    [
+                        'id' => 'falcon-200',
+                        'name' => 'NovaLife Falcon 200 DS (Falcon 200)',
+                        'compatibility_notes' => $notes,
+                    ],
+                ],
+            ],
+        ];
+
+        $novalifeView = $this->blade(
+            '<x-brand-products-catalog-section :categories="$categories" brand-name="NovaLife" />',
+            ['categories' => $categories]
+        );
+
+        $novalifeView->assertSee('<li class="ml-0 list-disc">A. Electrophotography – (ElectroInk and Dry Toner)</li>', false);
+        $novalifeView->assertSee('<li class="ml-6 list-[circle]">Ink: Dry Toner</li>', false);
+        $novalifeView->assertSee('<li class="ml-0 list-disc">B. Other Printing Technologies</li>', false);
+        $novalifeView->assertSee('<li class="ml-6 list-[circle]">Hybrid Printing (Offset + Digital)</li>', false);
+        $novalifeView->assertSee('<li class="ml-12 list-[circle]">Standard Offset Printing</li>', false);
+        $novalifeView->assertSee('<li class="ml-12 list-[circle]">Flexo Printing</li>', false);
+        $novalifeView->assertSee('<li class="ml-6 list-[circle]">Brands: Konica Minolta | Xerox | Canon imagePRESS | Ricoh | Fujifilm Revoria</li>', false);
+        $novalifeView->assertSee('<li class="ml-6 list-[circle]">Printing Recommendations</li>', false);
+        $novalifeView->assertSee('<li class="ml-12 list-[circle]">For the best results, use UV inks with an alcohol dampening system.</li>', false);
+        $novalifeView->assertDontSee('• Standard Offset Printing', false);
+
+        // Other brands do not receive NovaLife-specific indentation
+        $otherBrandView = $this->blade(
+            '<x-brand-products-catalog-section :categories="$categories" brand-name="NovaJet" />',
+            ['categories' => $categories]
+        );
+
+        $otherBrandView->assertDontSee('ml-6 list-[circle]', false);
+        $otherBrandView->assertDontSee('ml-12 list-[circle]', false);
+    }
 }

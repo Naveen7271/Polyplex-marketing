@@ -223,15 +223,44 @@ Usage:
 
                                     {{-- Ink & Printer Compatibility --}}
                                     @if (!empty($compatibilityNotes))
+                                        @php
+                                            $isNovaLife = strtolower(trim((string) $brandName)) === 'novalife';
+                                            $hasStructuredCompatibility = $isNovaLife && collect($compatibilityNotes)->contains(function ($note) {
+                                                $trimmed = trim((string) $note);
+                                                return preg_match('/^[A-Z]\.\s+/u', $trimmed) === 1
+                                                    || preg_match('/^[•◦]\s*/u', $trimmed) === 1;
+                                            });
+                                        @endphp
                                         <div class="border-t border-slate-200 pt-6">
                                             <h5 class="font-heading font-semibold text-[13.5px] sm:text-[14px] text-[#0E4174] mb-3">
                                                 Ink &amp; Printer Compatibility:
                                             </h5>
-                                            <ul class="list-disc pl-5 space-y-1.5 font-sans text-[13px] sm:text-[13.5px] leading-[1.6] text-slate-700">
-                                                @foreach ($compatibilityNotes as $note)
-                                                    <li>{{ $note }}</li>
-                                                @endforeach
-                                            </ul>
+                                            @if ($hasStructuredCompatibility)
+                                                <ul class="list-disc pl-5 space-y-1.5 font-sans text-[13px] sm:text-[13.5px] leading-[1.6] text-slate-700">
+                                                    @foreach ($compatibilityNotes as $note)
+                                                        @php
+                                                            $rawNote = trim((string) $note);
+                                                            if (preg_match('/^(?:[•◦]\s*|[\-\*]\s+)/u', $rawNote) === 1) {
+                                                                $indentClass = 'ml-12 list-[circle]';
+                                                                $displayNote = trim((string) preg_replace('/^(?:[•◦]\s*|[\-\*]\s+)/u', '', $rawNote));
+                                                            } elseif (preg_match('/^[A-Z]\.\s+/u', $rawNote) === 1) {
+                                                                $indentClass = 'ml-0 list-disc';
+                                                                $displayNote = $rawNote;
+                                                            } else {
+                                                                $indentClass = 'ml-6 list-[circle]';
+                                                                $displayNote = $rawNote;
+                                                            }
+                                                        @endphp
+                                                        <li class="{{ $indentClass }}">{{ $displayNote }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @else
+                                                <ul class="list-disc pl-5 space-y-1.5 font-sans text-[13px] sm:text-[13.5px] leading-[1.6] text-slate-700">
+                                                    @foreach ($compatibilityNotes as $note)
+                                                        <li>{{ $note }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @endif
                                         </div>
                                     @endif
 
