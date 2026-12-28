@@ -21,13 +21,13 @@ use App\Http\Controllers\Admin\AdminProductTechnologyController;
 use App\Http\Controllers\Admin\AdminSupportPageController;
 use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\SearchController;
+use App\Http\Requests\StoreContactEnquiryRequest;
 use App\Models\Brand;
 use App\Models\ContactEnquiry;
 use App\Models\Product;
 use App\Models\SupportPage;
 use App\Support\BlogData;
 use App\Support\NewsData;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -235,7 +235,7 @@ Route::get('/news/{slug}', function (string $slug) {
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogData::find($slug);
 
-    if (! $post) {
+    if (!$post) {
         abort(404);
     }
 
@@ -249,41 +249,27 @@ Route::get('/blogs/{slug}', function (string $slug) {
     return redirect()->route('blog.show', ['slug' => $slug]);
 });
 
-Route::post('/contact', function (Request $request) {
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'company' => 'nullable|string|max:255',
-        'email' => 'required|email|max:255',
-        'phone' => 'required|string|max:50',
-        'city' => 'required|string|max:120',
-        'state' => 'required|string|max:120',
-        'country' => 'required|string|max:120',
-        'nature_of_enquiry' => 'required|string|max:120',
-        'product_category' => 'nullable|string|max:255',
-        'printing_technology' => 'nullable|string|max:255',
-        'application_requirement' => 'required|string|max:500',
-        'message' => 'nullable|string|max:5000',
-        'privacy_agreed' => 'accepted',
-    ]);
+    Route::post('/contact', function (StoreContactEnquiryRequest $request) {
+        $validated = $request->validated();
 
-    ContactEnquiry::create([
-        'name' => $validated['name'],
-        'company' => $validated['company'] ?? null,
-        'email' => $validated['email'],
-        'phone' => $validated['phone'],
-        'city' => $validated['city'],
-        'state' => $validated['state'],
-        'country' => $validated['country'],
-        'nature_of_enquiry' => $validated['nature_of_enquiry'],
-        'product_category' => $validated['product_category'] ?? null,
-        'printing_technology' => $validated['printing_technology'] ?? null,
-        'application_requirement' => $validated['application_requirement'],
-        'message' => $validated['message'] ?? null,
-        'privacy_agreed' => true,
-    ]);
+        ContactEnquiry::create([
+            'name' => $validated['name'],
+            'company' => $validated['company'] ?? null,
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'city' => $validated['city'],
+            'state' => $validated['state'],
+            'country' => $validated['country'],
+            'nature_of_enquiry' => $validated['nature_of_enquiry'],
+            'product_category' => $validated['product_category'] ?? null,
+            'printing_technology' => $validated['printing_technology'] ?? null,
+            'application_requirement' => $validated['application_requirement'],
+            'message' => $validated['message'] ?? null,
+            'privacy_agreed' => true,
+        ]);
 
-    return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
-})->name('contact.submit');
+        return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
+})->middleware('throttle:10,1')->name('contact.submit');
 
 Route::get('/privacy-and-transparency', function () {
     return view('privacy-and-transparency');
@@ -311,7 +297,7 @@ Route::get('/support/{slug}', function (string $slug) {
         $supportPage = null;
     }
 
-    abort_if(! $supportPage, 404);
+    abort_if(!$supportPage, 404);
 
     return view('support-pages.show', compact('supportPage'));
 })->where('slug', '[A-Za-z0-9\-_]+')->name('support-pages.show');
@@ -339,7 +325,7 @@ Route::get('/products/{slug}', function (string $slug) {
 
     $isBrand = in_array($normalizedSlug, $brandSlugs, true);
 
-    if (! $isBrand) {
+    if (!$isBrand) {
         try {
             $isBrand = Schema::hasTable('brands')
                 && Brand::where('slug', $normalizedSlug)->exists();

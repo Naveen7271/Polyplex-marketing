@@ -93,6 +93,12 @@ Contact Page Hero & Support Enquiry Section
                 id="contact-support-form">
                 @csrf
 
+                {{-- Anti-bot honeypot field (hidden from real users) --}}
+                <div class="hidden" aria-hidden="true">
+                    <label for="contact-website">Website</label>
+                    <input type="text" name="website" id="contact-website" value="" tabindex="-1" autocomplete="off" />
+                </div>
+
                 {{-- Row 1: Full Name*, Company, Email Address*, Phone Number* --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 lg:gap-x-8 gap-y-6">
                     <div>
@@ -105,6 +111,10 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-name"
                             value="{{ old('name') }}"
                             placeholder="Your Name"
+                            minlength="2"
+                            maxlength="120"
+                            pattern="^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ\s.'\-]{1,119}$"
+                            title="Please enter your full name using letters only (2–120 characters)."
                             required
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
@@ -123,6 +133,8 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-company"
                             value="{{ old('company') }}"
                             placeholder="Company"
+                            minlength="2"
+                            maxlength="150"
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
                         @error('company')
@@ -140,6 +152,7 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-email"
                             value="{{ old('email') }}"
                             placeholder="Email Address"
+                            maxlength="255"
                             required
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
@@ -158,6 +171,10 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-phone"
                             value="{{ old('phone') }}"
                             placeholder="Phone Number"
+                            minlength="7"
+                            maxlength="25"
+                            pattern="^\+?[\d\s\-()]{7,25}$"
+                            title="Please enter a valid phone number (7–15 digits)."
                             required
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
@@ -179,6 +196,9 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-city"
                             value="{{ old('city') }}"
                             placeholder="City Name"
+                            minlength="2"
+                            maxlength="120"
+                            title="Please enter a valid city name."
                             required
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
@@ -197,6 +217,9 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-state"
                             value="{{ old('state') }}"
                             placeholder="State Name"
+                            minlength="2"
+                            maxlength="120"
+                            title="Please enter a valid state name."
                             required
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
@@ -217,7 +240,7 @@ Contact Page Hero & Support Enquiry Section
                                 class="w-full appearance-none bg-transparent border-0 border-b border-slate-300 {{ old('country') ? 'text-slate-900' : 'text-slate-400' }} text-[13.5px] pb-2 pt-1 pl-0 pr-7 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
                             >
                                 <option value="" disabled {{ old('country') ? '' : 'selected' }}>Your Country</option>
-                                @foreach (['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Germany', 'Australia', 'Thailand', 'Indonesia', 'Other'] as $country)
+                                @foreach (\App\Http\Requests\StoreContactEnquiryRequest::ALLOWED_COUNTRIES as $country)
                                     <option value="{{ $country }}" class="text-slate-900" {{ old('country') === $country ? 'selected' : '' }}>{{ $country }}</option>
                                 @endforeach
                             </select>
@@ -242,7 +265,7 @@ Contact Page Hero & Support Enquiry Section
                                 class="w-full appearance-none bg-transparent border-0 border-b border-slate-300 {{ old('nature_of_enquiry') ? 'text-slate-900' : 'text-slate-400' }} text-[13.5px] pb-2 pt-1 pl-0 pr-7 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors cursor-pointer"
                             >
                                 <option value="" disabled {{ old('nature_of_enquiry') ? '' : 'selected' }}>Select</option>
-                                @foreach (['Product Information', 'Sample Request', 'Technical Support', 'Application Guidance', 'Distributor / Business Enquiry', 'Other'] as $nature)
+                                @foreach (\App\Http\Requests\StoreContactEnquiryRequest::ALLOWED_ENQUIRY_NATURES as $nature)
                                     <option value="{{ $nature }}" class="text-slate-900" {{ old('nature_of_enquiry') === $nature ? 'selected' : '' }}>{{ $nature }}</option>
                                 @endforeach
                             </select>
@@ -268,6 +291,8 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-product-category"
                             value="{{ old('product_category') }}"
                             placeholder="Type your message here"
+                            minlength="2"
+                            maxlength="255"
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
                         @error('product_category')
@@ -285,6 +310,8 @@ Contact Page Hero & Support Enquiry Section
                             id="contact-printing-technology"
                             value="{{ old('printing_technology') }}"
                             placeholder="Type your message here"
+                            minlength="2"
+                            maxlength="255"
                             class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                         />
                         @error('printing_technology')
@@ -304,6 +331,8 @@ Contact Page Hero & Support Enquiry Section
                         id="contact-application-requirement"
                         value="{{ old('application_requirement') }}"
                         placeholder="Type your message here"
+                        minlength="3"
+                        maxlength="500"
                         required
                         class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 transition-colors"
                     />
@@ -322,6 +351,8 @@ Contact Page Hero & Support Enquiry Section
                         id="contact-message"
                         rows="1"
                         placeholder="Type your message here"
+                        minlength="5"
+                        maxlength="5000"
                         class="w-full bg-transparent border-0 border-b border-slate-300 text-slate-900 placeholder-slate-400 text-[13.5px] pb-2 pt-1 px-0 focus:outline-none focus:border-[#0E4174] focus:ring-0 resize-none transition-colors"
                     >{{ old('message') }}</textarea>
                     @error('message')

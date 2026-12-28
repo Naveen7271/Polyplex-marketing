@@ -165,6 +165,57 @@ class ContactPageTest extends TestCase
     }
 
     /**
+     * Test that junk, bot honeypot, disposable email, dummy phone, and link-spam submissions are rejected.
+     */
+    public function test_contact_form_rejects_junk_and_bot_submissions(): void
+    {
+        // Honeypot filled by bot
+        $honeypotResponse = $this->post(route('contact.submit'), [
+            'website' => 'https://spam-bot.example',
+            'name' => 'John Doe',
+            'email' => 'john@example.com',
+            'phone' => '+91 98765 43210',
+            'city' => 'Mumbai',
+            'state' => 'Maharashtra',
+            'country' => 'India',
+            'nature_of_enquiry' => 'Sample Request',
+            'application_requirement' => 'Photobooks',
+            'privacy_agreed' => '1',
+        ]);
+        $honeypotResponse->assertSessionHasErrors(['website']);
+
+        // Junk field values (numbers as name/city, disposable email, dummy phone, unlisted country/nature, URLs in text)
+        $junkResponse = $this->post(route('contact.submit'), [
+            'name' => '123456',
+            'company' => 'https://spam.example',
+            'email' => 'junk@mailinator.com',
+            'phone' => '1234567890',
+            'city' => '99999',
+            'state' => 'x',
+            'country' => 'Atlantis',
+            'nature_of_enquiry' => 'Spam Offer',
+            'application_requirement' => 'Visit https://buy-backlinks.example now',
+            'message' => 'aaaaaaaaaa https://casino.example',
+            'privacy_agreed' => '1',
+        ]);
+
+        $junkResponse->assertSessionHasErrors([
+            'name',
+            'company',
+            'email',
+            'phone',
+            'city',
+            'state',
+            'country',
+            'nature_of_enquiry',
+            'application_requirement',
+            'message',
+        ]);
+
+        $this->assertDatabaseCount('contact_enquiries', 0);
+    }
+
+    /**
      * Test that the navbar marks the Contact item as active when on /contact.
      */
     public function test_navbar_highlights_contact_when_active(): void
