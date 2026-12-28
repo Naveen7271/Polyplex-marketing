@@ -601,6 +601,27 @@ class AdminPanelTest extends TestCase
 
         $oversizedResponse->assertStatus(200);
         $oversizedResponse->assertSee('Unable to save changes. Please fix the following:', false);
-        $oversizedResponse->assertSee('6144 kilobytes', false);
+        $oversizedResponse->assertSee('The image must not be larger than 6MB.', false);
+
+        // PHP-level upload failure (e.g. UPLOAD_ERR_INI_SIZE) shows clear 6MB message instead of generic failure
+        $phpFailedUpload = new UploadedFile(
+            tempnam(sys_get_temp_dir(), 'php_err_'),
+            'heavy-photo.jpg',
+            'image/jpeg',
+            UPLOAD_ERR_INI_SIZE,
+            true
+        );
+
+        $iniErrorResponse = $this->withSession(['admin_logged_in' => true])
+            ->from(route('admin.products.edit', $product))
+            ->followingRedirects()
+            ->post(route('admin.products.technologies.store', $product), [
+                'preset_key' => 'custom',
+                'title' => 'Heavy Tech',
+                'image_file' => $phpFailedUpload,
+            ]);
+
+        $iniErrorResponse->assertStatus(200);
+        $iniErrorResponse->assertSee('The image is too large to upload. Maximum allowed image size is 6MB.', false);
     }
 }

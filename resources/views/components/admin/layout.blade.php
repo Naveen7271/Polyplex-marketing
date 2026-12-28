@@ -241,5 +241,55 @@
     </div>
 </div>
 
+<script>
+    (function () {
+        const MAX_IMAGE_BYTES = 6 * 1024 * 1024; // 6MB
+        const MAX_AVATAR_BYTES = 5 * 1024 * 1024; // 5MB
+
+        function getMaxBytes(input) {
+            return input.name === 'avatar_file' ? MAX_AVATAR_BYTES : MAX_IMAGE_BYTES;
+        }
+
+        function clearClientFileError(input) {
+            const existing = input.parentElement ? input.parentElement.querySelector('.admin-client-file-error') : null;
+            if (existing) {
+                existing.remove();
+            }
+            input.classList.remove('border-red-400');
+        }
+
+        function showClientFileError(input, message) {
+            clearClientFileError(input);
+            input.classList.add('border-red-400');
+            if (!input.parentElement) return;
+            const err = document.createElement('p');
+            err.className = 'admin-client-file-error mt-1 text-xs font-medium text-red-600';
+            err.textContent = message;
+            input.parentElement.appendChild(err);
+        }
+
+        document.addEventListener('change', function (event) {
+            const input = event.target;
+            if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
+            if (!input.accept || !input.accept.includes('image')) return;
+
+            clearClientFileError(input);
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const maxBytes = getMaxBytes(input);
+            const maxMb = Math.round(maxBytes / (1024 * 1024));
+            if (file.size > maxBytes) {
+                const fileMb = (file.size / (1024 * 1024)).toFixed(1);
+                input.value = '';
+                showClientFileError(
+                    input,
+                    `Selected image (${fileMb} MB) exceeds the ${maxMb}MB maximum limit. Please choose a smaller image.`
+                );
+            }
+        });
+    })();
+</script>
+
 </body>
 </html>
