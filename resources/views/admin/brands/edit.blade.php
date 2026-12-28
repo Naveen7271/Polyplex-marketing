@@ -85,7 +85,7 @@
                                 </div>
                                 <input type="file" id="logo_file" name="logo_file" accept="image/*"
                                        class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0E4174] file:text-white hover:file:bg-[#0b3360] cursor-pointer border border-gray-300 rounded-lg p-1.5 bg-white" />
-                                <p class="text-[11px] text-gray-500 mt-1">Supports PNG, JPG, WEBP, SVG up to 10MB.</p>
+                                <p class="text-[11px] text-gray-500 mt-1">Supports PNG, JPG, WEBP, SVG up to 6MB.</p>
                             </div>
 
                             <div class="pt-1">
@@ -145,7 +145,7 @@
                                 </div>
                                 <input type="file" id="banner_file" name="banner_file" accept="image/*"
                                        class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0E4174] file:text-white hover:file:bg-[#0b3360] cursor-pointer border border-gray-300 rounded-lg p-1.5 bg-white" />
-                                <p class="text-[11px] text-gray-500 mt-1">Supports PNG, JPG, WEBP up to 10MB.</p>
+                                <p class="text-[11px] text-gray-500 mt-1">Supports PNG, JPG, WEBP up to 6MB.</p>
                             </div>
 
                             <div class="pt-1">

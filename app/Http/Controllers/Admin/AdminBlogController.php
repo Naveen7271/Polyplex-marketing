@@ -112,7 +112,7 @@ class AdminBlogController
             'read_time' => ['nullable', 'string', 'max:60'],
             'excerpt' => ['nullable', 'string', 'max:2000'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'image_alt' => ['nullable', 'string', 'max:255'],
             'tags_text' => ['nullable', 'string', 'max:1000'],
             'likes_count' => ['nullable', 'integer', 'min:0'],

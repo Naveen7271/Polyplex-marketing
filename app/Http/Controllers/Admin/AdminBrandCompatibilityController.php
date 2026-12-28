@@ -22,6 +22,10 @@ class AdminBrandCompatibilityController
             $key = $request->input('preset_key');
 
             if (isset($presets[$key])) {
+                $request->validate([
+                    'image_file' => ['nullable', 'file', 'image', 'max:6144'],
+                ]);
+
                 $compData = $presets[$key];
                 $compData['sort_order'] = $request->input('sort_order', $brand->compatibilities()->count() + 1);
 
@@ -49,7 +53,7 @@ class AdminBrandCompatibilityController
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
@@ -84,7 +88,7 @@ class AdminBrandCompatibilityController
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);

@@ -212,6 +212,23 @@
                 {{ session('error') }}
             </div>
         @endif
+        @if($errors->any())
+            <div class="mx-6 mt-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm" role="alert">
+                <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <p class="font-semibold">Unable to save changes. Please fix the following:</p>
+                        <ul class="mt-1 list-disc list-inside space-y-0.5 text-xs sm:text-sm">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        @endif
 
         {{-- Page Content --}}
         <main class="flex-1 p-6">

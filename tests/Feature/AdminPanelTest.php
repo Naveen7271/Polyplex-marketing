@@ -547,4 +547,60 @@ class AdminPanelTest extends TestCase
 
         $this->get('/non-existent-brand-slug')->assertStatus(404);
     }
+
+    /**
+     * Test that admin image upload validation errors are visibly rendered in the admin layout.
+     */
+    public function test_admin_displays_image_upload_validation_errors_instead_of_failing_silently(): void
+    {
+        $product = Product::create([
+            'name' => 'Non-Tear Media',
+            'slug' => 'non-tear-media',
+            'category' => 'Non-Tear Media',
+            'is_active' => true,
+        ]);
+
+        $invalidFile = UploadedFile::fake()->create('document.txt', 100, 'text/plain');
+
+        // Custom technology upload failure shows error in admin layout
+        $response = $this->withSession(['admin_logged_in' => true])
+            ->from(route('admin.products.edit', $product))
+            ->followingRedirects()
+            ->post(route('admin.products.technologies.store', $product), [
+                'preset_key' => 'custom',
+                'title' => 'Test Tech',
+                'image_file' => $invalidFile,
+            ]);
+
+        $response->assertStatus(200);
+        $response->assertSee('Unable to save changes. Please fix the following:', false);
+        $response->assertSee('image file', false);
+
+        // Preset branch upload failure also fails validation and displays error
+        $presetResponse = $this->withSession(['admin_logged_in' => true])
+            ->from(route('admin.products.edit', $product))
+            ->followingRedirects()
+            ->post(route('admin.products.technologies.store', $product), [
+                'preset_key' => 'hp-indigo',
+                'image_file' => $invalidFile,
+            ]);
+
+        $presetResponse->assertStatus(200);
+        $presetResponse->assertSee('Unable to save changes. Please fix the following:', false);
+
+        // Image larger than 6MB (6144 KB) is rejected with visible validation error
+        $oversizedImage = UploadedFile::fake()->image('oversized.jpg')->size(6500);
+        $oversizedResponse = $this->withSession(['admin_logged_in' => true])
+            ->from(route('admin.products.edit', $product))
+            ->followingRedirects()
+            ->post(route('admin.products.technologies.store', $product), [
+                'preset_key' => 'custom',
+                'title' => 'Large Tech',
+                'image_file' => $oversizedImage,
+            ]);
+
+        $oversizedResponse->assertStatus(200);
+        $oversizedResponse->assertSee('Unable to save changes. Please fix the following:', false);
+        $oversizedResponse->assertSee('6144 kilobytes', false);
+    }
 }

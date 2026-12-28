@@ -67,6 +67,10 @@ class AdminApplicationController
             $key = $request->input('preset_key');
 
             if (isset($presets[$key])) {
+                $request->validate([
+                    'image_file' => ['nullable', 'file', 'image', 'max:6144'],
+                ]);
+
                 $appData = $presets[$key];
                 $appData['product_id'] = $targetProduct->id;
                 $appData['sort_order'] = $request->input('sort_order', $targetProduct->applications()->count() + 1);
@@ -101,7 +105,7 @@ class AdminApplicationController
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
@@ -165,7 +169,7 @@ class AdminApplicationController
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);

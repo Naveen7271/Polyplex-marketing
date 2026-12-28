@@ -24,6 +24,10 @@ class AdminProductApplicationCategoryItemController
         if (! empty($presetKey) && $presetKey !== 'custom') {
             $itemPresets = ProductApplicationCategory::getItemPresets();
             if (isset($itemPresets[$presetKey])) {
+                $request->validate([
+                    'image_file' => ['nullable', 'file', 'image', 'max:6144'],
+                ]);
+
                 $preset = $itemPresets[$presetKey];
                 $title = $request->filled('title') ? trim((string) $request->input('title')) : $preset['title'];
                 $image = $request->filled('image') ? trim((string) $request->input('image')) : $preset['image'];
@@ -48,7 +52,7 @@ class AdminProductApplicationCategoryItemController
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
@@ -87,7 +91,7 @@ class AdminProductApplicationCategoryItemController
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'string', 'max:500'],
-            'image_file' => ['nullable', 'file', 'image', 'max:10240'],
+            'image_file' => ['nullable', 'file', 'image', 'max:6144'],
             'alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);

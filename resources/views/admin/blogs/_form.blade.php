@@ -137,7 +137,7 @@
                 </div>
                 <input type="file" id="image_file" name="image_file" accept="image/*"
                        class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0E4174] file:text-white hover:file:bg-[#0b3360] cursor-pointer border border-gray-300 rounded-lg p-1.5 bg-white" />
-                <p class="text-[11px] text-gray-500 mt-1">Used for both the article hero banner and the blog listing card. Supports JPG, PNG, WEBP up to 10MB.</p>
+                <p class="text-[11px] text-gray-500 mt-1">Used for both the article hero banner and the blog listing card. Supports JPG, PNG, WEBP up to 6MB.</p>
                 @error('image_file') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>
 

@@ -79,7 +79,7 @@
                             </div>
                             <input type="file" id="banner_image_file" name="banner_image_file" accept="image/*"
                                    class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0E4174] file:text-white hover:file:bg-[#0b3360] cursor-pointer border border-gray-300 rounded-lg p-1.5 bg-white" />
-                            <p class="text-[11px] text-gray-500">Header hero banner for product detail page. Supports JPG, PNG, WEBP up to 10MB.</p>
+                            <p class="text-[11px] text-gray-500">Header hero banner for product detail page. Supports JPG, PNG, WEBP up to 6MB.</p>
                             <div class="pt-1">
                                 <label for="banner_image" class="block text-xs text-gray-500 mb-1">Or existing image path (optional):</label>
                                 <input type="text" id="banner_image" name="banner_image" value="{{ old('banner_image') }}" placeholder="images/products/banner-non-tear.jpg"
