@@ -157,19 +157,19 @@
                     <div class="bg-gray-50/70 p-4 rounded-xl border border-gray-200 space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="min-w-0">
-                                <label for="benefits_overline" class="block text-xs font-medium text-gray-700 mb-1">Overline</label>
-                                <input type="text" id="benefits_overline" name="benefits_overline" value="{{ old('benefits_overline', 'KEY BENEFITS') }}"
-                                       placeholder="KEY BENEFITS"
+                                <label for="benefits_overline" class="block text-xs font-medium text-gray-700 mb-1">Overline <span class="text-gray-400 font-normal">(optional)</span></label>
+                                <input type="text" id="benefits_overline" name="benefits_overline" value="{{ old('benefits_overline') }}"
+                                       placeholder="KEY BENEFITS (leave blank for no-heading layout)"
                                        class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E4174]" />
                             </div>
                             <div class="sm:col-span-2 min-w-0">
-                                <label for="benefits_title" class="block text-xs font-medium text-gray-700 mb-1">Heading</label>
+                                <label for="benefits_title" class="block text-xs font-medium text-gray-700 mb-1">Heading <span class="text-gray-400 font-normal">(leave blank for 2-column callout layout without section heading)</span></label>
                                 <input type="text" id="benefits_title" name="benefits_title" value="{{ old('benefits_title') }}"
                                        placeholder="Where the Material Makes a Difference"
                                        class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E4174]" />
                             </div>
                             <div class="sm:col-span-3 min-w-0">
-                                <label for="benefits_description" class="block text-xs font-medium text-gray-700 mb-1">Description</label>
+                                <label for="benefits_description" class="block text-xs font-medium text-gray-700 mb-1">Description <span class="text-gray-400 font-normal">(optional)</span></label>
                                 <textarea id="benefits_description" name="benefits_description" rows="2"
                                           placeholder="Photobooks and albums benefit from pages designed for repeated handling..."
                                           class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E4174] resize-none">{{ old('benefits_description') }}</textarea>
@@ -178,6 +178,8 @@
 
                         <div id="create-benefits-list" class="space-y-2 pt-2">
                             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                                <input type="text" name="benefit_titles[]" placeholder="Item Heading (optional, e.g. Picture the Possibilities)"
+                                       class="sm:w-1/3 min-w-0 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
                                 <input type="text" name="benefits[]" placeholder="e.g. Resistance to tearing compared with conventional paper..."
                                        class="flex-1 min-w-0 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
                                 <button type="button" onclick="this.parentElement.remove()"
@@ -332,6 +334,8 @@
                     const row = document.createElement('div');
                     row.className = 'flex flex-col sm:flex-row items-stretch sm:items-center gap-2';
                     row.innerHTML = `
+                        <input type="text" name="benefit_titles[]" placeholder="Item Heading (optional, e.g. Choose Your Finish)"
+                               class="sm:w-1/3 min-w-0 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
                         <input type="text" name="benefits[]" placeholder="e.g. Choice of product formats and finishes..."
                                class="flex-1 min-w-0 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
                         <button type="button" onclick="this.parentElement.remove()"

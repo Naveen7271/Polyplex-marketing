@@ -629,4 +629,80 @@ class ProductDynamicSectionsTest extends TestCase
         $page->assertDontSee('Photobooks and albums benefit from pages designed for repeated handling.');
         $page->assertDontSee('Resistance to tearing compared with conventional paper');
     }
+
+    public function test_admin_can_create_and_render_unheaded_two_column_benefits_with_item_titles(): void
+    {
+        $createResponse = $this->withSession($this->adminSession())->post(route('admin.products.store'), [
+            'name' => 'Inkjet Photo Film',
+            'slug' => 'inkjet-photo-film',
+            'category' => 'Inkjet Media',
+            'benefits_overline' => '',
+            'benefits_title' => '',
+            'benefits_description' => '',
+            'benefit_titles' => ['Picture the Possibilities', ''],
+            'benefits' => [
+                'Create photo prints, portfolio images, studio displays and other photographic applications using a media grade matched to the inkjet process.',
+                'Temporary second benefit content.',
+            ],
+            'technologies' => [],
+            'is_active' => 1,
+        ]);
+
+        $createResponse->assertRedirect();
+        $product = Product::where('slug', 'inkjet-photo-film')->firstOrFail();
+
+        $secondBenefit = $product->benefits()->orderBy('sort_order')->skip(1)->firstOrFail();
+        $this->withSession($this->adminSession())->put(route('admin.products.benefits.update', [$product, $secondBenefit]), [
+            'title' => 'Choose Your Finish',
+            'content' => 'A gloss, satin, lustre or matte appearance can change how an image looks and feels. Show only finishes that are genuinely available in the approved PDPL range.',
+            'sort_order' => 2,
+        ])->assertRedirect();
+
+        $page = $this->get(route('products.show', $product->slug));
+
+        $page->assertStatus(200);
+        $page->assertSee('id="product-benefits"', false);
+        $page->assertSee('md:grid-cols-2', false);
+        $page->assertSee('Picture the Possibilities');
+        $page->assertSee('Choose Your Finish');
+        $page->assertSee('Create photo prints, portfolio images, studio displays');
+        $page->assertDontSee('<h2 id="product-benefits-heading"', false);
+        $page->assertDontSee('KEY BENEFITS');
+
+        $headedProduct = Product::create([
+            'name' => 'Gloss Inkjet Film',
+            'slug' => 'gloss-inkjet-film',
+            'category' => 'Inkjet Media',
+            'benefits_overline' => 'KEY BENEFITS',
+            'benefits_title' => 'Why Choose a Gloss Finish?',
+            'benefits_description' => 'A gloss surface can add visual impact to photographs, graphics and colour-rich designs.',
+            'is_active' => true,
+        ]);
+
+        $this->withSession($this->adminSession())->post(route('admin.products.benefits.store', $headedProduct), [
+            'title' => '',
+            'content' => 'Visually striking gloss surface.',
+            'sort_order' => 1,
+        ])->assertRedirect();
+
+        $this->withSession($this->adminSession())->post(route('admin.products.benefits.store', $headedProduct), [
+            'title' => '',
+            'content' => 'Options suited to applications that prioritise image presentation.',
+            'sort_order' => 2,
+        ])->assertRedirect();
+
+        $this->withSession($this->adminSession())->post(route('admin.products.benefits.store', $headedProduct), [
+            'title' => '',
+            'content' => 'Available grade-specific formats and finishes to be confirmed from the product catalogue.',
+            'sort_order' => 3,
+        ])->assertRedirect();
+
+        $headedPage = $this->get(route('products.show', $headedProduct->slug));
+
+        $headedPage->assertStatus(200);
+        $headedPage->assertSee('md:grid-cols-3', false);
+        $headedPage->assertSee('Why Choose a Gloss Finish?');
+        $headedPage->assertSee('KEY BENEFITS');
+        $headedPage->assertSee('Visually striking gloss surface.');
+    }
 }

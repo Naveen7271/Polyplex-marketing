@@ -3,12 +3,45 @@
     'breadcrumbs' => null,
 ])
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Admin Panel | Polyplex DigiPrint</title>
+    <script>
+        (function () {
+            const KEY = 'admin_scroll_restore';
+            try {
+                const raw = sessionStorage.getItem(KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                const isSamePath = saved && saved.path === window.location.pathname;
+                const isFresh = saved && (Date.now() - saved.ts) < 180000;
+                if (!isSamePath || !isFresh || typeof saved.y !== 'number') {
+                    sessionStorage.removeItem(KEY);
+                    return;
+                }
+                if ('scrollRestoration' in history) {
+                    history.scrollRestoration = 'manual';
+                }
+                if (saved.y > 0) {
+                    document.documentElement.classList.add('admin-scroll-pending');
+                    window.__adminPendingScrollY = saved.y;
+                    setTimeout(function () {
+                        document.documentElement.classList.remove('admin-scroll-pending');
+                    }, 1500);
+                } else {
+                    sessionStorage.removeItem(KEY);
+                }
+            } catch (e) {
+                sessionStorage.removeItem(KEY);
+            }
+        })();
+    </script>
+    <style>
+        html.admin-scroll-pending body { visibility: hidden !important; }
+    </style>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700|montserrat:600,700,800" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -279,8 +312,7 @@
     (function () {
         const SCROLL_STORAGE_KEY = 'admin_scroll_restore';
 
-        // Save scroll position before any admin form submission
-        document.addEventListener('submit', function () {
+        function saveCurrentScroll() {
             try {
                 sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify({
                     path: window.location.pathname,
@@ -290,43 +322,92 @@
             } catch (e) {
                 // Ignore storage errors in restricted contexts
             }
-        });
+        }
 
-        // Restore scroll position when returning to the same admin page after save/upload
+        // Save scroll position before any admin form submission (including programmatic submit)
+        document.addEventListener('submit', saveCurrentScroll, true);
+        const nativeFormSubmit = HTMLFormElement.prototype.submit;
+        HTMLFormElement.prototype.submit = function () {
+            saveCurrentScroll();
+            return nativeFormSubmit.apply(this, arguments);
+        };
+
+        // Restore scroll position immediately before first paint so the page never flashes at y=0
         function restoreSavedScroll() {
+            const finishPendingReveal = () => {
+                document.documentElement.classList.remove('admin-scroll-pending');
+            };
+
             try {
                 const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
-                if (!raw) return;
-
-                const saved = JSON.parse(raw);
-                const isSamePath = saved && saved.path === window.location.pathname;
-                const isFresh = saved && (Date.now() - saved.ts) < 15000;
-
-                if (!isSamePath || !isFresh || typeof saved.y !== 'number') {
-                    sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                if (!raw) {
+                    finishPendingReveal();
                     return;
                 }
 
+                const saved = JSON.parse(raw);
+                const isSamePath = saved && saved.path === window.location.pathname;
+                const isFresh = saved && (Date.now() - saved.ts) < 180000;
+
+                if (!isSamePath || !isFresh || typeof saved.y !== 'number' || saved.y <= 0) {
+                    sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                    finishPendingReveal();
+                    return;
+                }
+
+                const targetY = saved.y;
+                let userScrolled = false;
+                const markUserScrolled = () => { userScrolled = true; };
+
+                window.addEventListener('wheel', markUserScrolled, { passive: true, once: true });
+                window.addEventListener('touchstart', markUserScrolled, { passive: true, once: true });
+
                 const applyScroll = () => {
-                    window.scrollTo({ top: saved.y, left: 0, behavior: 'instant' });
+                    if (userScrolled) return;
+                    window.scrollTo(0, targetY);
                 };
 
+                // Apply immediately, then commit before revealing body on next frame
                 applyScroll();
-                requestAnimationFrame(applyScroll);
-                window.addEventListener('load', function () {
+                requestAnimationFrame(() => {
                     applyScroll();
+                    finishPendingReveal();
+                });
+
+                document.addEventListener('DOMContentLoaded', applyScroll, { once: true });
+
+                // Re-apply if images/media above the fold expand layout height while loading
+                let resizeObserver = null;
+                if (typeof ResizeObserver !== 'undefined' && document.body) {
+                    resizeObserver = new ResizeObserver(applyScroll);
+                    resizeObserver.observe(document.body);
+                }
+
+                const cleanup = () => {
+                    if (resizeObserver) {
+                        resizeObserver.disconnect();
+                        resizeObserver = null;
+                    }
                     sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                    finishPendingReveal();
+                };
+
+                window.addEventListener('load', () => {
+                    applyScroll();
+                    requestAnimationFrame(() => {
+                        applyScroll();
+                        cleanup();
+                    });
                 }, { once: true });
+
+                setTimeout(cleanup, 3000);
             } catch (e) {
                 sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                finishPendingReveal();
             }
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', restoreSavedScroll);
-        } else {
-            restoreSavedScroll();
-        }
+        restoreSavedScroll();
 
         // Auto-dismiss success toast after 4 seconds
         const toast = document.getElementById('admin-floating-toast');

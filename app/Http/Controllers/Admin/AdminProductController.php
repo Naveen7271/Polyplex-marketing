@@ -108,6 +108,8 @@ class AdminProductController
             'brand_ids.*' => ['exists:brands,id'],
             'benefits' => ['nullable', 'array'],
             'benefits.*' => ['nullable', 'string'],
+            'benefit_titles' => ['nullable', 'array'],
+            'benefit_titles.*' => ['nullable', 'string', 'max:255'],
             'technologies' => ['nullable', 'array'],
             'technologies.*.title' => ['nullable', 'string', 'max:255'],
             'technologies.*.description' => ['nullable', 'string'],
@@ -141,6 +143,7 @@ class AdminProductController
             $validated['banner_image_file'],
             $validated['brochure_file'],
             $validated['benefits'],
+            $validated['benefit_titles'],
             $validated['technologies'],
             $validated['application_categories']
         );
@@ -154,10 +157,13 @@ class AdminProductController
 
         // Create initial key benefits
         $benefitOrder = 1;
-        foreach ($request->input('benefits', []) as $benefitContent) {
+        $benefitTitles = $request->input('benefit_titles', []);
+        foreach ($request->input('benefits', []) as $idx => $benefitContent) {
             $trimmed = trim((string) $benefitContent);
-            if ($trimmed !== '') {
+            $trimmedTitle = trim((string) ($benefitTitles[$idx] ?? ''));
+            if ($trimmed !== '' || $trimmedTitle !== '') {
                 $product->benefits()->create([
+                    'title' => $trimmedTitle !== '' ? $trimmedTitle : null,
                     'content' => $trimmed,
                     'sort_order' => $benefitOrder++,
                 ]);

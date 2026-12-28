@@ -15,9 +15,14 @@ class AdminProductBenefitController
     public function store(Request $request, Product $product): RedirectResponse
     {
         $validated = $request->validate([
+            'title' => ['nullable', 'string', 'max:255'],
             'content' => ['required', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        $validated['title'] = isset($validated['title']) && trim($validated['title']) !== ''
+            ? trim($validated['title'])
+            : null;
 
         if (! isset($validated['sort_order'])) {
             $validated['sort_order'] = $product->benefits()->count() + 1;
@@ -36,9 +41,14 @@ class AdminProductBenefitController
         abort_unless($benefit->product_id === $product->id, 404);
 
         $validated = $request->validate([
+            'title' => ['nullable', 'string', 'max:255'],
             'content' => ['required', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        $validated['title'] = isset($validated['title']) && trim($validated['title']) !== ''
+            ? trim($validated['title'])
+            : null;
 
         $benefit->update($validated);
 

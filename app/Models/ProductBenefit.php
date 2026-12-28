@@ -17,6 +17,7 @@ class ProductBenefit extends Model
      */
     protected $fillable = [
         'product_id',
+        'title',
         'content',
         'sort_order',
     ];

@@ -528,7 +528,10 @@
         $product['benefitsTitle'] = !empty($dbProduct->benefits_title) ? $dbProduct->benefits_title : null;
         $product['benefitsDescription'] = !empty($dbProduct->benefits_description) ? $dbProduct->benefits_description : null;
         $product['benefits'] = $dbProduct->relationLoaded('benefits')
-            ? $dbProduct->benefits->pluck('content')->toArray()
+            ? $dbProduct->benefits->map(static fn ($b): array => [
+                'title' => $b->title,
+                'content' => $b->content,
+            ])->toArray()
             : [];
         if ($dbProduct->relationLoaded('technologies') && $dbProduct->technologies->isNotEmpty()) {
             $product['technologies'] = $dbProduct->technologies->map(function ($tech) {

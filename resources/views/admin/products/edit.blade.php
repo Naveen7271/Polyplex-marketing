@@ -296,7 +296,9 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
                     <h3 class="text-lg font-bold text-gray-900">3. Key Benefits ("Where the Material Makes a Difference")</h3>
                 </div>
-                <p class="text-sm text-gray-500 mt-0.5">Configure the heading, overline, description, and individual benefit points</p>
+                <p class="text-sm text-gray-500 mt-0.5">
+                    Configure the optional top heading/overline/description and benefit items. Leave top Heading, Overline, and Description blank for the 2-column callout layout (each item with its own Title &amp; Description).
+                </p>
             </div>
 
             <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-6">
@@ -340,25 +342,37 @@
                 {{-- Add New Benefit --}}
                 <div class="pt-5 border-t border-gray-200 space-y-4">
                     <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
-                        <form action="{{ route('admin.products.benefits.store', $product) }}" method="POST" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                        <form action="{{ route('admin.products.benefits.store', $product) }}" method="POST" class="space-y-3">
                             @csrf
-                            <div class="flex-1 min-w-0">
-                                <label for="new_benefit_content" class="block text-xs font-semibold uppercase tracking-wider text-emerald-900 mb-1.5">
-                                    Add Key Benefit <span class="text-red-500">*</span>
-                                </label>
-                                <textarea id="new_benefit_content" name="content" rows="2" required
-                                          placeholder="e.g. Resistance to tearing compared with conventional paper, subject to the selected grade."
-                                          class="w-full px-3.5 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 resize-none"></textarea>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                                <div class="sm:col-span-4 min-w-0">
+                                    <label for="new_benefit_title" class="block text-xs font-semibold uppercase tracking-wider text-emerald-900 mb-1.5">
+                                        Item Heading <span class="text-emerald-700/70 font-normal normal-case">(optional)</span>
+                                    </label>
+                                    <input type="text" id="new_benefit_title" name="title"
+                                           placeholder="e.g. Picture the Possibilities"
+                                           class="w-full px-3.5 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                                </div>
+                                <div class="sm:col-span-6 min-w-0">
+                                    <label for="new_benefit_content" class="block text-xs font-semibold uppercase tracking-wider text-emerald-900 mb-1.5">
+                                        Description / Benefit Point <span class="text-red-500">*</span>
+                                    </label>
+                                    <textarea id="new_benefit_content" name="content" rows="2" required
+                                              placeholder="e.g. Create photo prints, portfolio images, studio displays..."
+                                              class="w-full px-3.5 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 resize-none"></textarea>
+                                </div>
+                                <div class="sm:col-span-2 min-w-0">
+                                    <label for="new_benefit_sort" class="block text-xs font-medium text-emerald-900 mb-1.5">Order</label>
+                                    <input type="number" id="new_benefit_sort" name="sort_order" value="{{ $product->benefits->count() + 1 }}" min="0"
+                                           class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                                </div>
                             </div>
-                            <div class="w-full sm:w-24">
-                                <label for="new_benefit_sort" class="block text-xs font-medium text-emerald-900 mb-1.5">Order</label>
-                                <input type="number" id="new_benefit_sort" name="sort_order" value="{{ $product->benefits->count() + 1 }}" min="0"
-                                       class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                        class="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer shrink-0">
+                                    + Add Benefit
+                                </button>
                             </div>
-                            <button type="submit"
-                                    class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer shrink-0">
-                                + Add Benefit
-                            </button>
                         </form>
                     </div>
 
@@ -373,20 +387,32 @@
                         @else
                             <div class="divide-y divide-gray-100">
                                 @foreach($product->benefits as $benefit)
-                                    <div class="p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                                    <div class="p-3.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
                                         <form action="{{ route('admin.products.benefits.update', [$product, $benefit]) }}" method="POST"
-                                              class="flex-1 min-w-0 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                                              class="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                                             @csrf
                                             @method('PUT')
-                                            <input type="number" name="sort_order" value="{{ $benefit->sort_order }}" min="0"
-                                                   class="w-full sm:w-16 px-2.5 py-2 border border-gray-300 rounded-lg text-xs text-center shrink-0"
-                                                   title="Sort order" />
-                                            <input type="text" name="content" value="{{ $benefit->content }}" required
-                                                   class="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
-                                            <button type="submit"
-                                                    class="px-3.5 py-2 bg-[#0E4174] hover:bg-[#0b3360] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0">
-                                                Save
-                                            </button>
+                                            <div class="sm:col-span-1">
+                                                <input type="number" name="sort_order" value="{{ $benefit->sort_order }}" min="0"
+                                                       class="w-full px-2 py-2 border border-gray-300 rounded-lg text-xs text-center"
+                                                       title="Sort order" />
+                                            </div>
+                                            <div class="sm:col-span-4">
+                                                <input type="text" name="title" value="{{ $benefit->title }}"
+                                                       placeholder="Item Heading (optional)"
+                                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
+                                            </div>
+                                            <div class="sm:col-span-5">
+                                                <input type="text" name="content" value="{{ $benefit->content }}" required
+                                                       placeholder="Description / Benefit point"
+                                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#0E4174]" />
+                                            </div>
+                                            <div class="sm:col-span-2">
+                                                <button type="submit"
+                                                        class="w-full px-3.5 py-2 bg-[#0E4174] hover:bg-[#0b3360] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+                                                    Save
+                                                </button>
+                                            </div>
                                         </form>
 
                                         <form action="{{ route('admin.products.benefits.destroy', [$product, $benefit]) }}" method="POST" class="shrink-0"
@@ -394,7 +420,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                    class="w-full sm:w-auto px-3 py-2 text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg border border-red-200 transition-colors cursor-pointer">
+                                                    class="w-full lg:w-auto px-3 py-2 text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg border border-red-200 transition-colors cursor-pointer">
                                                 Remove
                                             </button>
                                         </form>

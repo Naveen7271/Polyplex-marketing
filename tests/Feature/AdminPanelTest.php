@@ -63,6 +63,9 @@ class AdminPanelTest extends TestCase
         $response->assertSee('Products', false);
         $response->assertSee('Brands', false);
         $response->assertSee('admin_scroll_restore', false);
+        $response->assertSee('admin-scroll-pending', false);
+        $response->assertSee("history.scrollRestoration = 'manual'", false);
+        $response->assertDontSee('<html lang="en" class="scroll-smooth">', false);
     }
 
     /**
