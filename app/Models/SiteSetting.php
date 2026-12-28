@@ -44,6 +44,10 @@ class SiteSetting extends Model
 
     public const TESTIMONIALS_MANAGED_KEY = 'testimonials_managed';
 
+    public const HOME_HERO_MEDIA_KEY = 'home_hero_media';
+
+    public const PRODUCTS_HERO_MEDIA_KEY = 'products_hero_media';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -301,5 +305,114 @@ class SiteSetting extends Model
         } catch (Throwable) {
             return $defaults;
         }
+    }
+
+    /**
+     * Get default hero media configuration for the given page ('home' or 'products').
+     *
+     * @return array{
+     *     mode: string,
+     *     single: array{media_type: string, path: string, alt: string},
+     *     slides: list<array{media_type: string, path: string, alt: string, headline: string}>
+     * }
+     */
+    public static function defaultHeroMedia(string $page): array
+    {
+        $isProducts = $page === 'products';
+
+        return [
+            'mode' => 'single',
+            'single' => [
+                'media_type' => 'image',
+                'path' => $isProducts ? 'images/product-hero-bg.png' : 'images/hero-bg.jpg',
+                'alt' => $isProducts
+                    ? 'Polyplex DigiPrint - Print Media for Every Possibility'
+                    : 'Polyplex DigiPrint - Built on two legacies. Designed for the future.',
+            ],
+            'slides' => [],
+        ];
+    }
+
+    /**
+     * Get hero media configuration for the given page ('home' or 'products').
+     *
+     * @return array{
+     *     mode: string,
+     *     single: array{media_type: string, path: string, alt: string},
+     *     slides: list<array{media_type: string, path: string, alt: string, headline: string}>
+     * }
+     */
+    public static function heroMedia(string $page): array
+    {
+        $defaults = self::defaultHeroMedia($page);
+        $key = $page === 'products' ? self::PRODUCTS_HERO_MEDIA_KEY : self::HOME_HERO_MEDIA_KEY;
+
+        try {
+            if (! Schema::hasTable('site_settings')) {
+                return $defaults;
+            }
+
+            $raw = static::query()->where('key', $key)->value('value');
+            if ($raw === null || trim((string) $raw) === '') {
+                return $defaults;
+            }
+
+            $decoded = json_decode((string) $raw, true);
+            if (! is_array($decoded)) {
+                return $defaults;
+            }
+
+            $mode = ($decoded['mode'] ?? 'single') === 'carousel' ? 'carousel' : 'single';
+
+            $rawSingle = is_array($decoded['single'] ?? null) ? $decoded['single'] : [];
+            $singleType = ($rawSingle['media_type'] ?? 'image') === 'video' ? 'video' : 'image';
+            $singlePath = trim((string) ($rawSingle['path'] ?? ''));
+            $singleAlt = trim((string) ($rawSingle['alt'] ?? ''));
+
+            $slides = [];
+            foreach ($decoded['slides'] ?? [] as $rawSlide) {
+                if (! is_array($rawSlide)) {
+                    continue;
+                }
+                $path = trim((string) ($rawSlide['path'] ?? ''));
+                if ($path === '') {
+                    continue;
+                }
+                $slides[] = [
+                    'media_type' => ($rawSlide['media_type'] ?? 'image') === 'video' ? 'video' : 'image',
+                    'path' => $path,
+                    'alt' => trim((string) ($rawSlide['alt'] ?? '')),
+                    'headline' => trim((string) ($rawSlide['headline'] ?? '')),
+                ];
+            }
+
+            if ($mode === 'carousel' && $slides === []) {
+                $mode = 'single';
+            }
+
+            return [
+                'mode' => $mode,
+                'single' => [
+                    'media_type' => $singleType,
+                    'path' => $singlePath !== '' ? $singlePath : $defaults['single']['path'],
+                    'alt' => $singleAlt !== '' ? $singleAlt : $defaults['single']['alt'],
+                ],
+                'slides' => $slides,
+            ];
+        } catch (Throwable) {
+            return $defaults;
+        }
+    }
+
+    /**
+     * Resolve a stored public disk or public-relative media URL.
+     */
+    public static function resolveMediaUrl(string $path): string
+    {
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return asset(ltrim($path, '/'));
     }
 }

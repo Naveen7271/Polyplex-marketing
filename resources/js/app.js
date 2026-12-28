@@ -1470,6 +1470,97 @@ document.addEventListener('DOMContentLoaded', () => {
             dot.addEventListener('click', () => updateCarousel(idx));
         });
     });
+
+    // --- Home & Product Hero Media Carousels ---
+    document.querySelectorAll('[data-hero-root]').forEach((heroRoot) => {
+        const carousel = heroRoot.querySelector('[data-hero-carousel="true"]');
+        if (!carousel) return;
+
+        const slides = Array.from(heroRoot.querySelectorAll('[data-hero-slide]'));
+        const dots = Array.from(heroRoot.querySelectorAll('[data-hero-dot]'));
+        const prevBtn = heroRoot.querySelector('[data-hero-prev]');
+        const nextBtn = heroRoot.querySelector('[data-hero-next]');
+        const headlineEl = heroRoot.querySelector('[data-hero-headline]');
+        const defaultHeadlineHtml = headlineEl ? headlineEl.getAttribute('data-default-headline') : '';
+
+        if (slides.length <= 1) return;
+
+        let activeIndex = 0;
+        let autoTimer = null;
+
+        const goToSlide = (targetIdx) => {
+            activeIndex = (targetIdx + slides.length) % slides.length;
+
+            slides.forEach((slide, idx) => {
+                const isActive = idx === activeIndex;
+                slide.classList.toggle('opacity-100', isActive);
+                slide.classList.toggle('opacity-0', !isActive);
+                slide.classList.toggle('pointer-events-none', !isActive);
+
+                const video = slide.querySelector('video');
+                if (video) {
+                    if (isActive) {
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                const isActive = idx === activeIndex;
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                dot.className = isActive
+                    ? 'transition-all duration-200 cursor-pointer focus:outline-hidden w-10 sm:w-12 h-1 bg-white rounded-full'
+                    : 'transition-all duration-200 cursor-pointer focus:outline-hidden w-2 h-2 bg-white/70 hover:bg-white rounded-full';
+            });
+
+            if (headlineEl) {
+                const customHeadline = (slides[activeIndex].getAttribute('data-slide-headline') || '').trim();
+                if (customHeadline !== '') {
+                    headlineEl.textContent = customHeadline;
+                } else if (defaultHeadlineHtml) {
+                    headlineEl.innerHTML = defaultHeadlineHtml;
+                }
+            }
+        };
+
+        const startAutoPlay = () => {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => goToSlide(activeIndex + 1), 6000);
+        };
+
+        const stopAutoPlay = () => {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                goToSlide(activeIndex - 1);
+                startAutoPlay();
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                goToSlide(activeIndex + 1);
+                startAutoPlay();
+            });
+        }
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                goToSlide(idx);
+                startAutoPlay();
+            });
+        });
+
+        heroRoot.addEventListener('mouseenter', stopAutoPlay);
+        heroRoot.addEventListener('mouseleave', startAutoPlay);
+        startAutoPlay();
+    });
 });
 
 // ========== Timeline / Journey Section ==========

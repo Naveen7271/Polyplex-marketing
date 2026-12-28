@@ -135,6 +135,14 @@
                 Video Gallery
             </a>
 
+            <a href="{{ route('admin.hero-media.edit') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.hero-media.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Hero Banners
+            </a>
+
             <div class="pt-4 mt-4 border-t border-blue-800">
                 <a href="{{ url('/') }}" target="_blank"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
@@ -241,8 +249,94 @@
     </div>
 </div>
 
+@if(session('success') || session('error') || $errors->any())
+    <div id="admin-floating-toast"
+         class="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl shadow-lg border px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5 transition-opacity duration-300 {{ ($errors->any() || session('error')) ? 'bg-red-50 border-red-200 text-red-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800' }}"
+         role="status">
+        @if($errors->any() || session('error'))
+            <svg class="w-4 h-4 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="flex-1">
+                <p class="font-semibold">{{ session('error') ?? $errors->first() }}</p>
+            </div>
+        @else
+            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <div class="flex-1">
+                <p class="font-medium">{{ session('success') }}</p>
+            </div>
+        @endif
+        <button type="button"
+                onclick="this.parentElement.remove()"
+                aria-label="Dismiss notification"
+                class="text-current opacity-60 hover:opacity-100 leading-none text-base cursor-pointer">&times;</button>
+    </div>
+@endif
+
 <script>
     (function () {
+        const SCROLL_STORAGE_KEY = 'admin_scroll_restore';
+
+        // Save scroll position before any admin form submission
+        document.addEventListener('submit', function () {
+            try {
+                sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify({
+                    path: window.location.pathname,
+                    y: window.scrollY || window.pageYOffset || 0,
+                    ts: Date.now(),
+                }));
+            } catch (e) {
+                // Ignore storage errors in restricted contexts
+            }
+        });
+
+        // Restore scroll position when returning to the same admin page after save/upload
+        function restoreSavedScroll() {
+            try {
+                const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+                if (!raw) return;
+
+                const saved = JSON.parse(raw);
+                const isSamePath = saved && saved.path === window.location.pathname;
+                const isFresh = saved && (Date.now() - saved.ts) < 15000;
+
+                if (!isSamePath || !isFresh || typeof saved.y !== 'number') {
+                    sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                    return;
+                }
+
+                const applyScroll = () => {
+                    window.scrollTo({ top: saved.y, left: 0, behavior: 'instant' });
+                };
+
+                applyScroll();
+                requestAnimationFrame(applyScroll);
+                window.addEventListener('load', function () {
+                    applyScroll();
+                    sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+                }, { once: true });
+            } catch (e) {
+                sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', restoreSavedScroll);
+        } else {
+            restoreSavedScroll();
+        }
+
+        // Auto-dismiss success toast after 4 seconds
+        const toast = document.getElementById('admin-floating-toast');
+        if (toast && toast.classList.contains('bg-emerald-50')) {
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
         const MAX_IMAGE_BYTES = 6 * 1024 * 1024; // 6MB
         const MAX_AVATAR_BYTES = 5 * 1024 * 1024; // 5MB
 

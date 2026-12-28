@@ -62,6 +62,7 @@ class AdminPanelTest extends TestCase
         $response->assertDontSee('Diverse Applications', false);
         $response->assertSee('Products', false);
         $response->assertSee('Brands', false);
+        $response->assertSee('admin_scroll_restore', false);
     }
 
     /**

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\AdminBrandProductController;
 use App\Http\Controllers\Admin\AdminContactEnquiryController;
 use App\Http\Controllers\Admin\AdminContactInfoController;
 use App\Http\Controllers\Admin\AdminGalleryVideoController;
+use App\Http\Controllers\Admin\AdminHeroMediaController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
@@ -80,6 +81,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('gallery', AdminGalleryVideoController::class)
             ->except(['show'])
             ->parameters(['gallery' => 'galleryVideo']);
+
+        // Home & Product Page Hero Media CMS
+        Route::get('hero-media', [AdminHeroMediaController::class, 'edit'])->name('hero-media.edit');
+        Route::put('hero-media/{page}', [AdminHeroMediaController::class, 'update'])->name('hero-media.update');
 
         // Applications CRUD (Diverse Applications)
         Route::resource('applications', AdminApplicationController::class)->except(['show']);
@@ -235,7 +240,7 @@ Route::get('/news/{slug}', function (string $slug) {
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogData::find($slug);
 
-    if (!$post) {
+    if (! $post) {
         abort(404);
     }
 
@@ -249,26 +254,26 @@ Route::get('/blogs/{slug}', function (string $slug) {
     return redirect()->route('blog.show', ['slug' => $slug]);
 });
 
-    Route::post('/contact', function (StoreContactEnquiryRequest $request) {
-        $validated = $request->validated();
+Route::post('/contact', function (StoreContactEnquiryRequest $request) {
+    $validated = $request->validated();
 
-        ContactEnquiry::create([
-            'name' => $validated['name'],
-            'company' => $validated['company'] ?? null,
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
-            'city' => $validated['city'],
-            'state' => $validated['state'],
-            'country' => $validated['country'],
-            'nature_of_enquiry' => $validated['nature_of_enquiry'],
-            'product_category' => $validated['product_category'] ?? null,
-            'printing_technology' => $validated['printing_technology'] ?? null,
-            'application_requirement' => $validated['application_requirement'],
-            'message' => $validated['message'] ?? null,
-            'privacy_agreed' => true,
-        ]);
+    ContactEnquiry::create([
+        'name' => $validated['name'],
+        'company' => $validated['company'] ?? null,
+        'email' => $validated['email'],
+        'phone' => $validated['phone'],
+        'city' => $validated['city'],
+        'state' => $validated['state'],
+        'country' => $validated['country'],
+        'nature_of_enquiry' => $validated['nature_of_enquiry'],
+        'product_category' => $validated['product_category'] ?? null,
+        'printing_technology' => $validated['printing_technology'] ?? null,
+        'application_requirement' => $validated['application_requirement'],
+        'message' => $validated['message'] ?? null,
+        'privacy_agreed' => true,
+    ]);
 
-        return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
+    return back()->with('success', 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you shortly.');
 })->middleware('throttle:10,1')->name('contact.submit');
 
 Route::get('/privacy-and-transparency', function () {
@@ -297,7 +302,7 @@ Route::get('/support/{slug}', function (string $slug) {
         $supportPage = null;
     }
 
-    abort_if(!$supportPage, 404);
+    abort_if(! $supportPage, 404);
 
     return view('support-pages.show', compact('supportPage'));
 })->where('slug', '[A-Za-z0-9\-_]+')->name('support-pages.show');
@@ -325,7 +330,7 @@ Route::get('/products/{slug}', function (string $slug) {
 
     $isBrand = in_array($normalizedSlug, $brandSlugs, true);
 
-    if (!$isBrand) {
+    if (! $isBrand) {
         try {
             $isBrand = Schema::hasTable('brands')
                 && Brand::where('slug', $normalizedSlug)->exists();
