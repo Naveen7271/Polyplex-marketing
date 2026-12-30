@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\AdminContactEnquiryController;
 use App\Http\Controllers\Admin\AdminContactInfoController;
 use App\Http\Controllers\Admin\AdminGalleryVideoController;
 use App\Http\Controllers\Admin\AdminHeroMediaController;
+use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryController;
 use App\Http\Controllers\Admin\AdminProductApplicationCategoryItemController;
 use App\Http\Controllers\Admin\AdminProductBenefitController;
@@ -53,6 +54,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Blogs CRUD
         Route::resource('blogs', AdminBlogController::class)->except(['show']);
+
+        // News & Events CRUD & Featured News selection
+        Route::put('news/featured', [AdminNewsController::class, 'updateFeatured'])->name('news.featured.update');
+        Route::resource('news', AdminNewsController::class)
+            ->except(['show'])
+            ->parameters(['news' => 'newsEvent']);
 
         // Contact Enquiries
         Route::prefix('enquiries')->name('enquiries.')->group(function () {
@@ -231,8 +238,12 @@ Route::get('/news', function () {
 Route::get('/news/{slug}', function (string $slug) {
     $article = NewsData::find($slug);
 
+    if (!$article) {
+        abort(404);
+    }
+
     return view('news.show', [
-        'slug' => $slug,
+        'slug' => $article['slug'] ?? $slug,
         'article' => $article,
     ]);
 })->name('news.show');
@@ -240,7 +251,7 @@ Route::get('/news/{slug}', function (string $slug) {
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogData::find($slug);
 
-    if (! $post) {
+    if (!$post) {
         abort(404);
     }
 
@@ -302,7 +313,7 @@ Route::get('/support/{slug}', function (string $slug) {
         $supportPage = null;
     }
 
-    abort_if(! $supportPage, 404);
+    abort_if(!$supportPage, 404);
 
     return view('support-pages.show', compact('supportPage'));
 })->where('slug', '[A-Za-z0-9\-_]+')->name('support-pages.show');
@@ -330,7 +341,7 @@ Route::get('/products/{slug}', function (string $slug) {
 
     $isBrand = in_array($normalizedSlug, $brandSlugs, true);
 
-    if (! $isBrand) {
+    if (!$isBrand) {
         try {
             $isBrand = Schema::hasTable('brands')
                 && Brand::where('slug', $normalizedSlug)->exists();

@@ -884,20 +884,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- News Pagination ---
-    const newsPages = [
-        document.getElementById('news-grid-page-1'),
-        document.getElementById('news-grid-page-2'),
-        document.getElementById('news-grid-page-3'),
-    ].filter(Boolean);
-    const newsDots = [
-        document.getElementById('news-dot-1'),
-        document.getElementById('news-dot-2'),
-        document.getElementById('news-dot-3'),
-    ];
+    const newsPages = Array.from(document.querySelectorAll('#news [id^="news-grid-page-"]'));
+    const newsDots = Array.from(document.querySelectorAll('#news [id^="news-dot-"]'));
     const newsPrevBtn = document.getElementById('news-prev-btn');
     const newsNextBtn = document.getElementById('news-next-btn');
 
-    if (newsPages.length > 0 && (newsDots[0] || newsPrevBtn || newsNextBtn)) {
+    if (newsPages.length > 0 && (newsDots.length > 0 || newsPrevBtn || newsNextBtn)) {
         let currentPage = 1;
         const totalPages = newsPages.length;
 

@@ -42,6 +42,15 @@ Button
     if ($featuredBlog && ! empty($featuredBlog['image'])) {
         $blogBgImage = $featuredBlog['image'];
     }
+
+    $featuredNews = \App\Support\NewsData::featured();
+    $resolvedNewsTitle = $featuredNews['title'] ?? null;
+    $resolvedNewsDates = $featuredNews['card_date'] ?? ($featuredNews['date'] ?? null);
+    $resolvedNewsExcerpt = $featuredNews['excerpt'] ?? null;
+    $resolvedNewsSlug = $featuredNews['slug'] ?? null;
+    if ($featuredNews && ! empty($featuredNews['image'])) {
+        $newsBgImage = $featuredNews['image'];
+    }
 @endphp
 
 <section id="blog-hero-section" class="w-full bg-[#FBFBFB] pt-6 sm:pt-8 md:pt-10 select-none"
@@ -173,7 +182,7 @@ Button
 
             {{-- Full-Bleed Background Image: Polyplex DigiPrint Exhibition Pavilion Booth --}}
             <div class="absolute inset-0 z-0">
-                <img src="{{ asset($newsBgImage) }}" alt="Featured News - {{ $newsTitle }}"
+                <img src="{{ asset($newsBgImage) }}" alt="{{ $resolvedNewsTitle ? 'Featured News - ' . $resolvedNewsTitle : 'Polyplex DigiPrint News & Events' }}"
                     class="w-full h-full object-cover object-center pointer-events-none" loading="lazy" />
                 <div class="md:hidden absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent pointer-events-none"
                     aria-hidden="true"></div>
@@ -192,30 +201,45 @@ Button
                         <span class="block w-8 sm:w-9 h-[1.5px] bg-[#D6001C] mt-2" aria-hidden="true"></span>
                     </div>
 
-                    {{-- Main Headline --}}
-                    <h2
-                        class="font-heading font-[600] text-[24px] sm:text-[28px] lg:text-[32px] text-[#0E4174] leading-[1.2] tracking-tight">
-                        {{ $newsTitle }}
-                    </h2>
+                    @if ($featuredNews && $resolvedNewsTitle && $resolvedNewsSlug)
+                        {{-- Main Headline --}}
+                        <h2
+                            class="font-heading font-[600] text-[24px] sm:text-[28px] lg:text-[32px] text-[#0E4174] leading-[1.2] tracking-tight">
+                            {{ $resolvedNewsTitle }}
+                        </h2>
 
-                    {{-- Date Range & Venue Subtitle --}}
-                    <p class="font-sans text-[12.5px] sm:text-[13px] text-slate-500 font-normal leading-relaxed mt-3.5">
-                        {{ $newsDates }}
-                    </p>
+                        {{-- Date Range & Venue Subtitle --}}
+                        @if ($resolvedNewsDates)
+                            <p class="font-sans text-[12.5px] sm:text-[13px] text-slate-500 font-normal leading-relaxed mt-3.5">
+                                {{ $resolvedNewsDates }}
+                            </p>
+                        @endif
 
-                    {{-- Participation Description --}}
-                    <p
-                        class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-700 font-normal leading-relaxed mt-3.5 mb-6">
-                        {{ $newsExcerpt }}
-                    </p>
+                        {{-- Participation Description --}}
+                        @if ($resolvedNewsExcerpt)
+                            <p
+                                class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-700 font-normal leading-relaxed mt-3.5 mb-6">
+                                {{ $resolvedNewsExcerpt }}
+                            </p>
+                        @endif
 
-                    {{-- CTA Button: "Read More" --}}
-                    <div>
-                        <a href="{{ route('news.show', $newsSlug) }}" id="btn-read-more-news"
-                            class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
-                            Read More
-                        </a>
-                    </div>
+                        {{-- CTA Button: "Read More" --}}
+                        <div>
+                            <a href="{{ route('news.show', $resolvedNewsSlug) }}" id="btn-read-more-news"
+                                class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 bg-[#0E4174] hover:bg-[#092f55] active:bg-[#072442] text-white text-[13px] sm:text-[13.5px] font-[500] rounded-[4px] transition-all duration-150 shadow-xs cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:ring-offset-2">
+                                Read More
+                            </a>
+                        </div>
+                    @else
+                        <h2
+                            class="font-heading font-[600] text-[24px] sm:text-[28px] lg:text-[32px] text-[#0E4174] leading-[1.2] tracking-tight">
+                            News &amp; Events Coming Soon
+                        </h2>
+                        <p
+                            class="font-sans text-[13px] sm:text-[13.5px] lg:text-[14px] text-slate-700 font-normal leading-relaxed mt-3.5">
+                            No news or events have been published yet. Updates will appear here once posted.
+                        </p>
+                    @endif
                 </article>
             </div>
 

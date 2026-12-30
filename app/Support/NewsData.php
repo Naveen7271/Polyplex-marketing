@@ -2,22 +2,140 @@
 
 namespace App\Support;
 
+use App\Models\NewsEvent;
+use Illuminate\Support\Facades\Schema;
+use Throwable;
+
 class NewsData
 {
     /**
-     * Get all structured news and event articles.
+     * Get all published news and event articles.
      *
      * @return array<string, array<string, mixed>>
      */
     public static function all(): array
     {
+        try {
+            if (Schema::hasTable('news_events') && NewsEvent::query()->exists()) {
+                $items = [];
+                $records = NewsEvent::query()
+                    ->where('is_published', true)
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->get();
+
+                foreach ($records as $record) {
+                    $items[$record->slug] = $record->toViewArray();
+                }
+
+                return $items;
+            }
+        } catch (Throwable) {
+            return self::defaultItems();
+        }
+
+        return self::defaultItems();
+    }
+
+    /**
+     * Get published news and event items formatted for card grids.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function cards(): array
+    {
+        return array_values(self::all());
+    }
+
+    /**
+     * Get the featured published news item, falling back to the first published item.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function featured(): ?array
+    {
+        try {
+            if (Schema::hasTable('news_events') && NewsEvent::query()->exists()) {
+                $featured = NewsEvent::query()
+                    ->where('is_published', true)
+                    ->where('is_featured', true)
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->first();
+
+                if (! $featured) {
+                    $featured = NewsEvent::query()
+                        ->where('is_published', true)
+                        ->orderBy('sort_order')
+                        ->orderByDesc('id')
+                        ->first();
+                }
+
+                return $featured?->toViewArray();
+            }
+        } catch (Throwable) {
+            $defaults = array_values(self::defaultItems());
+
+            return $defaults[0] ?? null;
+        }
+
+        $defaults = array_values(self::defaultItems());
+
+        return $defaults[0] ?? null;
+    }
+
+    /**
+     * Find a specific published news article by slug.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function find(string $slug): ?array
+    {
+        $normalized = strtolower(trim($slug));
+
+        if ($normalized === '') {
+            return null;
+        }
+
+        try {
+            if (Schema::hasTable('news_events') && NewsEvent::query()->exists()) {
+                $record = NewsEvent::query()
+                    ->where('slug', $normalized)
+                    ->where('is_published', true)
+                    ->first();
+
+                return $record?->toViewArray();
+            }
+        } catch (Throwable) {
+            $defaults = self::defaultItems();
+
+            return $defaults[$normalized] ?? null;
+        }
+
+        $defaults = self::defaultItems();
+
+        return $defaults[$normalized] ?? null;
+    }
+
+    /**
+     * Default static news and event articles used before database seeding.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private static function defaultItems(): array
+    {
         return [
             'tamil-nadu-print-and-pack-2026' => [
+                'id' => 1,
                 'slug' => 'tamil-nadu-print-and-pack-2026',
                 'date' => 'NOV 2026',
+                'card_date' => '02–04 October 2026 | Codissia Trade Fair Centre, Coimbatore, Tamil Nadu',
                 'title' => 'Tamil Nadu Print & Pack 2026',
+                'excerpt' => 'Polyplex DigiPrint participated in Tamil Nadu Print & Pack 2026, held from 02–04 October 2026 at Codissia Trade Fair Centre, Coimbatore, Tamil Nadu.',
                 'image' => 'images/blog/news-tamil-nadu-featured.jpg',
+                'card_image' => 'images/news-1-tamil-nadu.png',
                 'image_alt' => 'Tamil Nadu Print & Pack 2026 Polyplex DigiPrint Exhibition Pavilion',
+                'alt' => 'Tamil Nadu Print & Pack 2026 exhibition booth crowd',
                 'tags' => [
                     'Print Media',
                     'Printing Industry',
@@ -26,6 +144,7 @@ class NewsData
                     'Printing Applications',
                 ],
                 'likes_count' => 96,
+                'is_featured' => true,
                 'sections' => [
                     [
                         'heading' => 'Connecting with the Printing & Packaging Industry',
@@ -51,11 +170,16 @@ class NewsData
                 ],
             ],
             'loupe-india-2026-toray' => [
+                'id' => 2,
                 'slug' => 'loupe-india-2026-toray',
                 'date' => 'OCT 2026',
+                'card_date' => '14–16 October 2026 | Bombay Exhibition Centre, NESCO, Mumbai',
                 'title' => 'Loupe India 2026 – Toray',
+                'excerpt' => 'Connecting with the Printing Industry',
                 'image' => 'images/news-2-loupe-toray.png',
+                'card_image' => 'images/news-2-loupe-toray.png',
                 'image_alt' => 'Loupe India 2026 Toray Exhibition Floor',
+                'alt' => 'Loupe India 2026 Toray trade show floor',
                 'tags' => [
                     'Printing Industry',
                     'Commercial Printing',
@@ -63,6 +187,7 @@ class NewsData
                     'Print Media',
                 ],
                 'likes_count' => 64,
+                'is_featured' => false,
                 'sections' => [
                     [
                         'heading' => 'Connecting with the Printing Industry',
@@ -88,11 +213,16 @@ class NewsData
                 ],
             ],
             'loupe-india-2026-asahi' => [
+                'id' => 3,
                 'slug' => 'loupe-india-2026-asahi',
                 'date' => 'OCT 2026',
+                'card_date' => '14–16 October 2026 | Bombay Exhibition Centre, NESCO, Mumbai',
                 'title' => 'Loupe India 2026 – Asahi',
+                'excerpt' => 'Connecting with the Printing Industry',
                 'image' => 'images/news-3-loupe-asahi.png',
+                'card_image' => 'images/news-3-loupe-asahi.png',
                 'image_alt' => 'Loupe India 2026 Asahi Technical Pavilion',
+                'alt' => 'Loupe India 2026 Asahi discussion booth',
                 'tags' => [
                     'Printing Industry',
                     'Flexo Printing',
@@ -100,6 +230,7 @@ class NewsData
                     'Non-Tear Paper',
                 ],
                 'likes_count' => 58,
+                'is_featured' => false,
                 'sections' => [
                     [
                         'heading' => 'Connecting with the Printing Industry',
@@ -125,11 +256,16 @@ class NewsData
                 ],
             ],
             'digital-yatra-2026-delhi' => [
+                'id' => 4,
                 'slug' => 'digital-yatra-2026-delhi',
                 'date' => 'SEPT 2026',
+                'card_date' => '22–24 September 2026 | Pragati Maidan, New Delhi',
                 'title' => 'Digital Yatra 2026, Delhi',
+                'excerpt' => 'Bringing Digital Printing Professionals Together',
                 'image' => 'images/news-4-digital-yatra-delhi.png',
+                'card_image' => 'images/news-4-digital-yatra-delhi.png',
                 'image_alt' => 'Digital Yatra 2026 Delhi Keynote Presentation',
+                'alt' => 'Digital Yatra 2026 Delhi presenter with microphone',
                 'tags' => [
                     'Digital Printing',
                     'Commercial Printing',
@@ -137,6 +273,7 @@ class NewsData
                     'Industry Events',
                 ],
                 'likes_count' => 79,
+                'is_featured' => false,
                 'sections' => [
                     [
                         'heading' => 'Bringing Digital Printing Professionals Together',
@@ -162,11 +299,16 @@ class NewsData
                 ],
             ],
             'media-expo-2026' => [
+                'id' => 5,
                 'slug' => 'media-expo-2026',
                 'date' => 'SEPT 2026',
+                'card_date' => '10–12 September 2026 | India Expo Centre & Mart, Greater Noida, Delhi NCR',
                 'title' => 'Media Expo 2026',
+                'excerpt' => 'Connecting with the Media & Printing Industry',
                 'image' => 'images/news-5-media-expo.png',
+                'card_image' => 'images/news-5-media-expo.png',
                 'image_alt' => 'Media Expo 2026 Exhibition Floor',
+                'alt' => 'Media Expo 2026 attendee crowd',
                 'tags' => [
                     'Signage',
                     'Large Format Printing',
@@ -174,6 +316,7 @@ class NewsData
                     'Print Media',
                 ],
                 'likes_count' => 112,
+                'is_featured' => false,
                 'sections' => [
                     [
                         'heading' => 'Connecting with the Media & Printing Industry',
@@ -199,11 +342,16 @@ class NewsData
                 ],
             ],
             'digital-yatra-2026-kolhapur' => [
+                'id' => 6,
                 'slug' => 'digital-yatra-2026-kolhapur',
                 'date' => 'AUG 2026',
+                'card_date' => '26–28 August 2026 | Pavilion Ground, Kolhapur, Maharashtra',
                 'title' => 'Digital Yatra 2026, Kolhapur',
+                'excerpt' => 'TechNova Imaging Systems organised Digital Yatra 2026 in Kolhapur to highlight innovations.',
                 'image' => 'images/news-6-digital-yatra-kolhapur.png',
+                'card_image' => 'images/news-6-digital-yatra-kolhapur.png',
                 'image_alt' => 'Digital Yatra 2026 Kolhapur Nikon and TechNova Pavilion',
+                'alt' => 'Digital Yatra 2026 Kolhapur Nikon pavilion display',
                 'tags' => [
                     'Regional Printing',
                     'Digital Printing',
@@ -211,6 +359,7 @@ class NewsData
                     'Synthetic Paper',
                 ],
                 'likes_count' => 51,
+                'is_featured' => false,
                 'sections' => [
                     [
                         'heading' => 'Highlighting Innovations in Western India',
@@ -232,62 +381,6 @@ class NewsData
                             'Venue' => 'Pavilion Ground, Kolhapur, Maharashtra',
                             'Stall' => 'TechNova & Nikon Pavilion',
                         ],
-                    ],
-                ],
-            ],
-        ];
-    }
-
-    /**
-     * Find a specific news article by slug, or generate a structured fallback.
-     *
-     * @return array<string, mixed>
-     */
-    public static function find(string $slug): array
-    {
-        $all = static::all();
-
-        if (isset($all[$slug])) {
-            return $all[$slug];
-        }
-
-        // Format friendly title from slug as fallback
-        $title = ucwords(str_replace(['-', '_'], ' ', $slug));
-
-        return [
-            'slug' => $slug,
-            'date' => 'NOV 2026',
-            'title' => $title,
-            'image' => 'images/blog/news-tamil-nadu-featured.jpg',
-            'image_alt' => $title.' - Polyplex DigiPrint',
-            'tags' => [
-                'Print Media',
-                'Printing Industry',
-                'Printing Materials',
-                'Digital Printing',
-                'Printing Applications',
-            ],
-            'likes_count' => 42,
-            'sections' => [
-                [
-                    'heading' => 'Connecting with the Printing & Packaging Industry',
-                    'paragraphs' => [
-                        'Polyplex DigiPrint regularly participates in leading industry exhibitions and forums, providing an opportunity to explore industry developments, exchange knowledge and connect with stakeholders across the sector.',
-                    ],
-                ],
-                [
-                    'heading' => 'Exploring Industry Developments',
-                    'paragraphs' => [
-                        'With printing technologies and packaging requirements continuing to evolve, industry exhibitions offer an important platform to understand emerging trends, discover new possibilities and engage with developments shaping the sector.',
-                    ],
-                ],
-                [
-                    'heading' => 'Event Details',
-                    'details' => [
-                        'Event' => $title,
-                        'Dates' => 'October 2026',
-                        'Venue' => 'Codissia Trade Fair Centre, Coimbatore, Tamil Nadu',
-                        'Stall' => 'A-5',
                     ],
                 ],
             ],

@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\ContactEnquiry;
 use App\Models\GalleryVideo;
+use App\Models\NewsEvent;
 use App\Models\Product;
 use App\Models\ProductApplication;
 use App\Models\ProductApplicationCategory;
@@ -30,6 +31,7 @@ class AdminProductController
         $totalApplications = ProductApplication::count();
         $totalBrands = Brand::count();
         $totalBlogs = Blog::count();
+        $totalNewsEvents = NewsEvent::count();
         $totalEnquiries = ContactEnquiry::count();
         $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
         $totalSupportPages = SupportPage::count();
@@ -42,6 +44,7 @@ class AdminProductController
             'totalApplications',
             'totalBrands',
             'totalBlogs',
+            'totalNewsEvents',
             'totalEnquiries',
             'unreadEnquiries',
             'totalSupportPages',
