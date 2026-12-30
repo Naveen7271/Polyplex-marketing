@@ -405,6 +405,16 @@ class SiteSetting extends Model
     }
 
     /**
+     * Resolve the configured HR email address for career applications.
+     */
+    public static function careersHrEmail(): string
+    {
+        $email = trim((string) self::getValue('careers_hr_email', 'careers@polyplex.com'));
+
+        return $email !== '' ? $email : 'careers@polyplex.com';
+    }
+
+    /**
      * Resolve a stored public disk or public-relative media URL.
      */
     public static function resolveMediaUrl(string $path): string

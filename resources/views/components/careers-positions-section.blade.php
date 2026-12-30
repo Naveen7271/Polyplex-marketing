@@ -16,6 +16,7 @@ Based on Polyplex DigiPrint Design:
     'title' => 'Open Positions',
     'subtitle' => 'Explore current opportunities at PolyPlex DigiPrint and discover where your skills and ambitions can contribute to our growing organisation. Our open positions span different functions, capabilities and experience levels, offering opportunities to work across an evolving digital print ecosystem.',
     'jobs' => null,
+    'hrEmail' => null,
 ])
 
 @php
@@ -263,6 +264,7 @@ Based on Polyplex DigiPrint Design:
     ];
 
     $jobList = $jobs ?? $defaultJobs;
+    $resolvedHrEmail = trim((string) ($hrEmail ?: \App\Models\SiteSetting::careersHrEmail()));
 @endphp
 
 <section id="open-positions" class="relative w-full bg-[#F3F3F3] py-14 sm:py-20 lg:py-24" aria-label="Current Career Opportunities">
@@ -379,11 +381,10 @@ Based on Polyplex DigiPrint Design:
                             {{-- 5. "Click here to send us your resume" Link --}}
                             <div class="pt-3">
                                 <p class="font-sans text-sm sm:text-[15px] text-slate-800">
-                                    <button type="button" 
-                                        class="career-apply-modal-btn text-[#0E4174] font-semibold underline hover:text-blue-700 transition-colors cursor-pointer focus:outline-hidden"
-                                        data-job-title="{{ $job['title'] }}">
+                                    <a href="mailto:{{ $resolvedHrEmail }}?subject={{ rawurlencode('Application for ' . $job['title']) }}"
+                                        class="text-[#0E4174] font-semibold underline hover:text-blue-700 transition-colors focus:outline-hidden">
                                         Click here
-                                    </button>
+                                    </a>
                                     <span>to send us your resume</span>
                                 </p>
                             </div>
@@ -396,204 +397,57 @@ Based on Polyplex DigiPrint Design:
 
     </div>
 
-    {{-- Interactive Resume Submission Modal Dialog --}}
-    <div id="career-resume-modal" 
-        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs transition-opacity duration-300"
-        role="dialog" 
-        aria-modal="true" 
-        aria-labelledby="career-resume-modal-title">
-        
-        <div class="relative w-full max-w-lg bg-white rounded-xl overflow-hidden shadow-2xl border border-slate-200">
-            {{-- Modal Header --}}
-            <div class="flex items-center justify-between px-6 py-4 bg-[#0E4174] text-white">
-                <div>
-                    <h3 id="career-resume-modal-title" class="font-heading font-semibold text-lg text-white">
-                        Send Your Resume
-                    </h3>
-                    <p id="career-modal-position-name" class="font-sans text-xs text-blue-100 mt-0.5">
-                        Applying for: Position
-                    </p>
-                </div>
-                <button type="button" 
-                    id="career-close-resume-btn" 
-                    class="text-blue-200 hover:text-white p-1 rounded-md transition-colors focus:outline-hidden"
-                    aria-label="Close modal">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            {{-- Application Form --}}
-            <form id="career-application-form" class="p-6 space-y-4" onsubmit="event.preventDefault(); window.handleCareerSubmit();">
-                <div>
-                    <label for="applicant-name" class="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Full Name *
-                    </label>
-                    <input type="text" id="applicant-name" required placeholder="John Doe"
-                        class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 font-sans text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition-all">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="applicant-email" class="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                            Email Address *
-                        </label>
-                        <input type="email" id="applicant-email" required placeholder="john@example.com"
-                            class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 font-sans text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition-all">
-                    </div>
-                    <div>
-                        <label for="applicant-phone" class="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                            Phone Number
-                        </label>
-                        <input type="tel" id="applicant-phone" placeholder="+91 98765 43210"
-                            class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 font-sans text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition-all">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="applicant-resume" class="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Resume / CV (PDF, DOCX) *
-                    </label>
-                    <input type="file" id="applicant-resume" accept=".pdf,.doc,.docx" required
-                        class="w-full px-3 py-2 text-sm text-slate-600 border border-slate-300 rounded-md file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0E4174] hover:file:bg-blue-100 cursor-pointer">
-                </div>
-
-                <div>
-                    <label for="applicant-message" class="block font-sans text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Brief Cover Note (Optional)
-                    </label>
-                    <textarea id="applicant-message" rows="3" placeholder="Tell us briefly why you'd be a great fit..."
-                        class="w-full px-3.5 py-2 rounded-md border border-slate-300 font-sans text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0E4174] focus:border-transparent transition-all resize-none"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center justify-between">
-                    <a id="career-mailto-link" href="mailto:careers@polyplex.com" class="text-xs text-slate-500 hover:text-[#0E4174] transition-colors">
-                        Or email directly &rarr;
-                    </a>
-                    <button type="submit"
-                        class="inline-flex items-center justify-center px-6 py-2.5 rounded-xs bg-[#003570] hover:bg-[#071d36] text-white font-medium text-sm transition-colors shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#003570]">
-                        Submit Application
-                    </button>
-                </div>
-            </form>
-
-            {{-- Success Confirmation View --}}
-            <div id="career-success-state" class="hidden p-8 text-center">
-                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/>
-                    </svg>
-                </div>
-                <h4 class="font-heading font-bold text-xl text-slate-900 mb-2">
-                    Application Received!
-                </h4>
-                <p class="font-sans text-sm text-slate-600 mb-6">
-                    Thank you for applying. Our talent acquisition team will review your credentials and contact you if your profile aligns with our openings.
-                </p>
-                <button type="button" id="career-success-close-btn"
-                    class="px-6 py-2 rounded-xs bg-[#003570] text-white text-sm font-medium hover:bg-[#071d36] transition-colors">
-                    Done
-                </button>
-            </div>
-        </div>
-    </div>
-
 </section>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // 1. Accordion Toggle Functionality
         const triggers = document.querySelectorAll('.career-job-trigger');
+
+        function closeTrigger(trigger) {
+            const bodyId = trigger.getAttribute('aria-controls');
+            const body = bodyId ? document.getElementById(bodyId) : null;
+            const chevron = trigger.querySelector('.career-chevron-icon svg');
+
+            trigger.setAttribute('aria-expanded', 'false');
+            if (body) {
+                body.classList.add('hidden');
+            }
+            if (chevron) {
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function openTrigger(trigger) {
+            const bodyId = trigger.getAttribute('aria-controls');
+            const body = bodyId ? document.getElementById(bodyId) : null;
+            const chevron = trigger.querySelector('.career-chevron-icon svg');
+
+            trigger.setAttribute('aria-expanded', 'true');
+            if (body) {
+                body.classList.remove('hidden');
+            }
+            if (chevron) {
+                chevron.style.transform = 'rotate(180deg)';
+            }
+        }
 
         triggers.forEach(function (trigger) {
             trigger.addEventListener('click', function () {
                 const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-                const bodyId = trigger.getAttribute('aria-controls');
-                const body = document.getElementById(bodyId);
-                const chevron = trigger.querySelector('.career-chevron-icon svg');
+
+                triggers.forEach(function (otherTrigger) {
+                    if (otherTrigger !== trigger) {
+                        closeTrigger(otherTrigger);
+                    }
+                });
 
                 if (isExpanded) {
-                    // Close this item
-                    trigger.setAttribute('aria-expanded', 'false');
-                    if (body) {
-                        body.classList.add('hidden');
-                    }
-                    if (chevron) {
-                        chevron.style.transform = 'rotate(0deg)';
-                    }
+                    closeTrigger(trigger);
                 } else {
-                    // Open this item
-                    trigger.setAttribute('aria-expanded', 'true');
-                    if (body) {
-                        body.classList.remove('hidden');
-                    }
-                    if (chevron) {
-                        chevron.style.transform = 'rotate(180deg)';
-                    }
+                    openTrigger(trigger);
                 }
             });
         });
-
-        // 2. Application Modal Functionality
-        const applyBtns = document.querySelectorAll('.career-apply-modal-btn');
-        const modal = document.getElementById('career-resume-modal');
-        const closeBtn = document.getElementById('career-close-resume-btn');
-        const successCloseBtn = document.getElementById('career-success-close-btn');
-        const positionNameLabel = document.getElementById('career-modal-position-name');
-        const mailtoLink = document.getElementById('career-mailto-link');
-        const form = document.getElementById('career-application-form');
-        const successState = document.getElementById('career-success-state');
-
-        function openModal(jobTitle) {
-            if (!modal) return;
-            if (positionNameLabel) {
-                positionNameLabel.textContent = 'Applying for: ' + jobTitle;
-            }
-            if (mailtoLink) {
-                mailtoLink.href = 'mailto:careers@polyplex.com?subject=Application for ' + encodeURIComponent(jobTitle);
-            }
-            if (form) form.classList.remove('hidden');
-            if (successState) successState.classList.add('hidden');
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        applyBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const jobTitle = btn.getAttribute('data-job-title') || 'Open Position';
-                openModal(jobTitle);
-            });
-        });
-
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        if (successCloseBtn) successCloseBtn.addEventListener('click', closeModal);
-
-        if (modal) {
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) closeModal();
-            });
-        }
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                closeModal();
-            }
-        });
-
-        window.handleCareerSubmit = function () {
-            if (form) form.classList.add('hidden');
-            if (successState) successState.classList.remove('hidden');
-        };
     });
 </script>
 

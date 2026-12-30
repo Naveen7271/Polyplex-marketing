@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminBrandController;
 use App\Http\Controllers\Admin\AdminBrandFeatureController;
 use App\Http\Controllers\Admin\AdminBrandProductCategoryController;
 use App\Http\Controllers\Admin\AdminBrandProductController;
+use App\Http\Controllers\Admin\AdminCareerController;
 use App\Http\Controllers\Admin\AdminContactEnquiryController;
 use App\Http\Controllers\Admin\AdminContactInfoController;
 use App\Http\Controllers\Admin\AdminGalleryVideoController;
@@ -60,6 +61,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('news', AdminNewsController::class)
             ->except(['show'])
             ->parameters(['news' => 'newsEvent']);
+
+        // Careers CRUD & HR Email settings
+        Route::put('careers/hr-email', [AdminCareerController::class, 'updateHrEmail'])->name('careers.hr-email.update');
+        Route::resource('careers', AdminCareerController::class)
+            ->except(['show'])
+            ->parameters(['careers' => 'careerJob']);
 
         // Contact Enquiries
         Route::prefix('enquiries')->name('enquiries.')->group(function () {
@@ -238,7 +245,7 @@ Route::get('/news', function () {
 Route::get('/news/{slug}', function (string $slug) {
     $article = NewsData::find($slug);
 
-    if (!$article) {
+    if (! $article) {
         abort(404);
     }
 
@@ -251,7 +258,7 @@ Route::get('/news/{slug}', function (string $slug) {
 Route::get('/blog/{slug}', function (string $slug) {
     $post = BlogData::find($slug);
 
-    if (!$post) {
+    if (! $post) {
         abort(404);
     }
 
@@ -313,7 +320,7 @@ Route::get('/support/{slug}', function (string $slug) {
         $supportPage = null;
     }
 
-    abort_if(!$supportPage, 404);
+    abort_if(! $supportPage, 404);
 
     return view('support-pages.show', compact('supportPage'));
 })->where('slug', '[A-Za-z0-9\-_]+')->name('support-pages.show');
@@ -341,7 +348,7 @@ Route::get('/products/{slug}', function (string $slug) {
 
     $isBrand = in_array($normalizedSlug, $brandSlugs, true);
 
-    if (!$isBrand) {
+    if (! $isBrand) {
         try {
             $isBrand = Schema::hasTable('brands')
                 && Brand::where('slug', $normalizedSlug)->exists();

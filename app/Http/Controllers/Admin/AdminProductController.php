@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Blog;
 use App\Models\Brand;
+use App\Models\CareerJob;
 use App\Models\ContactEnquiry;
 use App\Models\GalleryVideo;
 use App\Models\NewsEvent;
@@ -32,6 +33,7 @@ class AdminProductController
         $totalBrands = Brand::count();
         $totalBlogs = Blog::count();
         $totalNewsEvents = NewsEvent::count();
+        $totalCareerJobs = CareerJob::count();
         $totalEnquiries = ContactEnquiry::count();
         $unreadEnquiries = ContactEnquiry::where('is_read', false)->count();
         $totalSupportPages = SupportPage::count();
@@ -45,6 +47,7 @@ class AdminProductController
             'totalBrands',
             'totalBlogs',
             'totalNewsEvents',
+            'totalCareerJobs',
             'totalEnquiries',
             'unreadEnquiries',
             'totalSupportPages',
