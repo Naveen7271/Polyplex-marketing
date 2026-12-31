@@ -31,9 +31,9 @@
 
                             {{-- Left: Overlapping Circle Badge --}}
                             <div
-                                class="lg:col-span-5 flex justify-start -mt-[122px] sm:-mt-40 lg:-mt-[212px] pl-1.5 sm:pl-0 relative z-20">
-                                <div class="relative w-[224px] h-[224px] sm:w-[340px] sm:h-[340px] md:w-[424px] md:h-[424px]
-                        shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-6 sm:p-10 md:p-12
+                                class="lg:col-span-5 flex justify-start -mt-[122px] sm:-mt-40 md:-mt-[175px] lg:-mt-[212px] pl-1.5 sm:pl-0 relative z-20">
+                                <div class="relative w-[224px] h-[224px] sm:w-[320px] sm:h-[320px] md:w-[350px] md:h-[350px] lg:w-[424px] lg:h-[424px]
+                        shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-6 sm:p-9 md:p-10 lg:p-12
                         text-center border border-slate-100">
 
                                     {{-- Red Side Borders / Arcs --}}
@@ -53,7 +53,7 @@
 
                                     {{-- Circle Narrative Content --}}
                                     <p
-                                        class="relative z-10 font-sans text-[12.5px] sm:text-[18px] md:text-[18px] lg:text-[20px] leading-[1.4] sm:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[155px] sm:max-w-[285px]">
+                                        class="relative z-10 font-sans text-[12.5px] sm:text-[17px] md:text-[18px] lg:text-[20px] leading-[1.4] sm:leading-[1.6] lg:leading-[1.65] text-[#003570] font-[600] tracking-normal max-w-[155px] sm:max-w-[230px] md:max-w-[250px] lg:max-w-[285px]">
                                         Materials expertise meets print application know-how.
                                     </p>
                                 </div>

@@ -64,13 +64,13 @@ Pass custom background image, headline, circle text, description, or optional ba
         {{-- Bottom Section (#F3F3F3) with Overlapping Circle Badge & Narrative --}}
         <div class="relative bg-[#F3F3F3] pt-6 pb-10 sm:pb-[76px] lg:pb-[76px] border-b border-slate-200/80">
             <div class="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center">
 
                     {{-- Left: Overlapping Circle Badge --}}
                     <div
-                        class="lg:col-span-5 flex justify-center lg:justify-start -mt-[154px] sm:-mt-40 lg:-mt-[212px] relative z-20">
+                        class="md:col-span-5 flex justify-center md:justify-start -mt-[154px] sm:-mt-[140px] md:-mt-[135px] lg:-mt-[180px] xl:-mt-[212px] relative z-20">
                         <div
-                            class="relative w-[268px] h-[268px] sm:w-[340px] sm:h-[340px] md:w-[400px] md:h-[400px] xl:w-[424px] xl:h-[424px] shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-8 sm:p-10 md:p-12 text-center border border-slate-100">
+                            class="relative w-[268px] h-[268px] sm:w-[280px] sm:h-[280px] md:w-[270px] md:h-[270px] lg:w-[360px] lg:h-[360px] xl:w-[424px] xl:h-[424px] shrink-0 bg-white rounded-full shadow-2xl flex items-center justify-center p-8 sm:p-8 md:p-8 lg:p-10 xl:p-12 text-center border border-slate-100">
 
                             {{-- Red Side Borders / Arcs --}}
                             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 424 424"
@@ -89,7 +89,7 @@ Pass custom background image, headline, circle text, description, or optional ba
                             {{-- Circle Text Content --}}
                             @if (!empty($circleText))
                                 <p
-                                    class="relative z-10 font-sans text-[14px] sm:text-[17px] md:text-[18px] lg:text-[19px] leading-[1.45] sm:leading-[1.55] text-[#003570] font-[600] tracking-normal max-w-[185px] sm:max-w-[270px]">
+                                    class="relative z-10 font-sans text-[14px] sm:text-[15px] md:text-[14px] lg:text-[17px] xl:text-[19px] leading-[1.45] sm:leading-[1.55] text-[#003570] font-[600] tracking-normal max-w-[185px] sm:max-w-[200px] md:max-w-[185px] lg:max-w-[245px] xl:max-w-[270px]">
                                     {{ $circleText }}
                                 </p>
                             @endif
@@ -97,7 +97,7 @@ Pass custom background image, headline, circle text, description, or optional ba
                     </div>
 
                     {{-- Right: Portfolio Overview Narrative --}}
-                    <div class="lg:col-span-7 pt-1 sm:pt-2 lg:pt-0">
+                    <div class="md:col-span-7 pt-1 sm:pt-2 md:pt-0">
                         @if (!empty($description))
                             <p class="text-slate-900 text-[14px] sm:text-base lg:text-[16px] leading-[1.6] font-[500]">
                                 {{ $description }}

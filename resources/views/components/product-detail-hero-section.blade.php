@@ -53,17 +53,17 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
     </div>
 
     {{-- Bottom Content Area (#F3F3F3) with Overlapping Circular Badge & Narrative --}}
-    <div class="relative bg-[#F3F3F3] pt-[62px] pb-16 sm:pb-20 lg:pb-[62px] border-b border-slate-200/80">
+    <div class="relative bg-[#F3F3F3] pt-[62px] md:pt-8 lg:pt-[62px] pb-16 sm:pb-20 md:pb-12 lg:pb-[62px] border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
 
                 {{-- Left: Overlapping Circle Badge --}}
                 <div
-                    class="lg:col-span-5 flex justify-center lg:justify-start -mt-28 sm:-mt-36 md:-mt-40 lg:-mt-[180px] xl:-mt-[200px] relative z-20">
+                    class="md:col-span-5 flex justify-center md:justify-start -mt-28 sm:-mt-[140px] md:-mt-[135px] lg:-mt-[180px] xl:-mt-[200px] relative z-20">
                     <div
-                        class="relative w-[300px] h-[300px] sm:w-[374px] sm:h-[374px] md:w-[390px] md:h-[390px]
-                        lg:w-[424px] lg:h-[424px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center
-                        justify-center p-6 sm:p-10 md:p-12 text-center border border-slate-100">
+                        class="relative w-[300px] h-[300px] sm:w-[280px] sm:h-[280px] md:w-[270px] md:h-[270px]
+                        lg:w-[360px] lg:h-[360px] xl:w-[424px] xl:h-[424px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center
+                        justify-center p-6 sm:p-8 md:p-8 lg:p-10 xl:p-12 text-center border border-slate-100">
 
                         {{-- Deep Navy Blue Side Borders / Arcs --}}
                         <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 424 424"
@@ -79,22 +79,22 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                         {{-- Circle Narrative Content --}}
                         @if (!empty($badgeLogo))
                                 <div
-                                    class="relative z-10 flex flex-col items-center justify-center px-3 sm:px-4 max-w-[195px] sm:max-w-[280px]">
+                                    class="relative z-10 flex flex-col items-center justify-center px-3 sm:px-4 max-w-[195px] sm:max-w-[195px] md:max-w-[190px] lg:max-w-[245px] xl:max-w-[280px]">
                                     {{-- Brand Logo --}}
                                     <img src="{{ asset($badgeLogo) }}" alt="{{ $badgeLogoAlt ?? $productTitle }}"
-                                    class="max-h-9 sm:max-h-12 w-auto object-contain mb-1.5 sm:mb-2.5" />
+                                    class="max-h-9 sm:max-h-9 lg:max-h-11 xl:max-h-12 w-auto object-contain mb-1.5 sm:mb-2" />
 
                                     @if (!empty($badgeSubtitle))
                                         <h3
-                                            class="font-heading font-semibold text-[11px] sm:text-[13px] md:text-[13.5px]
-                                            text-[#0E4174] tracking-tight mb-1.5 sm:mb-2.5 text-center">
+                                            class="font-heading font-semibold text-[11px] sm:text-[11px] md:text-[11px] lg:text-[12.5px] xl:text-[13.5px]
+                                            text-[#0E4174] tracking-tight mb-1.5 sm:mb-2 text-center">
                                             {{ $badgeSubtitle }}
                                         </h3>
                                     @endif
 
                                     @if (!empty($badgeDescription))
                                         <p
-                                            class="font-sans text-[10.5px] sm:text-[12px] md:text-[12.5px] leading-snug
+                                            class="font-sans text-[10.5px] sm:text-[10.5px] md:text-[10.5px] lg:text-[12px] xl:text-[12.5px] leading-snug
                                             sm:leading-relaxed text-[#1E1E1E] font-medium text-center">
                                             {{ $badgeDescription }}
                                         </p>
@@ -103,9 +103,9 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                         @else
                                 <div class="relative z-10 flex flex-col items-center justify-center px-2">
                                     <h2
-                                        class="font-heading font-[600] text-[17px] sm:text-[20px] md:text-[22px]
-                                        lg:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[190px]
-                                        sm:max-w-[260px]">
+                                        class="font-heading font-[600] text-[17px] sm:text-[16px] md:text-[16px]
+                                        lg:text-[20px] xl:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[190px]
+                                        sm:max-w-[190px] md:max-w-[185px] lg:max-w-[235px] xl:max-w-[260px]">
                                         @if (is_array($badgeHeading))
                                             @foreach ($badgeHeading as $line)
                                                 <span class="block">{{ $line }}</span>
@@ -136,9 +136,9 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
 
                                     @if (!empty($badgeSubtitle))
                                         <p
-                                            class="font-sans text-[12px] font-[500] sm:text-[13px] md:text-[13.5px] leading-snug
+                                            class="font-sans text-[12px] font-[500] sm:text-[12px] md:text-[12.5px] lg:text-[13.5px] leading-snug
                                             sm:leading-relaxed text-[#1E1E1E] font-medium tracking-normal max-w-[175px]
-                                            sm:max-w-[240px] mt-1.5 sm:mt-3">
+                                            sm:max-w-[205px] md:max-w-[220px] lg:max-w-[240px] mt-1.5 sm:mt-2.5 lg:mt-3">
                                             @if (is_array($badgeSubtitle))
                                                 @foreach ($badgeSubtitle as $line)
                                                     <span class="block">{{ $line }}</span>
@@ -170,9 +170,9 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
 
                                     @if (!empty($badgeDescription))
                                         <p
-                                            class="font-sans text-[11px] sm:text-[12px] md:text-[12.5px] leading-snug
+                                            class="font-sans text-[11px] sm:text-[11.5px] md:text-[12px] lg:text-[12.5px] leading-snug
                                             sm:leading-relaxed text-[#1E1E1E] font-medium text-center max-w-[180px]
-                                            sm:max-w-[240px] mt-1.5 sm:mt-2">
+                                            sm:max-w-[205px] md:max-w-[220px] lg:max-w-[240px] mt-1.5 sm:mt-2">
                                             {{ $badgeDescription }}
                                         </p>
                                     @endif
@@ -183,11 +183,11 @@ Pass custom titles, images, circle text, paragraphs, or brochure links via props
                     </div>
 
                     {{-- Right: Narrative Descriptions & Brochure Download CTA --}}
-                    <div class="lg:col-span-7 pt-4 lg:pt-0 space-y-5">
+                    <div class="md:col-span-7 pt-4 md:pt-0 space-y-5">
 
                         {{-- Descriptive Paragraphs --}}
                         <div
-                            class="space-y-4 text-[#1E1E1E] font-sans font-[500] text-[16px] sm:text-[15px] leading-relaxed max-w-[765px]">
+                            class="space-y-4 text-[#1E1E1E] font-sans font-[500] text-[16px] sm:text-[14.5px] md:text-[14px] lg:text-[15px] leading-relaxed max-w-[765px]">
                             @foreach ($paragraphs as $p)
                                 <p class="leading-[1.65]">
                                     {{ $p }}

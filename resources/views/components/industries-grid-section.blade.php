@@ -244,15 +244,6 @@ Customization:
                             {{ $industry['description'] }}
                         </p>
 
-                        {{-- Red Guidance Action Link --}}
-                        <div class="mt-2.5 sm:mt-3">
-                            <a href="{{ $industry['ctaUrl'] ?? route('contact') }}"
-                                class="inline-flex items-center gap-1.5 font-sans font-medium text-[13.5px] sm:text-sm text-[#D6001C] hover:text-[#b00017] transition-colors">
-                                <span>{{ $industry['ctaText'] ?? 'Ask for Application Guidance' }}</span>
-                                <span aria-hidden="true">&rarr;</span>
-                            </a>
-                        </div>
-
                         {{-- Product Family Pill Tags --}}
                         @if (!empty($industry['products']))
                             <div class="mt-4 sm:mt-5 flex flex-wrap gap-2.5">
@@ -264,6 +255,15 @@ Customization:
                                 @endforeach
                             </div>
                         @endif
+
+                        {{-- Red Guidance Action Link --}}
+                        <div class="mt-3 sm:mt-3.5">
+                            <a href="{{ $industry['ctaUrl'] ?? route('contact') }}"
+                                class="inline-flex items-center gap-1.5 font-sans font-medium text-[13.5px] sm:text-sm text-[#D6001C] hover:text-[#b00017] transition-colors">
+                                <span>{{ $industry['ctaText'] ?? 'Ask for Application Guidance' }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
                     </div>
 
                 </article>

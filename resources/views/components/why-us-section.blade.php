@@ -16,7 +16,7 @@
 
         {{-- Left Side: Text Narrative Content Container --}}
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 w-full text-white ">
-            <div class="max-w-xl lg:max-w-2xl space-y-6">
+            <div class="max-w-[700px] lg:max-w-2xl space-y-6">
 
                 {{-- Eyebrow --}}
                 <p class="font-heading text-[16px] font-[500] sm:text-sm font-semibold uppercase tracking-[0.22em] ">

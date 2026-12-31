@@ -64,12 +64,12 @@
 
         {{-- Carousel Card --}}
         <div id="approach-carousel"
-            class="mx-auto max-w-[1240px] max-h-none md:max-h-[340px] overflow-hidden bg-[#F3F3F3] shadow-xs focus:outline-hidden"
+            class="mx-auto max-w-[1240px] max-h-none lg:max-h-[340px] overflow-hidden bg-[#F3F3F3] shadow-xs focus:outline-hidden"
             aria-roledescription="carousel" aria-label="What sets us apart" tabindex="0">
             <div class="grid grid-cols-1 md:grid-cols-2">
                 {{-- Left: Sliding Images Track (Right-to-Left movement) --}}
                 <div
-                    class="relative w-full h-[280px] min-[360px]:h-[300px] sm:h-[340px] md:h-full md:max-h-[340px] overflow-hidden">
+                    class="relative w-full h-[280px] min-[360px]:h-[300px] sm:h-[340px] md:h-full md:min-h-[340px] lg:max-h-[340px] overflow-hidden">
                     <div id="approach-image-track"
                         class="flex h-full w-full transition-transform duration-500 ease-in-out"
                         style="transform: translateX(0%);">
@@ -85,17 +85,17 @@
 
                 {{-- Right: Content Box (Bottom-to-Top text animation) --}}
                 <div
-                    class="flex flex-col justify-between bg-[#F3F3F3] p-6 sm:p-8 md:p-[50px] text-left md:max-h-[340px]">
+                    class="flex flex-col justify-between bg-[#F3F3F3] p-6 sm:p-8 md:p-7 lg:p-[50px] text-left md:min-h-[340px] lg:max-h-[340px]">
                     {{-- Text Wrapper with overflow hidden --}}
                     <div
-                        class="flex min-h-[170px] sm:min-h-[190px] flex-col justify-start md:justify-center overflow-hidden">
+                        class="flex min-h-[170px] sm:min-h-[190px] md:min-h-0 flex-1 flex-col justify-start lg:justify-center overflow-hidden">
                         <div id="approach-text-wrapper" class="transition-all duration-300 ease-out">
                             <h3 id="approach-title"
-                                class="mb-3 sm:mb-4 md:mb-6 font-heading text-[22px] min-[360px]:text-[24px] sm:text-[26px] md:text-[32px] font-[600] leading-tight text-[#0E4174]">
+                                class="mb-3 sm:mb-4 lg:mb-6 font-heading text-[22px] min-[360px]:text-[24px] sm:text-[26px] md:text-[26px] lg:text-[32px] font-[600] leading-tight text-[#0E4174]">
                                 {{ $slides[0]['title'] }}
                             </h3>
                             <p id="approach-description"
-                                class="font-sans text-[15px] sm:text-base md:text-[18px] lg:text-[20px] font-[400] sm:font-[300] leading-relaxed text-[#333333] sm:text-[#000000]">
+                                class="font-sans text-[15px] sm:text-base md:text-[15px] lg:text-[20px] font-[400] sm:font-[300] leading-relaxed text-[#333333] sm:text-[#000000]">
                                 {{ $slides[0]['description'] }}
                             </p>
                         </div>

@@ -30,12 +30,23 @@
             'category' => 'Gallery-Grade Archival Photo Substrates',
             'link' => route('products.show', 'inkjet-photo-media'),
         ],
+        [
+            'id' => 'multi-purpose-labels',
+            'title' => 'Multi-Purpose Labels',
+            'title_lines' => ['Multi-Purpose', 'Labels'],
+            'description' => 'Versatile Self-Adhesive Solutions for Commercial & Retail Applications',
+            'default_img' => 'images/products/multi-purpose-labels.jpg',
+            'alt' => 'Multi-Purpose Labels commercial and retail price tags',
+            'category' => 'Versatile Commercial & Retail Labels',
+            'link' => route('products.show', 'multi-purpose-labels'),
+            'tablet_only' => true,
+        ],
     ];
 
 @endphp
 
 {{-- Products Showcase Section --}}
-<section id="products" class="relative w-full pt-12 pb-12 sm:py-20 lg:py-[69px] bg-[#0c0e14] overflow-hidden">
+<section id="products" class="relative w-full pt-8 pb-12 sm:py-12 lg:py-[69px] bg-[#0c0e14] overflow-hidden">
     {{-- Background Image (cropped to hide outer black frame and fill edge-to-edge) --}}
     <div class="absolute -top-[24%] bottom-0 -left-[10%] -right-[10%] z-0 pointer-events-none">
         <img src="{{ asset('images/products-showcase-bg.png') }}" alt="Products background"
@@ -102,9 +113,9 @@
                         @endphp
 
                         <div
-                            class="products-showcase-slide w-full shrink-0 px-5 sm:px-0 sm:w-full sm:shrink flex justify-center">
+                            class="products-showcase-slide w-full shrink-0 px-5 sm:px-0 sm:w-full sm:shrink flex justify-center {{ !empty($prod['tablet_only']) ? 'lg:hidden' : '' }}">
                             <a href="{{ $prod['link'] }}"
-                                class="relative w-full max-w-[323px] h-[392px] rounded-[5px] overflow-hidden border-[1px] border-[#FFFFFF] shadow-xl block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-white/60">
+                                class="relative w-full max-w-[323px] h-[392px] sm:h-[260px] md:h-[290px] lg:h-[392px] rounded-[5px] overflow-hidden border-[1px] border-[#FFFFFF] shadow-xl block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-white/60">
                                 {{-- Product Image --}}
                                 <img src="{{ $cardImg }}" alt="{{ $prod['alt'] }}" class="w-full h-full object-cover"
                                     loading="lazy">
@@ -115,9 +126,9 @@
                                 </div>
 
                                 {{-- Product Title Overlay (Top-Left, Montserrat Bold, White Text) --}}
-                                <div class="absolute top-0 left-0 pt-[32px] px-[28px] z-10 text-left pointer-events-none">
+                                <div class="absolute top-0 left-0 pt-[32px] sm:pt-5 md:pt-6 lg:pt-[32px] px-[28px] sm:px-5 md:px-6 lg:px-[28px] z-10 text-left pointer-events-none">
                                     <h3
-                                        class="font-heading font-[700] text-[28px] sm:text-xl lg:text-[28px] text-white tracking-tight leading-tight drop-shadow-md">
+                                        class="font-heading font-[700] text-[28px] sm:text-xl md:text-2xl lg:text-[28px] text-white tracking-tight leading-tight drop-shadow-md">
                                         @foreach ($prod['title_lines'] as $line)
                                             <span class="block">{{ $line }}</span>
                                         @endforeach

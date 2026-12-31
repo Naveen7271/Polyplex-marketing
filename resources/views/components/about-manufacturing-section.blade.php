@@ -27,7 +27,7 @@
 {{-- Manufacturing Excellence Section --}}
 <section id="about-manufacturing-section" class="relative w-full bg-[#F3F3F3]">
     {{-- Top Background Banner with Heading --}}
-    <div class="relative w-full h-[326px] pt-[66px] sm:h-auto sm:pb-36 sm:pt-20 lg:pb-[221px] lg:pt-[66px]">
+    <div class="relative w-full h-[326px] pt-[66px] sm:h-auto sm:pb-48 md:pb-52 sm:pt-20 lg:pb-[221px] lg:pt-[66px]">
         {{-- Background Video with Dark Overlay --}}
         <div class="absolute inset-0 overflow-hidden">
             <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"

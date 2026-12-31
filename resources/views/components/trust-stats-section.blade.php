@@ -38,58 +38,58 @@
 
         {{-- Floating White Trust Stats Card --}}
         <div
-            class="bg-white rounded-xl shadow-xl shadow-slate-200/70 border border-slate-100 px-6 sm:px-6 lg:px-10 py-6 sm:py-8 lg:pt-[18px] lg:pb-[30px]">
-            <div class="divide-y divide-slate-200 lg:divide-y-0 lg:grid lg:grid-cols-4 lg:divide-x lg:divide-slate-200">
+            class="bg-white rounded-xl shadow-xl shadow-slate-200/70 border border-slate-100 px-6 sm:px-6 md:px-4 lg:px-10 py-6 sm:py-8 md:py-7 lg:pt-[18px] lg:pb-[30px]">
+            <div class="divide-y divide-slate-200 md:divide-y-0 md:grid md:grid-cols-4 md:divide-x md:divide-[#0E4174]/25 lg:divide-slate-200">
 
                 {{-- Stat 1: 55+ Years of Industrial Expertise --}}
                 <div
-                    class="flex items-center justify-start lg:justify-center gap-4 sm:gap-5 py-4 first:pt-0 last:pb-0 lg:py-0 lg:px-1">
-                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20">
+                    class="flex items-center justify-start md:flex-col md:items-start md:justify-end lg:flex-row lg:items-center lg:justify-center gap-4 sm:gap-5 md:gap-2.5 lg:gap-5 py-4 first:pt-0 last:pb-0 md:py-1 md:px-4 lg:py-0 lg:px-1">
+                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20 md:w-auto md:h-14 md:items-end lg:h-auto lg:w-20 lg:items-center">
                         <img src="{{ asset('images/55.png') }}" alt="55+"
-                            class="h-10 sm:h-12 lg:h-14 w-auto object-contain" loading="lazy">
+                            class="h-10 sm:h-12 md:h-11 lg:h-14 w-auto object-contain" loading="lazy">
                     </div>
                     <div
-                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
+                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] md:text-[14.5px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
                         Years of<br class="hidden sm:inline"> Industrial Expertise
                     </div>
                 </div>
 
                 {{-- Stat 2: 60+ Countries Worldwide --}}
                 <div
-                    class="flex items-center justify-start lg:justify-center gap-4 sm:gap-5 py-5 first:pt-0 last:pb-0 lg:py-0 lg:px-6">
-                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20">
+                    class="flex items-center justify-start md:flex-col md:items-start md:justify-end lg:flex-row lg:items-center lg:justify-center gap-4 sm:gap-5 md:gap-2.5 lg:gap-5 py-5 first:pt-0 last:pb-0 md:py-1 md:px-5 lg:py-0 lg:px-6">
+                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20 md:w-auto md:h-14 md:items-end lg:h-auto lg:w-20 lg:items-center">
                         <img src="{{ asset('images/60.png') }}" alt="60+"
-                            class="h-10 sm:h-12 lg:h-14 w-auto object-contain" loading="lazy">
+                            class="h-10 sm:h-12 md:h-11 lg:h-14 w-auto object-contain" loading="lazy">
                     </div>
                     <div
-                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
+                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] md:text-[14.5px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
                         Countries<br class="hidden sm:inline"> Worldwide
                     </div>
                 </div>
 
                 {{-- Stat 3: 700+ Distribution Partners --}}
                 <div
-                    class="flex items-center justify-start lg:justify-center gap-4 sm:gap-5 py-5 first:pt-0 last:pb-0 lg:py-0 lg:px-6">
-                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20">
+                    class="flex items-center justify-start md:flex-col md:items-start md:justify-end lg:flex-row lg:items-center lg:justify-center gap-4 sm:gap-5 md:gap-2.5 lg:gap-5 py-5 first:pt-0 last:pb-0 md:py-1 md:px-5 lg:py-0 lg:px-6">
+                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20 md:w-auto md:h-14 md:items-end lg:h-auto lg:w-20 lg:items-center">
                         <img src="{{ asset('images/700.png') }}" alt="700+"
-                            class="h-11 sm:h-14 lg:h-[72px] w-auto object-contain" loading="lazy">
+                            class="h-11 sm:h-14 md:h-14 lg:h-[72px] w-auto object-contain" loading="lazy">
                     </div>
                     <div
-                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
+                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] md:text-[14.5px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
                         Distribution<br class="hidden sm:inline"> Partners
                     </div>
                 </div>
 
                 {{-- Stat 4: Pan - India Reach --}}
                 <div
-                    class="flex items-center justify-start lg:justify-center gap-4 sm:gap-5 py-5 first:pt-0 last:pb-0 lg:py-0 lg:px-6">
-                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20">
+                    class="flex items-center justify-start md:flex-col md:items-start md:justify-end lg:flex-row lg:items-center lg:justify-center gap-4 sm:gap-5 md:gap-2.5 lg:gap-5 py-5 first:pt-0 last:pb-0 md:py-1 md:px-5 lg:py-0 lg:px-6">
+                    <div class="shrink-0 flex items-center justify-center w-16 sm:w-20 md:w-auto md:h-14 md:items-end lg:h-auto lg:w-20 lg:items-center">
                         <img src="{{ asset('images/panindia.png') }}" alt="Pan - India Reach"
-                            class="h-10 sm:h-12 lg:h-14 w-auto object-contain" loading="lazy">
+                            class="h-10 sm:h-12 md:h-12 lg:h-14 w-auto object-contain" loading="lazy">
                     </div>
                     <div
-                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
-                        Pan - India Reach
+                        class="text-[15px] min-[400px]:text-[16px] sm:text-[16px] md:text-[14.5px] lg:text-[18px] font-[600] text-[#0E4174] leading-snug">
+                        Pan - India<br class="hidden md:inline lg:hidden"> Reach
                     </div>
                 </div>
 

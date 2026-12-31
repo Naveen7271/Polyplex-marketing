@@ -657,11 +657,11 @@
 }
 
 /* ==========================================================================
-   DESKTOP  (≥ 1200px) — absolute layout from the 1440 × 806 frame.
-   The 1440 × 593 canvas is scaled down (script sets --k) between
-   1200 and 1440 so every gap keeps its proportion.
+   TABLET & DESKTOP  (≥ 768px) — absolute layout from the 1440 × 806 frame.
+   The 1440 × 593 canvas is scaled down (script sets --k) below 1440px
+   so every gap keeps its proportion.
    ========================================================================== */
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .geo { padding: 82px 0 36px; }
 
   .geo__header {
@@ -751,10 +751,25 @@
   .geo__panel--india .geo__info-text { width: 406px; }
 }
 
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .geo { padding: 48px 0 24px; }
+  .geo__header {
+    width: calc(100% - 48px);
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+  .geo__title { font-size: 24px; }
+  .geo__tabs { gap: 12px; }
+  .geo__tab { height: 40px; font-size: 16px; padding: 0 16px; }
+  .geo__tab[aria-selected="true"] { height: 38px; }
+  .geo__tab--world,
+  .geo__tab--india { width: 120px; }
+}
+
 /* ==========================================================================
-   MOBILE / TABLET  (< 1200px) — stacked layout from the 412px frame.
+   MOBILE  (< 768px) — stacked layout from the 412px frame.
    ========================================================================== */
-@media (max-width: 1199.98px) {
+@media (max-width: 767.98px) {
   .geo { padding: 31px 0 0; }
   .geo__br-desktop { display: none; }
 

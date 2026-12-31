@@ -41,23 +41,23 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section Header: Left Title + Right Narrative Paragraph --}}
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div class="flex flex-col md:flex-row md:items-start lg:items-end justify-between gap-6 md:gap-8 lg:gap-12 mb-12 md:mb-10 lg:mb-16">
 
             {{-- Left: Category & Headline --}}
-            <div class="max-w-xl">
+            <div class="max-w-xl md:max-w-[340px] lg:max-w-xl shrink-0">
                 <span
-                    class="text-[16px] font-[500] uppercase tracking-[0.2em] text-[#000000] font-sans block mb-2 sm:mb-3">
+                    class="text-[14px] md:text-[12px] lg:text-[16px] font-[500] uppercase tracking-[0.2em] text-[#000000] font-sans block mb-2 sm:mb-2.5 lg:mb-3">
                     INNOVATION
                 </span>
                 <h2
-                    class="font-heading font-[700] text-[32px] sm:text-3xl lg:text-[32px] text-[#0E4174] tracking-tight leading-snug">
+                    class="font-heading font-[700] text-[28px] sm:text-3xl md:text-[26px] lg:text-[32px] text-[#0E4174] tracking-tight leading-snug">
                     From Material Science to <br class="hidden sm:inline"> Print Performance
                 </h2>
             </div>
 
             {{-- Right: Narrative Paragraph --}}
             <div
-                class="max-w-[581px] md:text-left text-[#000000] font-[#000000] font-sans text-[16px] sm:text-sm lg:text-[16px] leading-relaxed">
+                class="max-w-[581px] md:max-w-[360px] lg:max-w-[581px] md:pt-4 lg:pt-0 md:text-left text-[#000000] font-sans text-[15px] sm:text-sm md:text-[13.5px] lg:text-[16px] leading-relaxed">
                 <p>
                     Our innovation approach starts with understanding the substrate, the printing process and the
                     intended use. Product recommendations are backed by approved technical information and real

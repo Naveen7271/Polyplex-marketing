@@ -37,15 +37,15 @@ Customization:
     </div>
 
     {{-- Bottom Content Area (#F3F3F3) with Overlapping Circular Badge & Narrative --}}
-    <div class="relative bg-[#F3F3F3] pt-10 pb-14 sm:pb-16 lg:py-[60px] border-b border-slate-200/80">
+    <div class="relative bg-[#F3F3F3] pt-10 md:pt-8 pb-14 sm:pb-16 md:pb-12 lg:py-[60px] border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
 
                 {{-- Left: Overlapping Circular Badge --}}
                 <div
-                    class="lg:col-span-5 flex justify-center lg:justify-start -mt-28 sm:-mt-36 md:-mt-40 lg:-mt-[175px] xl:-mt-[185px] relative z-20">
+                    class="md:col-span-5 flex justify-center md:justify-start -mt-28 sm:-mt-[140px] md:-mt-[135px] lg:-mt-[175px] xl:-mt-[185px] relative z-20">
                     <div
-                        class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] md:w-[380px] md:h-[380px] xl:w-[400px] xl:h-[400px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center justify-center p-8 sm:p-10 md:p-12 text-center border border-slate-100">
+                        class="relative w-[300px] h-[300px] sm:w-[280px] sm:h-[280px] md:w-[270px] md:h-[270px] lg:w-[360px] lg:h-[360px] xl:w-[400px] xl:h-[400px] shrink-0 bg-white rounded-full shadow-2xl flex flex-col items-center justify-center p-8 sm:p-8 md:p-8 lg:p-10 xl:p-12 text-center border border-slate-100">
 
                         {{-- Deep Navy Blue Side Borders / Arcs --}}
                         <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 424 424"
@@ -61,7 +61,7 @@ Customization:
                         {{-- Circle Text Content --}}
                         <div class="relative z-10 flex flex-col items-center justify-center px-2">
                             <h2
-                                class="font-heading font-[600] text-[20px] sm:text-[22px] lg:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[260px]">
+                                class="font-heading font-[600] text-[20px] sm:text-[17px] md:text-[16px] lg:text-[21px] xl:text-[23px] leading-snug text-[#0E4174] tracking-tight max-w-[260px] sm:max-w-[195px] md:max-w-[190px] lg:max-w-[240px] xl:max-w-[260px]">
                                 @if (is_array($badgeHeading))
                                     @foreach ($badgeHeading as $line)
                                         <span class="block">{{ $line }}</span>
@@ -77,7 +77,7 @@ Customization:
 
                             @if (!empty($badgeSubtitle))
                                 <p
-                                    class="font-sans font-[500] text-[13px] sm:text-[13.5px] leading-relaxed text-[#1E1E1E] max-w-[250px] mt-3">
+                                    class="font-sans font-[500] text-[13px] sm:text-[11.5px] md:text-[11.5px] lg:text-[13px] xl:text-[13.5px] leading-relaxed text-[#1E1E1E] max-w-[250px] sm:max-w-[185px] md:max-w-[185px] lg:max-w-[230px] xl:max-w-[250px] mt-3 sm:mt-2 md:mt-2 lg:mt-3">
                                     {{ $badgeSubtitle }}
                                 </p>
                             @endif
@@ -87,10 +87,10 @@ Customization:
                 </div>
 
                 {{-- Right: Industry Narrative Description --}}
-                <div class="lg:col-span-7 pt-2 lg:pt-0">
+                <div class="md:col-span-7 pt-2 md:pt-0">
                     @if (!empty($description))
                         <p
-                            class="font-sans font-[400] text-[15px] sm:text-[16px] text-[#1E1E1E] leading-[1.65] max-w-[700px]">
+                            class="font-sans font-[400] text-[15px] sm:text-[15px] md:text-[14.5px] lg:text-[16px] text-[#1E1E1E] leading-[1.65] max-w-[700px]">
                             {{ $description }}
                         </p>
                     @endif
