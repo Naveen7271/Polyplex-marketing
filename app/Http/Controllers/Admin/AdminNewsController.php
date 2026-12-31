@@ -160,20 +160,46 @@ class AdminNewsController
         ]);
 
         $slug = $this->resolveUniqueSlug($validated['slug'] ?? null, $validated['title'], $newsEvent?->id);
+
+        $oldImage = $newsEvent?->image;
+        $oldCardImage = $newsEvent?->card_image;
+
         $image = $this->resolveImagePath(
             $request,
             'image_file',
             'remove_image',
-            $validated['image'] ?? ($newsEvent?->image),
-            $newsEvent?->image
+            $validated['image'] ?? $oldImage,
+            $oldImage,
+            false
         );
-        $cardImage = $this->resolveImagePath(
-            $request,
-            'card_image_file',
-            'remove_card_image',
-            $validated['card_image'] ?? ($newsEvent?->card_image),
-            $newsEvent?->card_image
-        );
+
+        $cardImageInput = trim((string) ($validated['card_image'] ?? ''));
+        $cardImageExplicitlyChanged = $request->hasFile('card_image_file')
+            || $request->boolean('remove_card_image')
+            || ($newsEvent !== null && $cardImageInput !== (string) $oldCardImage);
+
+        if ($request->hasFile('image_file') && ! $cardImageExplicitlyChanged) {
+            $cardImage = $image;
+        } else {
+            $cardImage = $this->resolveImagePath(
+                $request,
+                'card_image_file',
+                'remove_card_image',
+                $validated['card_image'] ?? $oldCardImage,
+                $oldCardImage,
+                false
+            );
+        }
+
+        $finalImage = $image;
+        $finalCardImage = $cardImage ?: $image;
+
+        if ($oldImage && $oldImage !== $finalImage && $oldImage !== $finalCardImage) {
+            $this->deleteStoredImage($oldImage);
+        }
+        if ($oldCardImage && $oldCardImage !== $oldImage && $oldCardImage !== $finalImage && $oldCardImage !== $finalCardImage) {
+            $this->deleteStoredImage($oldCardImage);
+        }
 
         return [
             'title' => trim($validated['title']),
@@ -181,8 +207,8 @@ class AdminNewsController
             'date_label' => trim((string) ($validated['date_label'] ?? '')) ?: strtoupper(now()->format('M Y')),
             'event_dates_venue' => trim((string) ($validated['event_dates_venue'] ?? '')) ?: null,
             'excerpt' => trim((string) ($validated['excerpt'] ?? '')) ?: null,
-            'image' => $image,
-            'card_image' => $cardImage ?: $image,
+            'image' => $finalImage,
+            'card_image' => $finalCardImage,
             'image_alt' => trim((string) ($validated['image_alt'] ?? '')) ?: trim($validated['title']),
             'tags' => $this->parseTags($validated['tags_text'] ?? ''),
             'likes_count' => (int) ($validated['likes_count'] ?? ($newsEvent?->likes_count ?? 0)),
@@ -229,17 +255,20 @@ class AdminNewsController
         string $fileInput,
         string $removeInput,
         ?string $fallbackPath,
-        ?string $currentPath = null
+        ?string $currentPath = null,
+        bool $deleteReplaced = true
     ): ?string {
         $image = trim((string) $fallbackPath) ?: null;
 
         if ($currentPath !== null && $request->boolean($removeInput)) {
-            $this->deleteStoredImage($currentPath);
+            if ($deleteReplaced) {
+                $this->deleteStoredImage($currentPath);
+            }
             $image = null;
         }
 
         if ($request->hasFile($fileInput)) {
-            if ($currentPath !== null) {
+            if ($deleteReplaced && $currentPath !== null) {
                 $this->deleteStoredImage($currentPath);
             }
             $path = $request->file($fileInput)->store('news', 'public');

@@ -205,4 +205,46 @@ class AdminNewsTest extends TestCase
         $this->assertNotNull($featured);
         $this->assertSame('tamil-nadu-print-and-pack-2026', $featured->slug);
     }
+
+    /**
+     * Test uploading a new hero image syncs card_image when card_image is not separately changed.
+     */
+    public function test_updating_hero_image_also_updates_card_image_when_card_image_is_not_separately_changed(): void
+    {
+        Storage::fake('public');
+
+        $newsEvent = NewsEvent::create([
+            'title' => 'Exhibition News Item',
+            'slug' => 'exhibition-news-item',
+            'date_label' => 'DEC 2026',
+            'image' => 'images/blog/news-tamil-nadu-featured.jpg',
+            'card_image' => 'images/news-1-tamil-nadu.png',
+            'is_published' => true,
+        ]);
+
+        $newFile = UploadedFile::fake()->image('new-banner.jpg', 1200, 630);
+
+        $updateResponse = $this->withSession(['admin_logged_in' => true, 'admin_email' => 'admin@polyplex.in'])
+            ->put(route('admin.news.update', $newsEvent), [
+                'title' => 'Exhibition News Item',
+                'slug' => 'exhibition-news-item',
+                'date_label' => 'DEC 2026',
+                'image' => 'images/blog/news-tamil-nadu-featured.jpg',
+                'card_image' => 'images/news-1-tamil-nadu.png',
+                'image_file' => $newFile,
+                'is_published' => '1',
+            ]);
+
+        $updateResponse->assertRedirect(route('admin.news.edit', $newsEvent));
+
+        $newsEvent->refresh();
+        $this->assertStringStartsWith('storage/news/', (string) $newsEvent->image);
+        $this->assertSame($newsEvent->image, $newsEvent->card_image);
+        Storage::disk('public')->assertExists(str_replace('storage/', '', $newsEvent->image));
+
+        $indexResponse = $this->withSession(['admin_logged_in' => true, 'admin_email' => 'admin@polyplex.in'])
+            ->get(route('admin.news.index'));
+        $indexResponse->assertOk();
+        $indexResponse->assertSee($newsEvent->card_image);
+    }
 }
