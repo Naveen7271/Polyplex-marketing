@@ -9,6 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Admin Panel | Polyplex DigiPrint</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('Favicon.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('Favicon.jpg') }}">
     <script>
         (function () {
             const KEY = 'admin_scroll_restore';
