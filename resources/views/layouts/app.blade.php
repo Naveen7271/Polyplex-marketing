@@ -8,8 +8,8 @@
     <title>{{ $title ?? config('app.name', 'Polyplex DigiPrint - Synthetic Paper & Specialty Print Media') }}</title>
 
     {{-- Favicon --}}
-    <link rel="icon" type="image/jpeg" href="{{ asset('Favicon.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('Favicon.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('Favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('Favicon.png') }}">
 
     {{-- Fonts: Inter everywhere, Montserrat on headings --}}
     <link rel="preconnect" href="https://fonts.bunny.net">
